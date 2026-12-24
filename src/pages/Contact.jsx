@@ -73,7 +73,7 @@ export default function Contact() {
       <section className="section section-white">
         <div className="container contact-grid">
           {/* Sidebar Info */}
-          <Reveal direction="left">
+          <Reveal className="grid-stretch">
             <div className="contact-info-wrap">
               <span className="eyebrow">Direct Contact</span>
               <h2>Talk Directly With Our Team</h2>
@@ -146,7 +146,7 @@ export default function Contact() {
           </Reveal>
 
           {/* Inquiry Form */}
-          <Reveal direction="right">
+          <Reveal delay={100}>
             <div className="contact-form-card">
               {status !== 'success' ? (
                 <form onSubmit={handleSubmit}>

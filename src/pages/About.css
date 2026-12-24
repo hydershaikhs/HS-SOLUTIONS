@@ -5,34 +5,34 @@
 .story-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.95fr;
-  gap: 56px;
+  gap: 40px;
   align-items: center;
 }
 
 .story-copy h2 {
-  font-size: clamp(26px, 3.6vw, 38px);
+  font-size: clamp(24px, 3.4vw, 34px);
   color: var(--navy);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .story-copy p {
-  font-size: 15.5px;
+  font-size: 15px;
   color: var(--body);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .story-highlights {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 .sh-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 14.5px;
+  gap: 9px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--navy);
 }
@@ -47,7 +47,7 @@
   background-image: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.28), transparent 45%);
   color: #ffffff;
   border-radius: var(--radius-xl);
-  padding: 36px 32px;
+  padding: 28px 26px;
   box-shadow: var(--shadow-lg);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -60,36 +60,36 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #93c5fd;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .about-snapshot-card h3 {
-  font-size: 28px;
+  font-size: 25px;
   color: #ffffff;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .snapshot-tagline {
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.65);
-  margin-bottom: 26px;
+  margin-bottom: 18px;
 }
 
 .snapshot-list {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .snapshot-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px 0;
+  gap: 14px;
+  padding: 11px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .snapshot-row span {
@@ -102,145 +102,125 @@
   text-align: right;
 }
 
-/* Team Cards */
+/* Compact Partner Cards (No Photos) */
 .team-cards-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 22px;
   max-width: 960px;
   margin: 0 auto;
 }
 
-.team-profile-card {
-  overflow: hidden;
+.team-compact-card {
+  padding: 26px;
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
-.team-photo-box {
-  aspect-ratio: 4 / 3;
-  width: 100%;
-  background: var(--navy);
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
-}
-
-.team-photo-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
-  display: block;
-}
-
-.team-monogram-fill {
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(circle at 75% 25%, rgba(37, 99, 235, 0.35), transparent 50%),
-    linear-gradient(135deg, #091024 0%, #172349 100%);
+.team-compact-head {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.team-monogram-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  color: #ffffff;
-}
-
-.team-monogram-fill span {
-  font-family: var(--font-display);
-  font-size: 56px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  line-height: 1;
-}
-
-.team-monogram-fill small {
-  font-family: var(--font-display);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.team-profile-body {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  flex-shrink: 0;
 }
 
 .team-profile-role {
+  display: block;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 8px;
+  margin-bottom: 3px;
 }
 
-.team-profile-body h3 {
-  font-size: 24px;
+.team-compact-head h3 {
+  font-size: 21px;
   color: var(--navy);
-  margin-bottom: 10px;
 }
 
-.team-profile-body p {
-  font-size: 14.5px;
+.team-compact-card p {
+  font-size: 14px;
   color: var(--body);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   flex: 1;
 }
 
 .team-tags-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
+}
+
+.mini-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
 }
 
 /* Values Grid */
 .values-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  gap: 18px;
 }
 
 .value-card {
-  padding: 28px 24px;
+  padding: 22px 20px;
   height: 100%;
   border-top: 3px solid var(--accent);
 }
 
 .value-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .value-card h3 {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--navy);
-  margin-bottom: 10px;
+  margin-bottom: 7px;
 }
 
 .value-card p {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--body);
 }
 
 @media (max-width: 1024px) {
   .story-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 28px;
   }
   .values-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -252,13 +232,14 @@
   .values-grid {
     grid-template-columns: 1fr;
   }
+  .team-compact-card,
   .about-snapshot-card {
-    padding: 28px 22px;
+    padding: 22px 18px;
   }
   .snapshot-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 3px;
   }
   .snapshot-row strong {
     text-align: left;

@@ -10,8 +10,6 @@ import {
   Lock,
   MessageCircle,
   Play,
-  Share2,
-  Sparkles,
   X,
 } from 'lucide-react';
 import {
@@ -19,7 +17,6 @@ import {
   caseStudies,
   editingMotionShowcase,
   portfolioCategories,
-  socialMediaShowcase,
 } from '../data/caseStudies.js';
 import { siteConfig } from '../data/siteConfig.js';
 import Reveal from '../components/Reveal.jsx';
@@ -122,8 +119,6 @@ export default function Portfolio() {
     activeFilter === 'All' || activeFilter === 'AI Videos & UGC Ads';
   const showEditingSection =
     activeFilter === 'All' || activeFilter === 'Video Editing & Motion Graphics';
-  const showSocialSection =
-    activeFilter === 'All' || activeFilter === 'Social Media';
 
   return (
     <>
@@ -136,24 +131,24 @@ export default function Portfolio() {
             Built For <span className="accent-text">Clarity, Craft &amp; Conversion</span>
           </h1>
           <p>
-            Explore live portfolio websites, verified social media management results, 5 AI/UGC/garment reels, and 4 Adobe Premiere Pro &amp; Claude Code motion graphics edits.
+            Explore live portfolio websites, verified social media results, AI garment &amp; UGC video reels, and Adobe Premiere Pro &amp; Claude Code motion graphics.
           </p>
 
           <div className="portfolio-summary-pills">
             <span className="summary-pill">
-              <Film size={15} className="icon-accent" /> 9 Playable Video Reels
+              <Layers size={14} className="icon-accent" /> {caseStudies.length} Real Projects
             </span>
             <span className="summary-pill">
-              <Layers size={15} className="icon-accent" /> {caseStudies.length} Case Studies &amp; Live Sites
+              <Film size={14} className="icon-accent" /> 9 Playable Video Reels
             </span>
             <span className="summary-pill">
-              <Lock size={14} className="icon-accent" /> Protected Media Previews
+              <Lock size={13} className="icon-accent" /> Protected Media Previews
             </span>
           </div>
         </div>
       </section>
 
-      {/* CASE STUDIES 3×3 GRID */}
+      {/* UNIFIED PORTFOLIO PROJECT GRID */}
       <section className="section section-white portfolio-main">
         <div className="container">
           <div className="filter-tabs-wrapper" role="tablist" aria-label="Filter portfolio by category">
@@ -174,7 +169,7 @@ export default function Portfolio() {
 
           <div className="portfolio-grid">
             {filteredGridItems.map((item, idx) => (
-              <Reveal key={item.slug} delay={idx * 40} className="grid-stretch">
+              <Reveal key={item.slug} delay={idx * 55} className="grid-stretch">
                 <article className="portfolio-card surface-card">
                   <div className="portfolio-image-wrap protected-media">
                     <img src={item.image} alt={item.title} loading="lazy" draggable={false} />
@@ -182,6 +177,9 @@ export default function Portfolio() {
                     <span className={`card-status-badge ${item.status === 'Live Project' ? 'is-live' : ''}`}>
                       {item.badgeLabel || item.status}
                     </span>
+                    {item.evidence && (
+                      <span className="media-watermark">&copy; HS Solutions</span>
+                    )}
                   </div>
 
                   <div className="portfolio-content">
@@ -209,12 +207,17 @@ export default function Portfolio() {
                           <>
                             <Play size={13} /> Watch &amp; Case Study
                           </>
+                        ) : item.evidence ? (
+                          <>
+                            View Proof &amp; Metrics <ArrowRight size={14} />
+                          </>
                         ) : (
                           <>
                             Case Study <ArrowRight size={14} />
                           </>
                         )}
                       </button>
+
                       {item.liveUrl && (
                         <a
                           href={item.liveUrl}
@@ -225,9 +228,10 @@ export default function Portfolio() {
                           Live Site <ArrowUpRight size={14} />
                         </a>
                       )}
+
                       {!item.liveUrl && item.showcaseId && (
                         <a href={`#${item.showcaseId}`} className="card-live-link">
-                          {item.videos ? 'Jump to Reels' : 'View Results'} <ArrowUpRight size={14} />
+                          Watch Reels <ArrowUpRight size={14} />
                         </a>
                       )}
                     </div>
@@ -239,145 +243,81 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* SHOWCASE 01: AI VIDEOS, AI GARMENT MODEL-LOOK & UGC ADS */}
+      {/* REEL ROW 01 — ALL 5 VIDEOS IN ONE SINGLE ROW */}
       {showAiUgcSection && (
         <section id={aiUgcShowcase.id} className="section section-surface showcase-section">
           <div className="container">
-            <div className="section-head">
-              <span className="eyebrow">{aiUgcShowcase.eyebrow}</span>
-              <h2>{aiUgcShowcase.title}</h2>
-              <p>{aiUgcShowcase.subtitle}</p>
-            </div>
+            <Reveal>
+              <div className="section-head">
+                <span className="eyebrow">{aiUgcShowcase.eyebrow}</span>
+                <h2>{aiUgcShowcase.title}</h2>
+                <p>{aiUgcShowcase.subtitle}</p>
+              </div>
+            </Reveal>
 
-            <div className="showcase-pillars-grid cols-4">
-              {aiUgcShowcase.pillars.map((p) => (
-                <div key={p.label} className="showcase-pillar-card">
-                  <Sparkles size={16} className="icon-accent" />
-                  <h3>{p.label}</h3>
-                  <p>{p.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="reels-grid reels-grid-5">
-              {aiUgcShowcase.videos.map((v) => (
-                <VideoReelCard key={v.id} video={v} onPlayStart={handlePlayStart} />
-              ))}
-            </div>
+            <Reveal delay={90}>
+              <div className="reels-row reels-row-5">
+                {aiUgcShowcase.videos.map((v) => (
+                  <VideoReelCard key={v.id} video={v} onPlayStart={handlePlayStart} />
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
       )}
 
-      {/* SHOWCASE 02: VIDEO EDITING & CLAUDE CODE / ANTIGRAVITY MOTION GRAPHICS */}
+      {/* REEL ROW 02 — ALL 4 VIDEOS IN ONE SINGLE ROW */}
       {showEditingSection && (
         <section id={editingMotionShowcase.id} className="section section-white showcase-section">
           <div className="container">
-            <div className="section-head">
-              <span className="eyebrow">{editingMotionShowcase.eyebrow}</span>
-              <h2>{editingMotionShowcase.title}</h2>
-              <p>{editingMotionShowcase.subtitle}</p>
-            </div>
+            <Reveal>
+              <div className="section-head">
+                <span className="eyebrow">{editingMotionShowcase.eyebrow}</span>
+                <h2>{editingMotionShowcase.title}</h2>
+                <p>{editingMotionShowcase.subtitle}</p>
+              </div>
+            </Reveal>
 
-            <div className="showcase-pillars-grid cols-2">
-              {editingMotionShowcase.pillars.map((p) => (
-                <div key={p.label} className="showcase-pillar-card">
-                  <Film size={16} className="icon-accent" />
-                  <h3>{p.label}</h3>
-                  <p>{p.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="reels-grid reels-grid-4">
-              {editingMotionShowcase.videos.map((v) => (
-                <VideoReelCard key={v.id} video={v} onPlayStart={handlePlayStart} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* SHOWCASE 03: REAL SOCIAL MEDIA MANAGEMENT RESULTS */}
-      {showSocialSection && (
-        <section id={socialMediaShowcase.id} className="section section-surface showcase-section">
-          <div className="container">
-            <div className="section-head">
-              <span className="eyebrow">{socialMediaShowcase.eyebrow}</span>
-              <h2>{socialMediaShowcase.title}</h2>
-              <p>{socialMediaShowcase.subtitle}</p>
-            </div>
-
-            <div className="social-proof-stack">
-              {socialMediaShowcase.clients.map((client) => (
-                <article key={client.slug} className="social-proof-card">
-                  <div className="social-proof-head">
-                    <div>
-                      <span className="social-client-tag">
-                        <Share2 size={13} /> {client.tag}
-                      </span>
-                      <h3>{client.title}</h3>
-                      <p>{client.summary}</p>
-                    </div>
-                  </div>
-
-                  <div className="social-stats-row">
-                    {client.stats.map((st) => (
-                      <div key={st.label} className="social-stat-box">
-                        <strong>{st.value}</strong>
-                        <span>{st.label}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className={`evidence-grid cols-${client.evidence.length}`}>
-                    {client.evidence.map((ev) => (
-                      <figure key={ev.title} className="evidence-card">
-                        <div className="evidence-img-wrap protected-media">
-                          <img src={ev.image} alt={ev.title} loading="lazy" draggable={false} />
-                          <div className="media-shield" aria-hidden="true" />
-                          <span className="media-watermark">&copy; HS Solutions</span>
-                        </div>
-                        <figcaption>
-                          <strong>{ev.title}</strong>
-                          <span>{ev.caption}</span>
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
+            <Reveal delay={90}>
+              <div className="reels-row reels-row-4">
+                {editingMotionShowcase.videos.map((v) => (
+                  <VideoReelCard key={v.id} video={v} onPlayStart={handlePlayStart} />
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
       )}
 
       {/* Bottom CTA */}
-      <section className="section section-white">
+      <section className="section section-surface">
         <div className="container">
-          <div className="cta-band">
-            <div className="cta-band-copy">
-              <span className="eyebrow eyebrow-light">Start Your Project</span>
-              <h2>Want AI reels, motion graphics, social growth, or a website like these?</h2>
-              <p>Share your brand, product photos, or website references — we will plan the right scope and timeline.</p>
+          <Reveal>
+            <div className="cta-band">
+              <div className="cta-band-copy">
+                <span className="eyebrow eyebrow-light">Start Your Project</span>
+                <h2>Want websites, AI reels, motion graphics, or social growth like this?</h2>
+                <p>Share your requirements or product photos — we will respond within 24 hours with a clear plan.</p>
+              </div>
+              <div className="cta-band-actions">
+                <button type="button" className="btn btn-accent" onClick={() => setCalendlyOpen(true)}>
+                  Book Strategy Call <ArrowRight size={15} />
+                </button>
+                <a
+                  href={siteConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-light"
+                >
+                  <MessageCircle size={15} /> WhatsApp Us
+                </a>
+              </div>
             </div>
-            <div className="cta-band-actions">
-              <button type="button" className="btn btn-accent" onClick={() => setCalendlyOpen(true)}>
-                Book Strategy Call <ArrowRight size={16} />
-              </button>
-              <a
-                href={siteConfig.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-light"
-              >
-                <MessageCircle size={16} /> WhatsApp Us
-              </a>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Case Study Modal */}
+      {/* Case Study Modal (Displays live screenshots, Social Media evidence & stats, or playable reels) */}
       {selectedStudy && (
         <div
           className="case-study-modal-overlay"

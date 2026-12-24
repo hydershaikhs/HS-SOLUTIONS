@@ -1,45 +1,44 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react';
 
-export default function Reveal({ children, delay = 0, direction = 'up', className = '' }) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
+export default function Reveal({ children, delay = 0, className = '' }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    const el = ref.current;
+    if (!el) return;
 
-    // Fallback timer: force visibility if IntersectionObserver doesn't fire
-    const fallbackTimer = setTimeout(() => {
-      setVisible(true)
-    }, 1200 + delay)
+    // Immediate reveal if already inside the initial viewport on mount
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      const raf = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(raf);
+    }
 
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true)
-          clearTimeout(fallbackTimer)
-          obs.unobserve(el)
+          setVisible(true);
+          obs.unobserve(el);
         }
       },
-      { 
-        threshold: 0.01,
-        rootMargin: '0px 0px -20px 0px'
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -48px 0px',
       }
-    )
-    obs.observe(el)
-    return () => {
-      obs.disconnect()
-      clearTimeout(fallbackTimer)
-    }
-  }, [delay])
+    );
+
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   return (
     <div
       ref={ref}
-      className={`reveal reveal-${direction} ${visible ? 'reveal-visible' : ''} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      className={`reveal ${visible ? 'reveal-visible' : ''} ${className}`}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
     </div>
-  )
+  );
 }
