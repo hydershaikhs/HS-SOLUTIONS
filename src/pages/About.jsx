@@ -34,7 +34,7 @@ const values = [
   {
     icon: Award,
     title: 'AI-Accelerated Craft',
-    desc: 'From Vercel web builds to AI garment reels and Claude Code motion graphics, we ship faster at studio quality.',
+    desc: 'From custom website builds to AI garment reels and Claude Code motion graphics, we ship faster at studio quality.',
   },
 ];
 
@@ -72,7 +72,7 @@ export default function About() {
                 Businesses often end up juggling separate vendors — one developer for a website, another editor for reels, another team for garment shoots, and another manager for social media.
               </p>
               <p>
-                We built <strong>HS Solutions</strong> in <strong>{siteConfig.location}</strong> to bring everything under one structured, partner-led roof: modern websites ready for Vercel, AI videos &amp; garment model-look reels, UGC ads, Premiere Pro &amp; Claude Code motion graphics, and consistent social media management.
+                We built <strong>HS Solutions</strong> in <strong>{siteConfig.location}</strong> to bring everything under one structured, partner-led roof: custom websites launched live on your domain, AI videos &amp; garment model-look reels, UGC ads, Premiere Pro &amp; Claude Code motion graphics, and consistent social media management.
               </p>
 
               <div className="story-highlights">
@@ -116,8 +116,8 @@ export default function About() {
                   <strong>{siteConfig.responseSla}</strong>
                 </div>
                 <div className="snapshot-row">
-                  <span>Deployment Stack</span>
-                  <strong>React, Vite &amp; Vercel</strong>
+                  <span>Technology Stack</span>
+                  <strong>React, Vite &amp; Cloud Hosting</strong>
                 </div>
               </div>
 

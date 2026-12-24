@@ -8,17 +8,17 @@ export const services = [
     short:
       'Responsive portfolio websites, conversion-ready e-commerce stores, and personal portfolio sites engineered for speed and clarity.',
     detail:
-      'We design and build clean, fast, mobile-first websites tailored to your brand and business goals — from business and agency portfolios to e-commerce storefronts and sleek personal portfolio websites deployed cleanly on Vercel.',
-    highlights: ['Portfolio Websites', 'E-Commerce Stores', 'Personal Portfolios', 'Vercel-Ready Builds'],
+      'We design and build clean, fast, mobile-first websites tailored to your brand and business goals — from company portfolios to e-commerce storefronts and sleek personal portfolio websites launched live on your domain.',
+    highlights: ['Portfolio Websites', 'E-Commerce Stores', 'Personal Portfolios', 'Custom Domain Launch'],
     deliverables: [
       'Business & Agency Portfolio Websites',
       'Custom E-Commerce Storefronts & Catalog UX',
       'Personal Portfolio & Creator Websites',
       'Mobile-First Responsive Layouts & Clean Navigation',
-      'SEO Structure, Fast Loading & Performance Setup',
-      'Vercel Deployment, Domain & Ongoing Support',
+      'SEO Structure, Fast Loading & Speed Optimization',
+      'Live Domain Setup, Cloud Hosting & Support',
     ],
-    tools: ['React & Vite', 'Next.js', 'Tailwind / CSS3', 'Vercel', 'Responsive UX'],
+    tools: ['React & Vite', 'Next.js', 'Tailwind / CSS3', 'Cloud Hosting', 'Responsive UX'],
   },
   {
     slug: 'video-ai-production',

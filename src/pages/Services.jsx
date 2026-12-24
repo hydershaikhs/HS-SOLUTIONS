@@ -129,7 +129,7 @@ export default function Services() {
             <div className="section-head">
               <span className="eyebrow">Website Specialization</span>
               <h2>Types Of Websites We Build</h2>
-              <p>Focused, fast, mobile-first web experiences tailored to your brand and deployed cleanly on Vercel.</p>
+              <p>Focused, fast, mobile-first web experiences tailored to your brand and launched on your live domain.</p>
             </div>
           </Reveal>
 

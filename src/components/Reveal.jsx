@@ -23,8 +23,8 @@ export default function Reveal({ children, delay = 0, className = '' }) {
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -48px 0px',
+        threshold: 0.01,
+        rootMargin: '0px 0px 40px 0px',
       }
     );
 

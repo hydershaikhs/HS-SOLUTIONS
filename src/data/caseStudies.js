@@ -1,12 +1,5 @@
 import { portfolioImages } from './portfolioImages.js';
 
-/*
-  HOW TO ADD NEW LIVE PROJECTS:
-  1. Place a 16:9 image in `src/assets/portfolio-real/`.
-  2. Import it in `src/data/portfolioImages.js`.
-  3. Add an entry to `caseStudies` below.
-*/
-
 export const portfolioCategories = [
   'All',
   'Website Development',
@@ -17,7 +10,6 @@ export const portfolioCategories = [
 
 export const aiUgcShowcase = {
   id: 'ai-videos-ugc-ads',
-  eyebrow: 'Reel Row 01',
   title: 'AI Videos, Garment Look & UGC Ads',
   subtitle: 'Five vertical 9:16 reels — AI narratives, modern garment look, talking-head presenter, and UGC AI ads.',
   videos: [
@@ -86,7 +78,6 @@ export const aiUgcShowcase = {
 
 export const editingMotionShowcase = {
   id: 'video-editing-motion-graphics',
-  eyebrow: 'Reel Row 02',
   title: 'Premiere Pro & Claude Code Motion Graphics',
   subtitle: 'Commercial edits in Adobe Premiere Pro paired with code-driven 1080×1920 motion graphics built using Claude Code & Antigravity.',
   videos: [
@@ -141,7 +132,37 @@ export const editingMotionShowcase = {
   ],
 };
 
-// Clean 6-project real portfolio (3×2 symmetric grid on desktop)
+export const clientReviews = [
+  {
+    name: 'Bilal Qureshi',
+    role: 'Retail Operations Lead',
+    company: 'FR Software Solutions',
+    service: 'Video Editing & Social Media',
+    rating: 5,
+    quote:
+      'HS Solutions turned our technical POS software features into crisp Premiere Pro reels and clean LinkedIn & Facebook carousels. Our organic reach jumped +240% and retail store owners began messaging us directly.',
+  },
+  {
+    name: 'Anum Siddiqui',
+    role: 'Founder',
+    company: 'Saadgi Wear',
+    service: 'AI Garment & Organic Social',
+    rating: 5,
+    quote:
+      'Their styling reels, consistent Instagram & TikTok scheduling, and AI garment visuals helped us grow +380% organically without overspending on studio shoots — converting views straight into WhatsApp orders.',
+  },
+  {
+    name: 'Shaikh Muhammad Rafay',
+    role: 'Video Editor & Creator',
+    company: 'Personal Portfolio Client',
+    service: 'Website Development',
+    rating: 5,
+    quote:
+      'Clean typography, fast loading on both desktop and mobile, and a clear project layout that presents my editing skills professionally to clients right from the first scroll.',
+  },
+];
+
+// Unified 6-project portfolio (3×2 symmetric grid)
 export const caseStudies = [
   {
     slug: 'shaikh-muhammad-rafay-portfolio',
@@ -155,14 +176,14 @@ export const caseStudies = [
       'Clean light-mode personal website for video editor Shaikh Muhammad Rafay highlighting Adobe Premiere Pro skills, featured edits, and inquiries.',
     goal: 'Present a sharp editing identity across YouTube long-form edits, 9:16 reels, and color grading.',
     solution:
-      'Built a fast, mobile-first portfolio with portrait framing, skill breakdown, project categories, and Vercel deployment.',
+      'Built a fast, mobile-first portfolio with portrait framing, skill breakdown, project categories, and seamless live web hosting.',
     deliverables: [
       'Custom hero & personal branding',
       'Skills & editing philosophy sections',
       'Featured video category cards',
-      'Vercel hosting & contact flow',
+      'Live domain hosting & contact flow',
     ],
-    tools: ['Web Design', 'Responsive UI', 'Vercel'],
+    tools: ['Web Design', 'Responsive UI', 'Live Hosting'],
     liveUrl: 'https://shaikhmuhammadrafay.vercel.app/',
   },
   {
@@ -177,14 +198,14 @@ export const caseStudies = [
       'Modern portfolio website with pill navigation, interactive case studies, verified social media analytics galleries, and CV download.',
     goal: 'Showcase real campaign work, social media growth proof, and editing capability clearly for clients and teams.',
     solution:
-      'Structured clean case-study routes with watermarked proof images, CV download, and fast Vercel hosting.',
+      'Structured clean case-study routes with watermarked proof images, CV download, and fast live cloud hosting.',
     deliverables: [
       'Pill navigation & bold hero section',
       'Interactive case-study proof pages',
       'CV download & direct contact links',
       'Responsive desktop & mobile UX',
     ],
-    tools: ['HTML / CSS / JS', 'Case Studies', 'Vercel'],
+    tools: ['HTML / CSS / JS', 'Case Studies', 'Live Hosting'],
     liveUrl: 'https://hydershaikhportfolio.vercel.app/',
   },
   {
@@ -207,7 +228,6 @@ export const caseStudies = [
       'Modern women’s wear AI garment look reel',
     ],
     tools: ['AI Video Engines', 'Google Flow AI', 'Premiere Pro'],
-    showcaseId: 'ai-videos-ugc-ads',
     videos: aiUgcShowcase.videos,
     liveUrl: '',
   },
@@ -231,7 +251,6 @@ export const caseStudies = [
       'Sound design & crisp 9:16 exports',
     ],
     tools: ['Premiere Pro', 'Claude Code', 'Antigravity'],
-    showcaseId: 'video-editing-motion-graphics',
     videos: editingMotionShowcase.videos,
     liveUrl: '',
   },

@@ -10,16 +10,18 @@ import {
   Code2,
   Layers,
   MessageCircle,
+  Quote,
   Share2,
   ShieldCheck,
   Sparkles,
+  Star,
   Users,
   Zap,
 } from 'lucide-react';
 import heroShowcase from '../assets/generated/hero-showcase.webp';
 import { services } from '../data/services.js';
 import { serviceImages } from '../data/serviceImages.js';
-import { caseStudies } from '../data/caseStudies.js';
+import { caseStudies, clientReviews } from '../data/caseStudies.js';
 import { siteConfig } from '../data/siteConfig.js';
 import Reveal from '../components/Reveal.jsx';
 import FaqItem from '../components/FaqItem.jsx';
@@ -47,7 +49,7 @@ const pillars = [
   {
     icon: Layers,
     title: 'Software-Grade Structure',
-    desc: 'Every website is cleanly engineered, mobile-first, fast-loading, and ready to scale smoothly on Vercel.',
+    desc: 'Every website is cleanly architected, mobile-first, fast-loading, and ready to scale smoothly on your live domain.',
   },
   {
     icon: Sparkles,
@@ -85,14 +87,14 @@ const processSteps = [
   {
     step: '04',
     title: 'Launch & Elevation',
-    text: 'We deploy cleanly to Vercel or publish across channels, verify devices, and refine results.',
+    text: 'We launch your website live on your domain or publish across channels, verify devices, and refine results.',
   },
 ];
 
 const faqs = [
   {
     q: 'What types of websites does HS Solutions build?',
-    a: 'We build company and agency portfolio websites, e-commerce storefronts, and personal portfolio websites — mobile-first, fast-loading, and ready for Vercel deployment.',
+    a: 'We build company and agency portfolio websites, e-commerce storefronts, and personal portfolio websites — mobile-first, fast-loading, and ready to launch live on your custom domain.',
   },
   {
     q: 'What is included in Video Editing & AI Production?',
@@ -151,7 +153,7 @@ export default function Home() {
 
               <div className="hero-trust-row">
                 <span className="hero-trust-item">
-                  <CheckCircle2 size={15} className="icon-accent" /> Vercel-Ready Web Builds
+                  <CheckCircle2 size={15} className="icon-accent" /> Custom Live Websites
                 </span>
                 <span className="hero-trust-item">
                   <CheckCircle2 size={15} className="icon-accent" /> AI Video &amp; Garment Look
@@ -170,7 +172,7 @@ export default function Home() {
                     <span />
                     <span />
                   </div>
-                  <span className="frame-url">hs-solutions.vercel.app</span>
+                  <span className="frame-url">hssolutions.studio</span>
                   <span className="frame-pill">Studio</span>
                 </div>
                 <div className="hero-frame-media protected-media">
@@ -205,32 +207,35 @@ export default function Home() {
             </Reveal>
           </div>
 
-          {/* Single-Line Infinite Marquee Strip */}
+          {/* Continuous Single-Line Marquee + Running Accent Beam */}
           <div className="capability-marquee" aria-label="What we deliver">
             <span className="capability-strip-label">What We Deliver</span>
             <div className="marquee-viewport">
               <div className="marquee-track">
-                {[...capabilityStrip, ...capabilityStrip].map((item, idx) => (
-                  <span key={`${item}-${idx}`} className="capability-chip">
-                    <span className="chip-dot" aria-hidden="true" />
-                    {item}
-                  </span>
-                ))}
+                {[...capabilityStrip, ...capabilityStrip, ...capabilityStrip, ...capabilityStrip].map(
+                  (item, idx) => (
+                    <span key={`${item}-${idx}`} className="capability-chip">
+                      <span className="chip-dot" aria-hidden="true" />
+                      {item}
+                    </span>
+                  )
+                )}
               </div>
             </div>
+            <div className="marquee-laser-line" aria-hidden="true" />
           </div>
         </div>
       </section>
 
-      {/* CORE SERVICES — SINGLE ROW ON DESKTOP */}
+      {/* OUR SERVICES — SINGLE ROW ON DESKTOP */}
       <section className="section section-surface">
         <div className="container">
           <Reveal>
             <div className="section-head-row">
               <div className="section-head">
-                <span className="eyebrow">Core Services</span>
-                <h2>Everything Your Brand Needs Under One Roof</h2>
-                <p>Three focused disciplines built to sharpen your online presence, produce faster, and grow cleanly.</p>
+                <span className="eyebrow">What We Build &amp; Manage</span>
+                <h2>Our Services</h2>
+                <p>Websites, AI &amp; commercial video production, and social media management built to help brands grow.</p>
               </div>
               <Link to="/services" className="btn btn-outline btn-sm">
                 Full Service Details <ArrowRight size={14} />
@@ -290,7 +295,7 @@ export default function Home() {
               <div className="section-head">
                 <span className="eyebrow">Selected Work</span>
                 <h2>Live Sites, AI Reels &amp; Social Results</h2>
-                <p>Explore live portfolio builds, playable AI &amp; Premiere Pro reels, and verified social growth case studies.</p>
+                <p>Explore live portfolio builds, AI &amp; Premiere Pro case studies, and verified social growth results.</p>
               </div>
               <Link to="/portfolio" className="btn btn-primary btn-sm">
                 View Full Portfolio <ArrowRight size={14} />
@@ -301,7 +306,7 @@ export default function Home() {
           <div className="home-work-grid">
             {featuredHomeWork.map((item, idx) => (
               <Reveal key={item.slug} delay={idx * 90} className="grid-stretch">
-                <Link to={item.showcaseId ? `/portfolio#${item.showcaseId}` : '/portfolio'} className="home-work-card surface-card">
+                <Link to="/portfolio" className="home-work-card surface-card">
                   <div className="home-work-media protected-media">
                     <img src={item.image} alt={item.title} loading="lazy" draggable={false} />
                     <div className="media-shield" aria-hidden="true" />
@@ -379,7 +384,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DARK MINIMALIST FAQ SECTION (CLEAN + TOGGLE WITH HAIRLINE DIVIDERS) */}
+      {/* CLIENT REVIEWS */}
+      <section className="section section-surface">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <span className="eyebrow">Client Reviews</span>
+              <h2>Trusted By Growing Brands &amp; Creators</h2>
+              <p>Feedback from clients we have supported across websites, video production, and organic social media.</p>
+            </div>
+          </Reveal>
+
+          <div className="reviews-grid">
+            {clientReviews.map((rev, idx) => (
+              <Reveal key={rev.name} delay={idx * 85} className="grid-stretch">
+                <article className="review-card surface-card">
+                  <div className="review-top">
+                    <div className="review-stars" aria-label={`${rev.rating} out of 5 stars`}>
+                      {[...Array(rev.rating)].map((_, i) => (
+                        <Star key={i} size={14} fill="#2563EB" color="#2563EB" />
+                      ))}
+                    </div>
+                    <span className="review-service-pill">{rev.service}</span>
+                  </div>
+
+                  <Quote size={20} className="review-quote-icon" />
+                  <p className="review-text">&ldquo;{rev.quote}&rdquo;</p>
+
+                  <div className="review-author">
+                    <div className="review-avatar" aria-hidden="true">
+                      {rev.name
+                        .split(' ')
+                        .slice(0, 2)
+                        .map((n) => n[0])
+                        .join('')}
+                    </div>
+                    <div>
+                      <strong>{rev.name}</strong>
+                      <span>
+                        {rev.role} &bull; {rev.company}
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DARK MINIMALIST FAQ SECTION */}
       <section className="section section-navy faq-dark-section">
         <div className="container">
           <div className="faq-split-layout">

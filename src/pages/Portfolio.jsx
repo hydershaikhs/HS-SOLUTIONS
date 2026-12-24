@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useLocation } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,9 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import {
-  aiUgcShowcase,
   caseStudies,
-  editingMotionShowcase,
   portfolioCategories,
 } from '../data/caseStudies.js';
 import { siteConfig } from '../data/siteConfig.js';
@@ -23,63 +20,14 @@ import Reveal from '../components/Reveal.jsx';
 import CalendlyModal from '../components/CalendlyModal.jsx';
 import './Portfolio.css';
 
-function VideoReelCard({ video, onPlayStart }) {
-  return (
-    <article className="reel-card surface-card">
-      <div
-        className="reel-player-wrap protected-media"
-        onContextMenu={(e) => e.preventDefault()}
-        onDragStart={(e) => e.preventDefault()}
-      >
-        <video
-          src={video.src}
-          poster={video.poster}
-          controls
-          controlsList="nodownload noremoteplayback"
-          disablePictureInPicture
-          disableRemotePlayback
-          playsInline
-          preload="metadata"
-          className="reel-video"
-          onPlay={onPlayStart}
-          onContextMenu={(e) => e.preventDefault()}
-          onDragStart={(e) => e.preventDefault()}
-        />
-        <span className="reel-badge">{video.badge}</span>
-        <span className="reel-duration">{video.format}</span>
-        <span className="media-watermark reel-watermark">&copy; HS Solutions</span>
-      </div>
-      <div className="reel-body">
-        <h3>{video.title}</h3>
-        <span className="reel-subtitle">{video.subtitle}</span>
-        <p>{video.analysis}</p>
-        <div className="reel-tags">
-          {video.tags.map((tag) => (
-            <span key={tag} className="mini-tool-chip">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export default function Portfolio() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedStudy, setSelectedStudy] = useState(null);
   const [calendlyOpen, setCalendlyOpen] = useState(false);
-  const location = useLocation();
 
   useEffect(() => {
     document.title = 'Portfolio | HS Solutions — Build • Create • Elevate';
-    if (location.hash) {
-      const target = document.getElementById(location.hash.replace('#', ''));
-      if (target) {
-        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-      }
-    }
-  }, [location.hash]);
+  }, []);
 
   useEffect(() => {
     if (selectedStudy) {
@@ -115,23 +63,18 @@ export default function Portfolio() {
       ? caseStudies.length
       : caseStudies.filter((item) => item.category === cat).length;
 
-  const showAiUgcSection =
-    activeFilter === 'All' || activeFilter === 'AI Videos & UGC Ads';
-  const showEditingSection =
-    activeFilter === 'All' || activeFilter === 'Video Editing & Motion Graphics';
-
   return (
     <>
       <section className="page-header">
         <div className="container page-header-inner">
           <span className="badge-soft">
-            <span className="badge-dot" /> Selected Work &amp; Live Reels
+            <span className="badge-dot" /> Selected Work &amp; Live Projects
           </span>
           <h1>
             Built For <span className="accent-text">Clarity, Craft &amp; Conversion</span>
           </h1>
           <p>
-            Explore live portfolio websites, verified social media results, AI garment &amp; UGC video reels, and Adobe Premiere Pro &amp; Claude Code motion graphics.
+            Explore all of our real projects in one place — live portfolio websites, AI &amp; garment reels, Premiere Pro &amp; Claude Code motion graphics, and verified social media growth.
           </p>
 
           <div className="portfolio-summary-pills">
@@ -139,7 +82,7 @@ export default function Portfolio() {
               <Layers size={14} className="icon-accent" /> {caseStudies.length} Real Projects
             </span>
             <span className="summary-pill">
-              <Film size={14} className="icon-accent" /> 9 Playable Video Reels
+              <Film size={14} className="icon-accent" /> 9 Playable Video Reels Inside Case Studies
             </span>
             <span className="summary-pill">
               <Lock size={13} className="icon-accent" /> Protected Media Previews
@@ -205,7 +148,7 @@ export default function Portfolio() {
                       >
                         {item.videos ? (
                           <>
-                            <Play size={13} /> Watch &amp; Case Study
+                            <Play size={13} /> Watch Reels &amp; Details
                           </>
                         ) : item.evidence ? (
                           <>
@@ -228,12 +171,6 @@ export default function Portfolio() {
                           Live Site <ArrowUpRight size={14} />
                         </a>
                       )}
-
-                      {!item.liveUrl && item.showcaseId && (
-                        <a href={`#${item.showcaseId}`} className="card-live-link">
-                          Watch Reels <ArrowUpRight size={14} />
-                        </a>
-                      )}
                     </div>
                   </div>
                 </article>
@@ -242,52 +179,6 @@ export default function Portfolio() {
           </div>
         </div>
       </section>
-
-      {/* REEL ROW 01 — ALL 5 VIDEOS IN ONE SINGLE ROW */}
-      {showAiUgcSection && (
-        <section id={aiUgcShowcase.id} className="section section-surface showcase-section">
-          <div className="container">
-            <Reveal>
-              <div className="section-head">
-                <span className="eyebrow">{aiUgcShowcase.eyebrow}</span>
-                <h2>{aiUgcShowcase.title}</h2>
-                <p>{aiUgcShowcase.subtitle}</p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={90}>
-              <div className="reels-row reels-row-5">
-                {aiUgcShowcase.videos.map((v) => (
-                  <VideoReelCard key={v.id} video={v} onPlayStart={handlePlayStart} />
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* REEL ROW 02 — ALL 4 VIDEOS IN ONE SINGLE ROW */}
-      {showEditingSection && (
-        <section id={editingMotionShowcase.id} className="section section-white showcase-section">
-          <div className="container">
-            <Reveal>
-              <div className="section-head">
-                <span className="eyebrow">{editingMotionShowcase.eyebrow}</span>
-                <h2>{editingMotionShowcase.title}</h2>
-                <p>{editingMotionShowcase.subtitle}</p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={90}>
-              <div className="reels-row reels-row-4">
-                {editingMotionShowcase.videos.map((v) => (
-                  <VideoReelCard key={v.id} video={v} onPlayStart={handlePlayStart} />
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
 
       {/* Bottom CTA */}
       <section className="section section-surface">
@@ -317,7 +208,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Case Study Modal (Displays live screenshots, Social Media evidence & stats, or playable reels) */}
+      {/* Case Study Modal (Displays live screenshots, Social Media evidence & stats, or playable 9:16 reels) */}
       {selectedStudy && (
         <div
           className="case-study-modal-overlay"
@@ -385,10 +276,12 @@ export default function Portfolio() {
                         onDragStart={(e) => e.preventDefault()}
                       />
                       <span className="reel-badge">{v.badge}</span>
+                      <span className="reel-duration">{v.format}</span>
                       <span className="media-watermark reel-watermark">&copy; HS Solutions</span>
                     </div>
                     <h4>{v.title}</h4>
                     <p>{v.subtitle}</p>
+                    <small className="modal-reel-analysis">{v.analysis}</small>
                   </div>
                 ))}
               </div>
