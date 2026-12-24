@@ -1,9 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, Calendar, Sparkles } from 'lucide-react';
-import logoWide from '../assets/logo-wide.png';
-import CalendlyModal from './CalendlyModal';
+import { Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
+import hsMarkNavy from '../assets/brand/hs-mark-navy.png';
+import { siteConfig } from '../data/siteConfig.js';
+import CalendlyModal from './CalendlyModal.jsx';
 import './Navbar.css';
+
+const navItems = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/services', label: 'Services' },
+  { to: '/portfolio', label: 'Portfolio' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -12,77 +21,134 @@ export default function Navbar() {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 18);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     setMobileOpen(false);
-    window.scrollTo(0, 0);
-  }, [location]);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle('nav-locked', mobileOpen);
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.classList.remove('nav-locked');
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileOpen]);
 
   return (
     <>
-      <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
+      <header className={`navbar-header ${scrolled ? 'scrolled' : ''} ${mobileOpen ? 'menu-open' : ''}`}>
         <div className="container navbar-container">
-          <Link to="/" className="navbar-brand">
-            <img src={logoWide} alt="HS Creatives" className="brand-logo" />
+          {/* Transparent HS Mark + Crisp Wordmark */}
+          <Link to="/" className="navbar-brand" aria-label="HS Solutions Home">
+            <img src={hsMarkNavy} alt="HS Solutions" className="brand-mark" />
+            <span className="brand-wordmark">
+              <span className="brand-title">{siteConfig.shortName}</span>
+              <span className="brand-tagline">BUILD &bull; CREATE &bull; ELEVATE</span>
+            </span>
           </Link>
 
-          {/* Desktop Nav links */}
-          <nav className="nav-links">
-            <NavLink to="/" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              Home
-            </NavLink>
-            <NavLink to="/services" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              Services
-            </NavLink>
-            <NavLink to="/portfolio" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              Portfolio
-            </NavLink>
-            <NavLink to="/about" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              About Us
-            </NavLink>
-            <NavLink to="/contact" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              Contact
-            </NavLink>
+          {/* Desktop Navigation */}
+          <nav className="nav-links" aria-label="Primary Navigation">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                {item.label}
+              </NavLink>
+            ))}
           </nav>
 
+          {/* Actions */}
           <div className="navbar-actions">
-            <button className="btn btn-gold navbar-cta-btn" onClick={() => setModalOpen(true)}>
-              <Calendar size={13} /> Book Strategy Call <ArrowRight size={13} className="cta-arrow" />
+            <button
+              type="button"
+              className="btn btn-primary btn-sm navbar-cta-btn"
+              onClick={() => setModalOpen(true)}
+            >
+              Book a Call <ArrowRight size={15} />
             </button>
 
             <button
-              className="mobile-toggle"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle Navigation"
+              type="button"
+              className={`mobile-toggle ${mobileOpen ? 'is-open' : ''}`}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
             >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileOpen ? <X size={22} strokeWidth={2.25} /> : <Menu size={22} strokeWidth={2.25} />}
             </button>
           </div>
         </div>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileOpen && (
-          <div className="mobile-drawer">
-            <div className="mobile-nav-links">
-              <NavLink to="/" className="mobile-link">Home</NavLink>
-              <NavLink to="/services" className="mobile-link">Services</NavLink>
-              <NavLink to="/portfolio" className="mobile-link">Portfolio</NavLink>
-              <NavLink to="/about" className="mobile-link">About Us</NavLink>
-              <NavLink to="/contact" className="mobile-link">Contact</NavLink>
-            </div>
-          </div>
-        )}
       </header>
+
+      {/* Mobile Backdrop */}
+      {mobileOpen && (
+        <div
+          className="mobile-backdrop"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Mobile Drawer */}
+      <aside
+        id="mobile-nav-drawer"
+        className={`mobile-drawer ${mobileOpen ? 'open' : ''}`}
+        aria-label="Mobile Navigation"
+        aria-hidden={!mobileOpen}
+      >
+        <nav className="mobile-nav-links">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => `mobile-link ${isActive ? 'active' : ''}`}
+              onClick={() => setMobileOpen(false)}
+            >
+              <span>{item.label}</span>
+              <ArrowRight size={16} className="mobile-link-arrow" />
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="mobile-drawer-footer">
+          <button
+            type="button"
+            className="btn btn-primary btn-full"
+            onClick={() => {
+              setMobileOpen(false);
+              setModalOpen(true);
+            }}
+          >
+            Book Strategy Call <ArrowRight size={16} />
+          </button>
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline btn-full"
+          >
+            <MessageCircle size={16} /> Chat on WhatsApp
+          </a>
+          <p className="mobile-drawer-meta">
+            {siteConfig.location} &bull; {siteConfig.phoneDisplay}
+          </p>
+        </div>
+      </aside>
 
       <CalendlyModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </>

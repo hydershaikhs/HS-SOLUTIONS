@@ -1,285 +1,350 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import * as Icons from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Clapperboard,
+  Clock,
+  Code2,
+  Layers,
+  MessageCircle,
+  Share2,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Users,
+  Zap,
+  Calendar,
+} from 'lucide-react';
+
+const serviceIconMap = {
+  Code2,
+  Clapperboard,
+  Target,
+  Share2,
+};
+import heroShowcase from '../assets/generated/hero-showcase.webp';
 import { services } from '../data/services.js';
 import { serviceImages } from '../data/serviceImages.js';
-import heroDashboard from '../assets/hero-dashboard.webp';
+import { caseStudies } from '../data/caseStudies.js';
+import { teamMembers } from '../data/team.js';
+import { siteConfig } from '../data/siteConfig.js';
 import Reveal from '../components/Reveal.jsx';
-import CountUp from '../components/CountUp.jsx';
 import FaqItem from '../components/FaqItem.jsx';
-import TestimonialCarousel from '../components/TestimonialCarousel.jsx';
 import CalendlyModal from '../components/CalendlyModal.jsx';
-import { 
-  TrendingUp, 
-  Target, 
-  Award, 
-  Zap, 
-  ArrowRight, 
-  Calendar, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Sparkles,
-  BarChart3,
-  Users,
-  Clock,
-  Check,
-  MessageCircle,
-  Briefcase,
-  Layers,
-  ArrowUpRight,
-  ShieldCheck as ShieldIcon
-} from 'lucide-react';
 import './Home.css';
 
-const stats = [
-  { value: 50, suffix: '+', label: 'Campaigns Structured' },
-  { value: 100, suffix: '%', label: 'Account Ownership & Transparency' },
-  { value: 24, suffix: 'h', label: 'Response Time SLA' },
-  { value: 4, suffix: '.9/5', label: 'Client Feedback Rating' },
-];
-
-const trustHighlights = [
-  { name: 'Aura Silk E-Commerce', proof: '₨ 30L+ Revenue Scaled' },
-  { name: 'PEPVIAL Global', proof: '+150% Organic Growth' },
-  { name: 'PlanetCert Brand', proof: '240K+ Viral Video Views' },
-  { name: 'Nationwide Medical', proof: '4.8x Meta Ads ROAS' },
-  { name: 'DevForge Tech', proof: '100% Account Transparency' },
-  { name: 'SaaSify Platforms', proof: 'High-Converting Copy' },
-  { name: 'Verified Meta Partner Strategy', proof: 'Sales-Focused Funnels' },
-  { name: 'Direct WhatsApp Support', proof: '< 24h Response SLA' }
+const capabilityStrip = [
+  'Portfolio Websites',
+  'E-Commerce Stores',
+  'Personal Portfolios',
+  'AI Garment Model Video',
+  'AI Photography',
+  'Video Editing',
+  'Meta Ads',
+  'Social Media Management',
 ];
 
 const pillars = [
   {
+    icon: Layers,
+    title: 'Software-Grade Structure',
+    desc: 'Every website and digital system is cleanly architected, mobile-first, fast-loading, and ready to scale on Vercel.',
+  },
+  {
+    icon: Sparkles,
+    title: 'AI + Creative Production',
+    desc: 'We blend hands-on editing with AI video generation and garment model-look production to deliver studio visuals faster.',
+  },
+  {
     icon: ShieldCheck,
-    title: '100% Account Transparency',
-    desc: 'You retain full administrative ownership of your Meta Ad accounts, pixels, and data. Zero gatekeeping.'
-  },
-  {
-    icon: Target,
-    title: 'Revenue & Sales First',
-    desc: 'Every campaign and asset is engineered strictly for customer acquisition, ROAS, and bottom-line profit.'
-  },
-  {
-    icon: Zap,
-    title: 'Senior Growth Engineers',
-    desc: 'Your campaigns are managed directly by experienced specialists with proven track records scaling brands.'
+    title: 'Full Account Ownership',
+    desc: 'You keep complete ownership of your code repository, domain, ad accounts, media assets, and analytics data.',
   },
   {
     icon: Clock,
-    title: 'Rapid 24-Hour SLA',
-    desc: 'Fast communication, direct WhatsApp access, and weekly performance reviews to keep you ahead of competitors.'
-  }
+    title: 'Direct Founder & Lead Access',
+    desc: 'Work directly with Hyder Shaikh and Abdul Rafay Shaikh with clear timelines and under-24-hour response times.',
+  },
 ];
 
 const processSteps = [
   {
     step: '01',
-    title: 'Audit & Funnel Discovery',
-    text: 'We analyze your ad account, audience behavior, competitor creatives, and brand presence to expose hidden growth bottlenecks.',
-    icon: Target
+    title: 'Discovery & Scope',
+    text: 'We align on your business goals, target audience, content needs, and required deliverables before starting.',
   },
   {
     step: '02',
-    title: 'High-Converting Creative & Strategy',
-    text: 'We construct a bulletproof growth blueprint with custom ad creatives, authentic UGC videos, and engaging social assets.',
-    icon: TrendingUp
+    title: 'Design & Architecture',
+    text: 'We map out page structure, brand styling, creative concepts, or ad funnel strategy for your review.',
   },
   {
     step: '03',
-    title: 'Agile Execution & Scaling',
-    text: 'High-converting Meta Ads, viral video edits, and branded social posts go live — managed by senior growth engineers.',
-    icon: Zap
+    title: 'Build & Production',
+    text: 'Websites are engineered cleanly, AI visuals and videos are produced, and campaigns are assembled with care.',
   },
   {
     step: '04',
-    title: 'ROI Optimization & Analysis',
-    text: 'We continuously test ad variations, analyze real-time ROAS metrics, and scale winning campaigns to accelerate revenue.',
-    icon: Award
+    title: 'Launch & Elevation',
+    text: 'We deploy to Vercel or launch live channels, test across devices, and refine performance around real feedback.',
   },
 ];
 
 const faqs = [
   {
-    q: 'What does your Meta Ads service include?',
-    a: 'We handle the complete Meta Ads lifecycle: custom funnel strategy, campaign setup on Meta Ads Manager, high-converting ad creative design, authentic UGC (User-Generated Content) ads, and continuous daily metric analysis to maximize your ROAS.',
+    q: 'What types of websites does HS Solutions build?',
+    a: 'We specialize in three core website types: business and agency portfolio websites, modern e-commerce storefronts, and custom personal portfolio websites for founders, creators, and freelancers — all responsive and ready for Vercel deployment.',
   },
   {
-    q: 'What video editing services do you offer?',
-    a: 'We edit high-retention short-form and long-form videos for YouTube, Instagram Reels, TikTok, and Facebook. Our edits feature dynamic subtitles, sound design, visual hooks, seamless flow, and modern AI video generation.',
+    q: 'What is included in your AI garment & model-look production?',
+    a: 'Part of our Video Editing & AI Production service: we transform apparel and garment products into studio-style model-look photography and short-form video reels using AI workflows combined with professional color grading and editing.',
   },
   {
-    q: 'What does your Social Media Management service cover?',
-    a: 'We take complete ownership of your social channels: custom branded post and carousel design, short-form reels planning, direct-response copywriting and captions, consistent scheduling, and in-depth growth analytics.',
+    q: 'Do you handle both creative assets and paid campaigns?',
+    a: 'Yes. We manage Meta Ads strategy, setup, and optimization alongside the video edits, AI visuals, and social media content that power high-performing campaigns.',
   },
   {
-    q: 'How do you structure campaigns to maximize ROAS?',
-    a: 'We combine rigorous audience testing, conversion-focused ad creatives, authentic UGC hooks, and daily data analytics within Meta Ads Manager to rapidly identify winners and scale profitably.',
+    q: 'Can you add our existing projects or custom branding later?',
+    a: 'Yes. Our website architecture uses clean, centralized data files so new portfolio items, live URLs, team photos, and service updates can be added cleanly anytime.',
   },
   {
-    q: 'How fast do we get started?',
-    a: 'Once we finalize our strategy session, onboarding begins within 24 hours. Your campaign architecture, creative designs, and content calendars are deployed without unnecessary delays.',
+    q: 'How do we start a project with HS Solutions?',
+    a: 'Book a quick strategy call using the button below or message us directly on WhatsApp. We reply within 24 hours with a clear plan, scope, and timeline.',
   },
 ];
 
+const featuredHomeWork = [
+  caseStudies.find((c) => c.slug === 'ecommerce-storefront'),
+  caseStudies.find((c) => c.slug === 'personal-portfolio-website'),
+  caseStudies.find((c) => c.slug === 'ai-garment-model-production'),
+].filter(Boolean);
+
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.defaultMuted = true;
-      videoRef.current.muted = true;
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Autoplay handled
-        });
-      }
-    }
-  }, []);
 
   return (
     <>
-      {/* HERO SECTION */}
+      {/* ============================================================
+          HERO SECTION
+          ============================================================ */}
       <section className="hero">
-        <div className="hero-glow-bg"></div>
         <div className="container hero-inner">
           <div className="hero-grid">
             <Reveal direction="left" className="hero-copy">
-              <div className="hero-badge">
-                <Sparkles size={14} className="gold-icon pulse-icon" /> HS Creatives • Create • Connect • Convert
-              </div>
+              <span className="badge-soft hero-badge">
+                <span className="badge-dot" /> HS Solutions &bull; {siteConfig.tagline}
+              </span>
 
               <h1 className="hero-title">
-                Scale Your Revenue With <span className="gold-gradient-text animated-gradient">Precision Meta Ads</span> & Creative Performance
+                Modern Websites, <span className="accent-text">AI Visuals</span> &amp; Growth Systems Built To Perform
               </h1>
 
               <p className="hero-sub">
-                From high-converting Meta Ads & UGC setups to viral short-form video editing, AI video generation, and full-suite social media management — engineered by HS Creatives to help brands Create, Connect, and Convert.
+                A software and digital solutions company crafting portfolio, e-commerce, and personal websites alongside AI video &amp; garment model production, video editing, Meta Ads, and social media management.
               </p>
 
               <div className="hero-actions">
-                <button className="btn btn-gold btn-glow shimmer-btn" onClick={() => setModalOpen(true)}>
-                  <Calendar size={18} /> Book Strategy Session <ArrowRight size={18} className="cta-arrow" />
-                </button>
-                <a 
-                  href="https://wa.me/923266739989" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="btn btn-outline-gold hover-glow"
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setModalOpen(true)}
                 >
-                  <MessageCircle size={18} /> Chat on WhatsApp
-                </a>
+                  <Calendar size={16} /> Book Strategy Call <ArrowRight size={16} />
+                </button>
+                <Link to="/portfolio" className="btn btn-outline">
+                  Explore Portfolio <ArrowUpRight size={16} />
+                </Link>
               </div>
 
-              <div className="hero-trust-pills">
-                <span className="trust-pill"><Check size={14} className="gold-icon" /> 100% Data-Driven</span>
-                <span className="trust-pill"><Check size={14} className="gold-icon" /> Full Account Transparency</span>
-                <span className="trust-pill"><Check size={14} className="gold-icon" /> Rapid 24h SLA</span>
+              <div className="hero-trust-row">
+                <span className="hero-trust-item">
+                  <CheckCircle2 size={15} className="icon-accent" /> Vercel-Ready Web Builds
+                </span>
+                <span className="hero-trust-item">
+                  <CheckCircle2 size={15} className="icon-accent" /> AI Video &amp; Model Look
+                </span>
+                <span className="hero-trust-item">
+                  <CheckCircle2 size={15} className="icon-accent" /> Direct Team Support
+                </span>
               </div>
             </Reveal>
 
             <Reveal direction="right" className="hero-visual-wrap">
-              <div className="hero-mockup glass-card interactive-mockup">
-                {/* Floating Badges */}
-                <div className="floating-badge badge-roas floating-anim-1">
-                  <TrendingUp size={16} className="gold-icon" />
-                  <div>
-                    <strong>Sales Focus</strong>
-                    <span>High ROAS Setup</span>
+              <div className="hero-frame">
+                <div className="hero-frame-bar">
+                  <div className="frame-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
                   </div>
+                  <span className="frame-url">hs-solutions.vercel.app</span>
+                  <span className="frame-pill">Studio</span>
                 </div>
-
-                <div className="floating-badge badge-reach floating-anim-2">
-                  <Users size={16} className="gold-icon" />
-                  <div>
-                    <strong>50+ Brands</strong>
-                    <span>Scaled Nationally</span>
-                  </div>
-                </div>
-
-                <div className="mockup-header">
-                  <div className="mockup-dots">
-                    <span /><span /><span />
-                  </div>
-                  <span className="mockup-title">Live Analytics Dashboard</span>
-                </div>
-                <div className="hero-video-wrap">
-                  <video
-                    ref={videoRef}
-                    src="/hero-video.mp4"
-                    poster="/hero-dashboard.jpg"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="auto"
-                    className="hero-dashboard-video"
+                <div className="hero-frame-media">
+                  <img
+                    src={heroShowcase}
+                    alt="HS Solutions software and digital showcase across laptop and mobile"
                   />
-                  <div className="hero-video-live-overlay">
-                    <div className="live-metric-pill">
-                      <span className="live-dot pulse-lime"></span>
-                      <span>Live ROAS: <strong>4.8x</strong></span>
-                    </div>
-                    <div className="live-badge-brand">HS Creatives Engine</div>
-                  </div>
+                </div>
+              </div>
+
+              <div className="hero-float-chip hero-float-top">
+                <div className="float-chip-icon">
+                  <Zap size={16} />
+                </div>
+                <div>
+                  <strong>4 Core Divisions</strong>
+                  <span>Web &bull; AI Video &bull; Ads &bull; Social</span>
+                </div>
+              </div>
+
+              <div className="hero-float-chip hero-float-bottom">
+                <div className="float-chip-icon">
+                  <Users size={16} />
+                </div>
+                <div>
+                  <strong>Under 24h SLA</strong>
+                  <span>Direct founder communication</span>
                 </div>
               </div>
             </Reveal>
           </div>
 
-          {/* STATS BAR WITH CONTINUOUS RUNNING LASER ANIMATION */}
-          <div className="hero-stats-wrap glass-card interactive-stats">
-            {stats.map((s) => (
-              <div key={s.label} className="hero-stat-card">
-                <strong className="stat-number">
-                  <CountUp value={s.value} suffix={s.suffix} />
-                </strong>
-                <span className="stat-label">{s.label}</span>
-              </div>
-            ))}
-            {/* Running Laser Line Animation */}
-            <div className="stats-running-laser-line"></div>
-          </div>
-
-          {/* HIGH-TRUST CLIENT ACHIEVEMENTS TICKER STRIP WITH SEAMLESS INFINITE MARQUEE (RIGHT TO LEFT) */}
-          <div className="hero-brands-ticker">
-            <span className="brands-ticker-label">VALIDATED RESULTS & TRUST:</span>
-            <div className="brands-marquee-wrapper">
-              <div className="brands-marquee-track">
-                {[...trustHighlights, ...trustHighlights, ...trustHighlights, ...trustHighlights].map((item, i) => (
-                  <div key={i} className="trust-ticker-pill">
-                    <Sparkles size={13} className="gold-icon" />
-                    <strong className="ticker-brand-name">{item.name}</strong>
-                    <span className="ticker-metric-badge">{item.proof}</span>
-                  </div>
-                ))}
-              </div>
+          {/* Minimal Capabilities Strip */}
+          <div className="capability-strip" aria-label="Capabilities">
+            <span className="capability-strip-label">What We Deliver</span>
+            <div className="capability-chips">
+              {capabilityStrip.map((item) => (
+                <span key={item} className="capability-chip">
+                  {item}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* WHY CHOOSE US / AGENCY PILLARS */}
-      <section className="section section-dark agency-pillars-section">
+      {/* ============================================================
+          SERVICES OVERVIEW (2 × 2 SYMMETRIC GRID)
+          ============================================================ */}
+      <section className="section section-surface">
         <div className="container">
-          <div className="section-head text-center">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>
-              Why Brands Choose Us
-            </span>
-            <h2>Built For <span className="gold-gradient-text animated-gradient">High-Growth Scalability</span></h2>
-            <p>We eliminate guesswork with transparent processes, senior-level campaign engineering, and a focus on bottom-line profit.</p>
+          <div className="section-head-row">
+            <div className="section-head">
+              <span className="eyebrow">Core Services</span>
+              <h2>Everything Your Brand Needs Under One Roof</h2>
+              <p>Four focused disciplines engineered to help businesses look sharper online, produce faster, and grow consistently.</p>
+            </div>
+            <Link to="/services" className="btn btn-outline">
+              Full Service Details <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="home-services-grid">
+            {services.map((s, idx) => {
+              const Icon = serviceIconMap[s.icon];
+              return (
+                <Reveal key={s.slug} delay={idx * 70} className="grid-stretch">
+                  <article className="home-service-card surface-card">
+                    <div className="home-service-media">
+                      <img src={serviceImages[s.slug]} alt={s.title} loading="lazy" />
+                      <span className="home-service-num">{s.number}</span>
+                      <span className="home-service-badge">{s.badge}</span>
+                    </div>
+
+                    <div className="home-service-body">
+                      <div className="home-service-title-row">
+                        <div className="service-icon-pill">
+                          {Icon && <Icon size={20} />}
+                        </div>
+                        <h3>{s.title}</h3>
+                      </div>
+
+                      <p className="home-service-desc">{s.short}</p>
+
+                      <ul className="home-service-list">
+                        {s.deliverables.slice(0, 4).map((item) => (
+                          <li key={item}>
+                            <CheckCircle2 size={14} className="icon-accent flex-shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Link to={`/services#${s.slug}`} className="home-service-link">
+                        Explore {s.title} <ArrowRight size={15} />
+                      </Link>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          FEATURED PORTFOLIO PREVIEW
+          ============================================================ */}
+      <section className="section section-white">
+        <div className="container">
+          <div className="section-head-row">
+            <div className="section-head">
+              <span className="eyebrow">Selected Work</span>
+              <h2>Structured To Showcase Real Digital Craft</h2>
+              <p>From e-commerce and personal portfolio websites to AI garment model production and growth systems.</p>
+            </div>
+            <Link to="/portfolio" className="btn btn-primary">
+              View All Projects <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="home-work-grid">
+            {featuredHomeWork.map((item, idx) => (
+              <Reveal key={item.slug} delay={idx * 75} className="grid-stretch">
+                <Link to="/portfolio" className="home-work-card surface-card">
+                  <div className="home-work-media">
+                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <span className={`work-status-pill ${item.status === 'Live Project' ? 'is-live' : ''}`}>
+                      {item.status}
+                    </span>
+                  </div>
+                  <div className="home-work-body">
+                    <span className="work-cat">{item.category}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                    <span className="home-work-cta">
+                      Inspect Project <ArrowUpRight size={15} />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          WHY HS SOLUTIONS
+          ============================================================ */}
+      <section className="section section-surface">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Why HS Solutions</span>
+            <h2>Built Like A Modern Technology Partner</h2>
+            <p>Clear communication, modern AI-accelerated workflows, and accountable execution from discovery to launch.</p>
           </div>
 
           <div className="pillars-grid">
             {pillars.map((item, idx) => {
               const PillarIcon = item.icon;
               return (
-                <Reveal key={idx} delay={idx * 80}>
-                  <div className="pillar-card glass-card pc-hover-lift">
+                <Reveal key={item.title} delay={idx * 65} className="grid-stretch">
+                  <div className="pillar-card surface-card">
                     <div className="pillar-icon-box">
-                      <PillarIcon size={24} className="gold-icon" />
+                      <PillarIcon size={22} />
                     </div>
                     <h3>{item.title}</h3>
                     <p>{item.desc}</p>
@@ -291,126 +356,122 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SERVICES PREVIEW */}
-      <section className="section section-surface services-preview">
+      {/* ============================================================
+          HOW WE WORK (4-STEP PROCESS)
+          ============================================================ */}
+      <section className="section section-white">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>
-              Core Capabilities
-            </span>
-            <h2>Specialized Services Designed For <span className="gold-gradient-text animated-gradient">Aggressive Scale</span></h2>
-            <p>Three core growth disciplines executed by senior specialists committed to maximum ROI.</p>
+            <span className="eyebrow">Our Process</span>
+            <h2>A Clear, Four-Step Delivery Workflow</h2>
+            <p>No vague timelines or unnecessary complexity — just focused execution built around your goals.</p>
           </div>
 
-          <div className="services-grid">
-            {services.map((s, i) => {
-              const Icon = Icons[s.icon];
-              return (
-                <Reveal key={s.slug} delay={i * 80}>
-                  <div className={`glass-card service-card service-card-${s.slug} pc-hover-lift`}>
-                    <div className="service-card-top-bar">
-                      <span className="service-number">0{i + 1}</span>
-                      <div className="service-target-badge">{s.targetRoi}</div>
-                    </div>
-                    <div className="service-card-art">
-                      <img src={serviceImages[s.slug]} alt={s.title} loading="lazy" />
-                      <span className="service-card-art-overlay" />
-                    </div>
-                    <div className="service-icon-wrap">
-                      {Icon && <Icon size={22} className="gold-icon" />}
-                    </div>
-                    <h3>{s.title}</h3>
-                    <p className="service-card-desc">{s.short}</p>
-
-                    {/* Key Deliverables Bullet Points */}
-                    <div className="service-card-deliverables">
-                      {s.deliverables.slice(0, 3).map((d, dIdx) => (
-                        <div key={dIdx} className="service-deliverable-item">
-                          <CheckCircle2 size={13} className="gold-icon flex-shrink-0" />
-                          <span>{d}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <Link to="/services" className="service-link">
-                      Explore Capabilities <ArrowRight size={14} className="link-arrow" />
-                    </Link>
-                  </div>
-                </Reveal>
-              );
-            })}
+          <div className="process-grid">
+            {processSteps.map((step, idx) => (
+              <Reveal key={step.step} delay={idx * 70} className="grid-stretch">
+                <div className="process-card">
+                  <span className="process-step-num">{step.step}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="services-preview-cta">
-            <Link to="/services" className="btn btn-outline-gold hover-glow">
-              View Complete Service Catalog &rarr;
+      {/* ============================================================
+          LEADERSHIP PREVIEW
+          ============================================================ */}
+      <section className="section section-surface">
+        <div className="container">
+          <div className="section-head-row">
+            <div className="section-head">
+              <span className="eyebrow">Leadership</span>
+              <h2>Led Directly By The Partners</h2>
+              <p>Every project is guided hands-on by our leadership team — no outsourced middlemen or hidden hand-offs.</p>
+            </div>
+            <Link to="/about" className="btn btn-outline">
+              About Our Company <ArrowRight size={15} />
             </Link>
           </div>
-        </div>
-      </section>
 
-      {/* INTERACTIVE PROCESS */}
-      <section className="section section-dark process-section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>
-              The Growth Blueprint
-            </span>
-            <h2>Our 4-Step <span className="gold-gradient-text animated-gradient">Scalability Framework</span></h2>
-            <p>A proven, systematic methodology that consistently transforms ad spend into profitable enterprise growth.</p>
-          </div>
-
-          <div className="process-timeline">
-            {processSteps.map((p, i) => {
-              const StepIcon = p.icon;
-              return (
-                <Reveal key={p.step} delay={i * 90}>
-                  <div className="process-card glass-card pc-hover-lift">
-                    <div className="process-top">
-                      <span className="process-number">{p.step}</span>
-                      <div className="process-icon">
-                        <StepIcon size={22} className="gold-icon" />
+          <div className="home-team-grid">
+            {teamMembers.map((member, idx) => (
+              <Reveal key={member.name} delay={idx * 80} className="grid-stretch">
+                <article className="home-team-card surface-card">
+                  <div className="home-team-avatar">
+                    {member.photo ? (
+                      <img src={member.photo} alt={member.name} loading="lazy" />
+                    ) : (
+                      <div className="avatar-monogram" aria-label={member.name}>
+                        {member.initials}
                       </div>
-                    </div>
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
+                    )}
                   </div>
-                </Reveal>
-              );
-            })}
+                  <div className="home-team-info">
+                    <span className="home-team-role">{member.role}</span>
+                    <h3>{member.name}</h3>
+                    <p>{member.bio}</p>
+                    <div className="team-focus-tags">
+                      {member.focus.map((tag) => (
+                        <span key={tag} className="mini-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* REVIEWS & TESTIMONIALS */}
-      <section className="section section-dark testimonials-section">
-        <div className="container">
-          <div className="section-head text-center">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>
-              Validated Success
-            </span>
-            <h2>Client Case Studies & <span className="gold-gradient-text animated-gradient">Testimonials</span></h2>
-            <p>Discover how we help brands break growth plateaus and achieve market leadership.</p>
-          </div>
-
-          <TestimonialCarousel />
-        </div>
-      </section>
-
-      {/* FAQ SECTION */}
-      <section className="section section-surface faq-section">
+      {/* ============================================================
+          FAQ SECTION
+          ============================================================ */}
+      <section className="section section-white">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>
-              Got Questions?
-            </span>
-            <h2>Frequently Asked <span className="gold-gradient-text animated-gradient">Questions</span></h2>
-            <p>Everything you need to know about working with HS Creatives.</p>
+            <span className="eyebrow">FAQ</span>
+            <h2>Common Questions</h2>
+            <p>Quick answers about our websites, AI production, marketing services, and onboarding process.</p>
           </div>
+
           <div className="faq-list">
             {faqs.map((f) => (
               <FaqItem key={f.q} q={f.q} a={f.a} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          BOTTOM CTA BAND
+          ============================================================ */}
+      <section className="section section-surface home-cta-section">
+        <div className="container">
+          <div className="cta-band">
+            <div className="cta-band-copy">
+              <span className="eyebrow eyebrow-light">Let&rsquo;s Build Together</span>
+              <h2>Ready to launch your next website, AI visual, or campaign?</h2>
+              <p>Tell us what you are building and our team will respond within 24 hours with a clear plan and estimate.</p>
+            </div>
+            <div className="cta-band-actions">
+              <button type="button" className="btn btn-accent" onClick={() => setModalOpen(true)}>
+                Start a Project <ArrowRight size={16} />
+              </button>
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-light"
+              >
+                <MessageCircle size={16} /> WhatsApp Us
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -1,11 +1,11 @@
-// This file is used by Services.jsx (detail page)
-import metaAds from '../assets/services/meta-ads.jpg'
-import videoEditing from '../assets/services/video-editing-new.jpg'
-import socialMediaNew from '../assets/services/social-media-managing-hd.jpg'
+import metaAds from '../assets/generated/meta-ads.webp';
+import videoAiEditing from '../assets/generated/video-ai-editing.webp';
+import socialMedia from '../assets/generated/social-media.webp';
+import webAgency from '../assets/generated/web-agency.webp';
 
 export const servicesDetailImages = {
+  'web-development': webAgency,
+  'video-ai-production': videoAiEditing,
   'meta-ads': metaAds,
-  'video-editing': videoEditing,
-  'social-media-management': socialMediaNew,
-  'social-media-managing': socialMediaNew,
-}
+  'social-media-management': socialMedia,
+};

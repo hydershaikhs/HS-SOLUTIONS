@@ -1,43 +1,38 @@
-# Marketing Insight Pro
+# HS Solutions — Build • Create • Elevate
 
-React + Vite website for Marketing Insight Pro.
+Modern React + Vite company website for **HS Solutions**, ready for instant deployment on Vercel.
 
-## Run locally
+## Services Covered
 
-```
+- **Website Development** — Portfolio websites, e-commerce stores, personal portfolio websites, and landing pages
+- **Video Editing & AI Production** — Short-form reels, YouTube edits, AI video generation, and AI garment model-look video & photography production
+- **Meta Ads** — Facebook & Instagram campaign setup, creative testing, targeting, and reporting
+- **Social Media Management** — Content calendars, branded posts, captions, scheduling, and monthly analytics
+
+## Leadership Team
+
+- **Hyder Shaikh** — Founder & Creative Strategist
+- **Abdul Rafay Shaikh** — Co-Founder & Team Lead
+
+## Local Development
+
+```bash
 npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (usually http://localhost:5173).
+## Production Build (Vercel)
 
-## Build for production
-
-```
+```bash
 npm run build
 ```
 
-Output goes to the `dist/` folder.
+Builds into `dist/` and runs `prerender.js` to generate route-specific SEO HTML files.
 
-## Structure
+## Quick Customization
 
-- `src/pages/` — Home, Services, Portfolio, About
-- `src/components/` — Navbar, Footer, WhatsAppButton
-- `src/data/` — services.js and testimonials.js (edit these to change copy)
-- `src/assets/logo.png` — your logo
-
-## Contact form — one-time activation
-
-The Contact page sends messages to marketinginsight11@gmail.com using a free service
-called FormSubmit (no backend/server needed). The **very first time** someone submits
-the form after the site goes live, FormSubmit sends an activation email to
-marketinginsight11@gmail.com — open it and click "Activate" (check Spam/Promotions if
-you don't see it). After that one-time click, every future submission is delivered
-straight to the inbox automatically.
-
-## Things to personalize before going live
-
-- Replace placeholder testimonials in `src/data/testimonials.js` with real client reviews
-- Replace placeholder stats in `src/pages/Home.jsx` (`stats` array) with real numbers
-- Add real project images/results to `src/pages/Portfolio.jsx`
-- Update `src/pages/About.jsx` with your real founding story
+- **Brand info, email, WhatsApp, socials, domain:** edit `src/data/siteConfig.js`
+- **Services & deliverables:** edit `src/data/services.js`
+- **Portfolio projects & live URLs:** edit `src/data/caseStudies.js`
+- **Team photos & bios:** edit `src/data/team.js` (drop Abdul Rafay Shaikh's photo in `src/assets/team/`)
+- **Transparent brand logo assets:** `src/assets/brand/`

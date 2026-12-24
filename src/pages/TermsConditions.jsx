@@ -1,48 +1,44 @@
-import './Legal.css'
+import { siteConfig } from '../data/siteConfig.js';
+import './Legal.css';
 
 export default function TermsConditions() {
   return (
     <div className="legal-page">
       <h1>Terms &amp; Conditions</h1>
-      <p className="legal-updated">Last updated: 2026</p>
+      <p className="legal-updated">Last updated: December 2026</p>
 
       <p>
-        These terms apply when you use this website or engage HS Creatives for
-        services. By using this site or working with us, you agree to the terms below.
+        These terms apply when you visit this website or engage {siteConfig.name} for services. By using this site or working with us, you agree to the terms below.
       </p>
 
       <h2>Our Services</h2>
       <p>
-        We offer Meta Ads, Video Editing, and Social Media Management services. The specific scope, timeline, and price for any project will
-        be agreed separately with each client before work begins.
+        {siteConfig.name} provides Website Development (portfolio, e-commerce, and personal portfolio websites), Video Editing &amp; AI Production (including AI video generation and AI garment model-look video &amp; photography), Meta Ads, and Social Media Management. Exact scope, timelines, and pricing are agreed individually before each project begins.
       </p>
 
       <h2>Client Responsibilities</h2>
       <ul>
-        <li>Providing accurate information and timely feedback needed to complete the work.</li>
-        <li>Ensuring you have the rights to any material (logos, content, images) you share with us.</li>
+        <li>Providing accurate requirements, assets, and timely feedback needed to complete the work.</li>
+        <li>Ensuring you hold the rights to any logos, product photos, footage, or materials supplied to us.</li>
       </ul>
 
-      <h2>Payments</h2>
+      <h2>Payments &amp; Ownership</h2>
       <p>
-        Payment terms will be agreed with each client individually before a project starts.
+        Payment milestones are agreed before starting each project. Upon full payment, completed deliverables belong to the client unless otherwise stated.
       </p>
 
       <h2>Limitation of Liability</h2>
       <p>
-        While we work to deliver strong results, digital marketing outcomes (traffic, rankings,
-        ad performance) depend on many factors outside our direct control, and we cannot
-        guarantee specific results.
+        Digital marketing outcomes such as ad performance, reach, and sales depend on multiple factors beyond any agency&rsquo;s direct control, and specific numerical outcomes cannot be guaranteed.
       </p>
 
-      <h2>Changes to These Terms</h2>
-      <p>We may update these terms from time to time. Continued use of the site means you accept the current version.</p>
+      <h2>Changes</h2>
+      <p>We may update these terms periodically. Continued use of this website constitutes acceptance of the latest version.</p>
 
       <h2>Contact</h2>
       <p>
-        Questions about these terms can be sent to{' '}
-        <a href="mailto:supporthscreatives@gmail.com">supporthscreatives@gmail.com</a>.
+        Questions about these terms can be sent to <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
       </p>
     </div>
-  )
+  );
 }

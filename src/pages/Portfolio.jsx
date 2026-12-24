@@ -1,19 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { caseStudies } from '../data/caseStudies.js';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  ExternalLink,
+  Layers,
+  MessageCircle,
+  X,
+} from 'lucide-react';
+import {
+  caseStudies,
+  featuredProject,
+  portfolioCategories,
+} from '../data/caseStudies.js';
+import { siteConfig } from '../data/siteConfig.js';
 import Reveal from '../components/Reveal.jsx';
 import CalendlyModal from '../components/CalendlyModal.jsx';
-import { 
-  ArrowRight, 
-  Sparkles, 
-  Wrench, 
-  Star, 
-  X, 
-  TrendingUp, 
-  Users, 
-  Award, 
-  CheckCircle2
-} from 'lucide-react';
 import './Portfolio.css';
+
+const allProjects = [featuredProject, ...caseStudies];
 
 export default function Portfolio() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -21,245 +26,303 @@ export default function Portfolio() {
   const [calendlyOpen, setCalendlyOpen] = useState(false);
 
   useEffect(() => {
-    document.title = "Portfolio | HS Creatives — Create • Connect • Convert";
+    document.title = 'Portfolio | HS Solutions — Build • Create • Elevate';
   }, []);
 
-  const filters = ['All', 'Meta Ads', 'Video Editing', 'Social Media Management'];
-
-  const filteredStudies = caseStudies.filter(item => {
-    if (activeFilter === 'All') return true;
-    if (activeFilter === 'Meta Ads') return item.category === 'Meta Ads';
-    if (activeFilter === 'Video Editing') return item.category === 'Video Editing';
-    if (activeFilter === 'Social Media Management') return item.category === 'Social Media Management';
-    return false;
-  });
-
-  const brands = [
-    { name: 'Aura Silk' },
-    { name: 'PEPVIAL' },
-    { name: 'PlanetCert' },
-    { name: 'Nationwide Medical' },
-    { name: 'DevForge' },
-    { name: 'SaaSify' }
-  ];
-
-  const testimonials = [
-    {
-      name: 'Ayesha Khan',
-      company: 'Aura Silk E-commerce',
-      role: 'Founder',
-      rating: 5,
-      text: 'Their Meta Ads strategy turned our business around. We achieved a 4.8x ROAS and scaled our monthly revenue past ₨ 30 Lakhs in just 2 months!'
-    },
-    {
-      name: 'Zain Malik',
-      company: 'PEPVIAL',
-      role: 'Brand Lead',
-      rating: 5,
-      text: 'Their social media management and creative designs transformed our online presence. Our engagement skyrocketed and our accounts post consistently on time.'
-    },
-    {
-      name: 'Kamran Ahmed',
-      company: 'PlanetCert',
-      role: 'Creative Director',
-      rating: 5,
-      text: 'Their short-form video edits are incredible. Our reels average over 100K views now and conversion rates from social media have soared.'
+  useEffect(() => {
+    if (selectedStudy) {
+      document.body.classList.add('modal-locked');
+      const onKey = (e) => {
+        if (e.key === 'Escape') setSelectedStudy(null);
+      };
+      window.addEventListener('keydown', onKey);
+      return () => {
+        document.body.classList.remove('modal-locked');
+        window.removeEventListener('keydown', onKey);
+      };
     }
-  ];
+    return undefined;
+  }, [selectedStudy]);
+
+  const filteredGridItems =
+    activeFilter === 'All'
+      ? caseStudies
+      : allProjects.filter((item) => item.category === activeFilter);
+
+  const countFor = (cat) =>
+    cat === 'All'
+      ? allProjects.length
+      : allProjects.filter((item) => item.category === cat).length;
 
   return (
     <>
-      {/* HERO SECTION */}
-      <section className="page-header portfolio-hero">
+      <section className="page-header">
         <div className="container page-header-inner">
-          <div className="hero-badge" style={{ margin: '0 auto 16px', color: '#101010' }}>
-            <Sparkles size={14} className="gold-icon" /> Case Studies
-          </div>
-          <h1 className="portfolio-main-title">Real Results for <span className="gold-gradient-text">Real Businesses</span></h1>
-          <p className="portfolio-hero-subtitle">
-            We don't deliver reports or metrics that don't matter. We design campaigns focused strictly on sales, organic visibility, and scalable ROI.
+          <span className="badge-soft">
+            <span className="badge-dot" /> Selected Work &amp; Showcases
+          </span>
+          <h1>
+            Built For <span className="accent-text">Clarity, Craft &amp; Conversion</span>
+          </h1>
+          <p>
+            Explore our website builds, e-commerce and personal portfolio structures, AI garment model production, video editing, Meta Ads, and social media systems.
           </p>
 
-          {/* Stat Counters Grid */}
-          <div className="portfolio-stats-row">
-            <div className="p-stat-card glass-card">
-              <Users size={20} className="gold-icon" />
-              <div className="p-stat-val">50+</div>
-              <div className="p-stat-lbl">Clients Scaled</div>
-            </div>
-            <div className="p-stat-card glass-card">
-              <TrendingUp size={20} className="gold-icon" />
-              <div className="p-stat-val">₨ 2Cr+</div>
-              <div className="p-stat-lbl">Ad Spend Managed</div>
-            </div>
-            <div className="p-stat-card glass-card">
-              <Award size={20} className="gold-icon" />
-              <div className="p-stat-val">4.8★</div>
-              <div className="p-stat-lbl">Client Rating</div>
-            </div>
+          <div className="portfolio-summary-pills">
+            <span className="summary-pill">
+              <Layers size={15} className="icon-accent" /> {allProjects.length} Structured Showcases
+            </span>
+            <span className="summary-pill">
+              <CheckCircle2 size={15} className="icon-accent" /> Web, AI Video, Ads &amp; Social
+            </span>
           </div>
-
-          <button className="btn btn-gold portfolio-hero-cta" onClick={() => setCalendlyOpen(true)}>
-            Book Free Strategy Call &rarr;
-          </button>
         </div>
       </section>
 
-      {/* MAIN PORTFOLIO SECTION */}
-      <section className="section section-dark portfolio-main">
+      <section className="section section-white portfolio-main">
         <div className="container">
-          
-          
+          {/* Working Category Filters */}
+          <div className="filter-tabs-wrapper" role="tablist" aria-label="Filter portfolio by category">
+            {portfolioCategories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === cat}
+                className={`filter-tab-btn ${activeFilter === cat ? 'active' : ''}`}
+                onClick={() => setActiveFilter(cat)}
+              >
+                <span>{cat}</span>
+                <span className="filter-count">{countFor(cat)}</span>
+              </button>
+            ))}
+          </div>
 
-          {/* Portfolio Grid */}
+          {/* Featured Flagship Card (Shown on All tab so the 3x2 grid below stays symmetric) */}
+          {activeFilter === 'All' && (
+            <Reveal>
+              <article className="featured-project-card">
+                <div className="featured-project-media">
+                  <img src={featuredProject.image} alt={featuredProject.title} />
+                  <span className="card-status-badge">{featuredProject.status}</span>
+                </div>
+                <div className="featured-project-body">
+                  <div className="portfolio-meta">
+                    <span className="portfolio-cat-tag">{featuredProject.category}</span>
+                    <span className="portfolio-niche-tag">{featuredProject.clientType}</span>
+                  </div>
+                  <h2>{featuredProject.title}</h2>
+                  <p>{featuredProject.summary}</p>
+                  <div className="portfolio-tools-preview">
+                    {featuredProject.tools.map((t) => (
+                      <span key={t} className="mini-tool-chip">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="featured-project-actions">
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => setSelectedStudy(featuredProject)}
+                    >
+                      View Case Study <ArrowRight size={15} />
+                    </button>
+                    {featuredProject.liveUrl && (
+                      <a
+                        href={featuredProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-outline"
+                      >
+                        Live Site <ExternalLink size={15} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          )}
+
+          {/* Symmetric Portfolio Grid */}
           <div className="portfolio-grid">
-            {caseStudies.map((item, index) => (
-              <Reveal key={item.slug} delay={index * 60}>
-                <div className={`portfolio-card portfolio-card-${item.slug} glass-card`}>
+            {filteredGridItems.map((item, idx) => (
+              <Reveal key={item.slug} delay={idx * 55} className="grid-stretch">
+                <article className="portfolio-card surface-card">
                   <div className="portfolio-image-wrap">
                     <img src={item.image} alt={item.title} loading="lazy" />
-                    <div className="card-result-badge">{item.resultMetric}</div>
+                    <span className={`card-status-badge ${item.status === 'Live Project' ? 'is-live' : ''}`}>
+                      {item.status}
+                    </span>
                   </div>
 
                   <div className="portfolio-content">
                     <div className="portfolio-meta">
-                      <span className="portfolio-cat-tag">[{item.category}]</span>
-                      <span className="portfolio-niche-tag">{item.niche}</span>
+                      <span className="portfolio-cat-tag">{item.category}</span>
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p className="portfolio-card-desc">{item.summary}</p>
+
+                    <div className="portfolio-tools-preview">
+                      {item.tools.slice(0, 3).map((t) => (
+                        <span key={t} className="mini-tool-chip">
+                          {t}
+                        </span>
+                      ))}
                     </div>
 
-                    <h3>{item.title}</h3>
-                    
-                    <p className="card-result-preview-text">
-                      <strong>Result:</strong> {item.result}
-                    </p>
-
-                    <button 
-                      className="btn btn-gold btn-sm card-view-btn"
-                      onClick={() => setSelectedStudy(item)}
-                    >
-                      View Case Study &rarr;
-                    </button>
+                    <div className="portfolio-card-actions">
+                      <button
+                        type="button"
+                        className="card-text-btn"
+                        onClick={() => setSelectedStudy(item)}
+                      >
+                        Case Study <ArrowRight size={14} />
+                      </button>
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="card-live-link"
+                        >
+                          Live <ArrowUpRight size={14} />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
+                </article>
               </Reveal>
             ))}
           </div>
 
-          {filteredStudies.length === 0 && (
-            <div className="text-center no-results-box">
-              <p>No case studies found for this category.</p>
+          {filteredGridItems.length === 0 && (
+            <div className="no-results-box">
+              <p>No projects found in this category yet.</p>
             </div>
           )}
         </div>
       </section>
 
-      {/* BRAND LOGO STRIP */}
-      <section className="brands-strip-section">
+      {/* Bottom CTA */}
+      <section className="section section-surface">
         <div className="container">
-          <h4 className="brands-strip-title">Brands We've Worked With</h4>
-          <div className="brands-logo-flex">
-            {brands.map((b, i) => (
-              <div key={i} className="brand-logo-item">
-                <Sparkles size={12} className="gold-icon" />
-                <span>{b.name}</span>
-              </div>
-            ))}
+          <div className="cta-band">
+            <div className="cta-band-copy">
+              <span className="eyebrow eyebrow-light">Start Your Project</span>
+              <h2>Want a website or AI campaign built like this?</h2>
+              <p>Share your reference links and goals — we will map out the right structure, timeline, and budget.</p>
+            </div>
+            <div className="cta-band-actions">
+              <button type="button" className="btn btn-accent" onClick={() => setCalendlyOpen(true)}>
+                Book Strategy Call <ArrowRight size={16} />
+              </button>
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-light"
+              >
+                <MessageCircle size={16} /> WhatsApp Us
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* TESTIMONIALS SECTION */}
-      <section className="section section-dark testimonials-section">
-        <div className="container">
-          <div className="section-head text-center">
-            <span className="eyebrow">Client Love</span>
-            <h2>What Growth Partners <span className="gold-gradient-text">Say About Us</span></h2>
-          </div>
-
-          <div className="testimonials-grid">
-            {testimonials.map((t, idx) => (
-              <Reveal key={idx} delay={idx * 100}>
-                <div className="testimonial-card glass-card">
-                  <div className="t-rating">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} size={15} fill="#BD892C" color="#BD892C" />
-                    ))}
-                  </div>
-                  <p className="t-text">"{t.text}"</p>
-                  <div className="t-user">
-                    <div className="t-avatar-circle">
-                      {t.name.split(' ').map(n => n[0]).join('')}
-                    </div>
-                    <div>
-                      <h4 className="t-name">{t.name}</h4>
-                      <p className="t-comp">{t.role}, {t.company}</p>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-
-      {/* CASE STUDY DETAILS MODAL */}
+      {/* Case Study Modal */}
       {selectedStudy && (
-        <div className="case-study-modal-overlay" onClick={() => setSelectedStudy(null)}>
-          <div className="case-study-modal-card glass-card" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setSelectedStudy(null)}>
+        <div
+          className="case-study-modal-overlay"
+          onClick={() => setSelectedStudy(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cs-modal-title"
+        >
+          <div className="case-study-modal-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={() => setSelectedStudy(null)}
+              aria-label="Close case study"
+            >
               <X size={20} />
             </button>
-            
-            <div className="modal-header">
-              <span className="portfolio-cat-tag">[{selectedStudy.category}]</span>
-              <h2>{selectedStudy.title} Case Study</h2>
-              <div className="modal-subtitle">
-                <span>Niche: <strong>{selectedStudy.niche}</strong></span>
-                <span className="divider"> • </span>
-                <span className="gold-text">Outcome: <strong>{selectedStudy.resultMetric}</strong></span>
+
+            <div className="cs-modal-header">
+              <div className="portfolio-meta">
+                <span className="portfolio-cat-tag">{selectedStudy.category}</span>
+                <span className={`inline-status ${selectedStudy.status === 'Live Project' ? 'is-live' : ''}`}>
+                  {selectedStudy.status}
+                </span>
+              </div>
+              <h2 id="cs-modal-title">{selectedStudy.title}</h2>
+              <p className="cs-client-type">Ideal for: {selectedStudy.clientType}</p>
+            </div>
+
+            <div className="cs-modal-img-wrap">
+              <img src={selectedStudy.image} alt={selectedStudy.title} />
+            </div>
+
+            <div className="cs-details-grid">
+              <div className="cs-box">
+                <h3>Objective</h3>
+                <p>{selectedStudy.goal}</p>
+              </div>
+              <div className="cs-box">
+                <h3>Approach &amp; Build</h3>
+                <p>{selectedStudy.solution}</p>
               </div>
             </div>
 
-            <div className="modal-body">
-              <div className="modal-img-wrap">
-                <img src={selectedStudy.image} alt={selectedStudy.title} />
+            <div className="cs-deliverables">
+              <h4>Deliverables Included</h4>
+              <ul>
+                {selectedStudy.deliverables.map((d) => (
+                  <li key={d}>
+                    <CheckCircle2 size={15} className="icon-accent flex-shrink-0" />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="cs-modal-footer">
+              <div className="portfolio-tools-preview">
+                {selectedStudy.tools.map((t) => (
+                  <span key={t} className="mini-tool-chip">
+                    {t}
+                  </span>
+                ))}
               </div>
 
-              <div className="modal-details-grid">
-                <div className="modal-section-box">
-                  <h3><Sparkles size={16} className="gold-icon" /> Campaign Goal</h3>
-                  <p>{selectedStudy.goal}</p>
-                </div>
-
-                <div className="modal-section-box">
-                  <h3><TrendingUp size={16} className="gold-icon" /> Our Strategy & Work Done</h3>
-                  <p>{selectedStudy.solution}</p>
-                </div>
-              </div>
-
-              <div className="modal-tools-section">
-                <h4>Tools Applied:</h4>
-                <div className="modal-tools-list">
-                  {selectedStudy.tools.map((t) => (
-                    <span key={t} className="tool-badge">{t}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="modal-outcome-box">
-                <h4>Final Measurement:</h4>
-                <p className="outcome-result-text">
-                  <CheckCircle2 size={16} className="gold-icon" /> {selectedStudy.result}
-                </p>
+              <div className="cs-footer-actions">
+                {selectedStudy.liveUrl && (
+                  <a
+                    href={selectedStudy.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline btn-sm"
+                  >
+                    Visit Live Site <ExternalLink size={14} />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => {
+                    setSelectedStudy(null);
+                    setCalendlyOpen(true);
+                  }}
+                >
+                  Request Similar Project <ArrowRight size={14} />
+                </button>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* CALENDLY BOOKING MODAL */}
       <CalendlyModal isOpen={calendlyOpen} onClose={() => setCalendlyOpen(false)} />
     </>
   );

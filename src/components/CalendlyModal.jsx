@@ -1,22 +1,46 @@
 ﻿import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, Send, ShieldCheck, Sparkles } from 'lucide-react';
+import { X, CheckCircle2, Send, ShieldCheck, Calendar } from 'lucide-react';
 import { submitLead } from '../utils/submitLead.js';
+import { serviceOptions } from '../data/siteConfig.js';
 import './CalendlyModal.css';
 
-export default function CalendlyModal({ isOpen, onClose }) {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+export default function CalendlyModal({ isOpen, onClose, defaultService = '' }) {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    service: defaultService || serviceOptions[0],
+    message: '',
+  });
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
-  const [wasOpen, setWasOpen] = useState(false);
 
   useEffect(() => {
-    if (isOpen && !wasOpen) {
-      setFormData({ name: '', email: '', phone: '', message: '' });
+    if (isOpen) {
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: defaultService || serviceOptions[0],
+        message: '',
+      });
       setStatus('idle');
       setError('');
+      document.body.classList.add('modal-locked');
+    } else {
+      document.body.classList.remove('modal-locked');
     }
-    setWasOpen(isOpen);
-  }, [isOpen, wasOpen]);
+    return () => document.body.classList.remove('modal-locked');
+  }, [isOpen, defaultService]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -25,12 +49,7 @@ export default function CalendlyModal({ isOpen, onClose }) {
     setStatus('sending');
     setError('');
     try {
-      await submitLead({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        message: formData.message,
-      }, 'strategy');
+      await submitLead(formData, 'strategy');
       setStatus('success');
     } catch (err) {
       setStatus('error');
@@ -39,83 +58,105 @@ export default function CalendlyModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content glass-card" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close modal">
-          <X size={20} />
+    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Close modal">
+          <X size={19} />
         </button>
 
         {status !== 'success' ? (
           <>
-            <span className="modal-badge"><Sparkles size={12} /> Free Growth Consultation</span>
+            <span className="badge-soft modal-badge">
+              <Calendar size={13} className="icon-accent" /> Free Project Consultation
+            </span>
             <div className="modal-header">
-              <h2>Book Your Free <span className="gold-gradient-text">Strategy Call</span></h2>
-              <p>Fill out the details below and our senior growth specialist will contact you within 24 hours.</p>
+              <h2 id="modal-title">Book a Strategy Call</h2>
+              <p>Tell us about your website, video, or marketing goals. Our team replies within 24 hours.</p>
             </div>
 
             <form onSubmit={handleSubmit} className="modal-form">
               <div className="form-grid">
                 <div className="form-group">
-                  <label>Full Name *</label>
+                  <label htmlFor="m-name">Full Name *</label>
                   <input
+                    id="m-name"
                     type="text"
                     required
-                    placeholder="John Doe"
+                    placeholder="Your full name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
                 </div>
                 <div className="form-group">
-                  <label>Work Email *</label>
+                  <label htmlFor="m-email">Email Address *</label>
                   <input
+                    id="m-email"
                     type="email"
                     required
-                    placeholder="john@company.com"
+                    placeholder="you@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   />
                 </div>
-                <div className="form-group full-width">
-                  <label>Phone / WhatsApp Number *</label>
+                <div className="form-group">
+                  <label htmlFor="m-phone">Phone / WhatsApp *</label>
                   <input
+                    id="m-phone"
                     type="tel"
                     required
-                    placeholder="+1 (555) 000-0000"
+                    placeholder="+92 300 0000000"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   />
                 </div>
+                <div className="form-group">
+                  <label htmlFor="m-service">Service Needed</label>
+                  <select
+                    id="m-service"
+                    value={formData.service}
+                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                  >
+                    {serviceOptions.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div className="form-group full-width">
-                  <label>Your Brand & Growth Goals</label>
+                  <label htmlFor="m-msg">Project Details</label>
                   <textarea
+                    id="m-msg"
                     rows={3}
-                    placeholder="Share your current funnel, target market, and scaling goals..."
+                    placeholder="Share your goals, references, or timeline..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  ></textarea>
+                  />
                 </div>
               </div>
 
               {status === 'error' && <p className="form-error">{error}</p>}
 
-              <button type="submit" className="btn btn-gold modal-submit-btn" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending...' : <>Request Strategy Call <Send size={16} /></>}
+              <button type="submit" className="btn btn-primary btn-full" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending Request...' : <>Request Strategy Call <Send size={15} /></>}
               </button>
               <div className="privacy-note">
-                <ShieldCheck size={14} /> 100% Secure & Confidential. We respect your privacy.
+                <ShieldCheck size={14} /> Confidential &amp; direct — no spam, no long-term lock-ins.
               </div>
             </form>
           </>
         ) : (
           <div className="modal-success">
             <div className="success-icon-wrap">
-              <CheckCircle2 size={54} className="gold-icon" />
+              <CheckCircle2 size={54} className="icon-accent" />
             </div>
-            <h2>Request <span className="gold-gradient-text">Received!</span></h2>
-            <p>Thank you <strong>{formData.name}</strong>. Our senior growth officer will reach out to you at <strong>{formData.email}</strong> shortly.</p>
-            <p className="sub-note">Our lead strategist is reviewing your brand details right now to prepare your growth audit.</p>
-            <button className="btn btn-gold" onClick={onClose}>
-              Done & Return to Site
+            <h2>Request Received</h2>
+            <p>
+              Thank you, <strong>{formData.name}</strong>. We have received your inquiry and will get back to{' '}
+              <strong>{formData.email}</strong> within 24 hours.
+            </p>
+            <button type="button" className="btn btn-primary" onClick={onClose}>
+              Done &amp; Return
             </button>
           </div>
         )}

@@ -1,51 +1,46 @@
 .whatsapp-fab {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
+  bottom: 26px;
+  right: 26px;
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #25D366;
+  background: #22c55e;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999999;
-  text-decoration: none;
-  border: none;
-  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.5);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  z-index: 950;
+  box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.55);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
 .whatsapp-fab:hover {
-  transform: scale(1.12) translateY(-3px);
-  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.65);
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(22, 163, 74, 0.65);
 }
 
 .whatsapp-svg-icon {
   width: 28px;
   height: 28px;
-  display: block;
-  fill: #ffffff;
 }
-
-
 
 .whatsapp-tooltip {
   position: absolute;
   right: 68px;
-  background: #021D4D;
-  color: #FFFFFF;
+  background: var(--navy);
+  color: #ffffff;
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
   padding: 6px 12px;
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   transform: translateX(6px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--shadow-md);
 }
 
 .whatsapp-fab:hover .whatsapp-tooltip {
@@ -53,37 +48,17 @@
   transform: translateX(0);
 }
 
-/* Pulse ring */
-.whatsapp-fab::before {
-  content: '';
-  position: absolute;
-  top: -4px;
-  left: -4px;
-  right: -4px;
-  bottom: -4px;
-  border-radius: 50%;
-  border: 2px solid rgba(37, 211, 102, 0.5);
-  animation: wa-pulse 2.2s ease-out infinite;
-}
-
-@keyframes wa-pulse {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  100% { transform: scale(1.45); opacity: 0; }
-}
-
 @media (max-width: 768px) {
   .whatsapp-fab {
-    bottom: 20px;
-    right: 20px;
+    bottom: 18px;
+    right: 18px;
     width: 50px;
     height: 50px;
   }
-
   .whatsapp-svg-icon {
-    width: 26px;
-    height: 26px;
+    width: 25px;
+    height: 25px;
   }
-
   .whatsapp-tooltip {
     display: none;
   }

@@ -1,47 +1,42 @@
-import './Legal.css'
+import { siteConfig } from '../data/siteConfig.js';
+import './Legal.css';
 
 export default function PrivacyPolicy() {
   return (
     <div className="legal-page">
       <h1>Privacy Policy</h1>
-      <p className="legal-updated">Last updated: 2026</p>
+      <p className="legal-updated">Last updated: December 2026</p>
 
       <p>
-        HS Creatives ("we", "us") respects your privacy. This page explains what
-        information we collect through this website and how we use it.
+        {siteConfig.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) respects your privacy. This page explains what information we collect through this website and how we use it.
       </p>
 
       <h2>Information We Collect</h2>
       <ul>
-        <li>Contact details you submit through our contact form (name, phone number, email, and message).</li>
-        <li>Basic usage data such as pages visited, to help us understand how the site is used.</li>
+        <li>Contact details you submit through our forms (name, email address, phone/WhatsApp number, selected service, and project message).</li>
+        <li>Basic usage data such as pages visited, if analytics tools are configured later.</li>
       </ul>
 
       <h2>How We Use Your Information</h2>
       <ul>
-        <li>To respond to your inquiry and discuss our services.</li>
-        <li>To improve our website and the services we offer.</li>
+        <li>To respond to your inquiry and discuss your website, creative, or marketing project.</li>
+        <li>To improve our website and client experience.</li>
       </ul>
 
       <h2>Sharing Your Information</h2>
       <p>
-        We do not sell your personal information. Contact form submissions are delivered to our
-        business email so we can respond to you directly.
+        We do not sell or rent your personal information. Inquiry submissions are delivered directly to our business email so our team can respond to you.
       </p>
 
       <h2>Your Choices</h2>
       <p>
-        You can contact us at{' '}
-        <a href="mailto:supporthscreatives@gmail.com">supporthscreatives@gmail.com</a> at any
-        time to ask what information we hold about you or to request that it be deleted.
+        You may contact us at <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> at any time to ask what information we hold about you or request deletion.
       </p>
 
       <h2>Contact</h2>
       <p>
-        Questions about this policy can be sent to{' '}
-        <a href="mailto:supporthscreatives@gmail.com">supporthscreatives@gmail.com</a> or via
-        WhatsApp at +92 326 6739989.
+        Questions about this policy can be sent to <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> or via WhatsApp at {siteConfig.phoneDisplay}.
       </p>
     </div>
-  )
+  );
 }

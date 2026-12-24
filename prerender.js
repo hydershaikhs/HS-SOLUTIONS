@@ -1,6 +1,6 @@
 // prerender.js
-// Runs after Vite build to generate static HTML routes for SEO bots.
-// Completely bypasses headless browser (puppeteer) requirements, making it 100% stable on Vercel.
+// Generates route-specific static HTML shells after `vite build` for clean SEO on Vercel
+// without requiring headless Chrome/Puppeteer.
 
 import fs from 'fs';
 import path from 'path';
@@ -11,82 +11,66 @@ const distPath = path.join(__dirname, 'dist');
 const indexPath = path.join(distPath, 'index.html');
 
 if (!fs.existsSync(indexPath)) {
-  console.error('Build index.html not found! Run npm run build first.');
+  console.error('dist/index.html not found! Run vite build first.');
   process.exit(1);
 }
 
+const SITE_URL = 'https://hs-solutions.vercel.app';
 const template = fs.readFileSync(indexPath, 'utf-8');
 
 const routes = [
   {
     path: 'services',
-    title: 'Growth Services | HS Creatives — Create • Connect • Convert',
-    desc: 'Performant marketing & creative services: high-ROAS Meta Ads setups, UGC video ads, viral video editing, AI video generation, and full social media management.',
-    canonical: 'https://marketinginsightpro.vercel.app/services'
+    title: 'Services | HS Solutions — Web, AI Video, Meta Ads &amp; Social Media',
+    desc: 'Explore HS Solutions services: portfolio, e-commerce, and personal website development, video editing with AI video & garment model production, Meta Ads, and social media management.',
   },
   {
     path: 'portfolio',
-    title: 'Portfolio & Case Studies | HS Creatives — Digital Agency',
-    desc: 'Explore real-world case studies across Meta Ads & UGC, high-retention video editing, AI video generation, and full social media management.',
-    canonical: 'https://marketinginsightpro.vercel.app/portfolio'
+    title: 'Portfolio | HS Solutions — Build • Create • Elevate',
+    desc: 'Selected showcases across company portfolio websites, e-commerce storefronts, personal portfolios, AI garment model production, video editing, Meta Ads, and social media.',
   },
   {
     path: 'about',
-    title: 'About Our Vision & Agency | HS Creatives',
-    desc: 'Learn about HS Creatives in Pakistan, our custom campaign methodologies, and our mission to help brands Create, Connect, and Convert.',
-    canonical: 'https://marketinginsightpro.vercel.app/about'
+    title: 'About Us | HS Solutions — Leadership &amp; Vision',
+    desc: 'Meet HS Solutions leadership — Founder Hyder Shaikh and Co-Founder & Team Lead Abdul Rafay Shaikh — delivering software, AI creative, and growth systems from Hyderabad, Pakistan.',
   },
   {
     path: 'contact',
-    title: 'Free Strategy Consultation | HS Creatives',
-    desc: 'Schedule a strategy call or request a free campaign audit with HS Creatives. Our growth experts respond in under 24 hours.',
-    canonical: 'https://marketinginsightpro.vercel.app/contact'
+    title: 'Contact Us | HS Solutions — Start Your Project',
+    desc: 'Contact HS Solutions to discuss a website build, AI video or garment model shoot, Meta Ads campaign, or social media management. Reply within 24 hours.',
   },
   {
     path: 'privacy-policy',
-    title: 'Privacy Policy | HS Creatives',
-    desc: 'Privacy Policy guidelines and data collection procedures for HS Creatives.',
-    canonical: 'https://marketinginsightpro.vercel.app/privacy-policy'
+    title: 'Privacy Policy | HS Solutions',
+    desc: 'Privacy Policy for HS Solutions.',
   },
   {
     path: 'terms-conditions',
-    title: 'Terms & Conditions | HS Creatives',
-    desc: 'Terms & Conditions governing direct marketing consultations and campaign audits.',
-    canonical: 'https://marketinginsightpro.vercel.app/terms-conditions'
+    title: 'Terms &amp; Conditions | HS Solutions',
+    desc: 'Terms & Conditions governing HS Solutions website and client services.',
   },
   {
     path: 'cookie-policy',
-    title: 'Cookie Policy | HS Creatives',
-    desc: 'Cookies and tracker configurations utilized by HS Creatives.',
-    canonical: 'https://marketinginsightpro.vercel.app/cookie-policy'
-  }
+    title: 'Cookie Policy | HS Solutions',
+    desc: 'Cookie Policy for HS Solutions.',
+  },
 ];
 
-console.log('--- Static Route Prerender Script ---');
-routes.forEach(route => {
+for (const route of routes) {
   const dir = path.join(distPath, route.path);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
+  fs.mkdirSync(dir, { recursive: true });
+  const canonical = `${SITE_URL}/${route.path}`;
 
   let html = template;
-
-  // Replace Title
-  html = html.replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`);
-
-  // Replace Description (standard, og:description, twitter:description)
-  html = html.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${route.desc}" />`);
-  html = html.replace(/property="og:description" content=".*?"/, `property="og:description" content="${route.desc}"`);
-  html = html.replace(/name="twitter:description" content=".*?"/, `name="twitter:description" content="${route.desc}"`);
-
-  // Replace OG URL
-  html = html.replace(/property="og:url" content=".*?"/, `property="og:url" content="${route.canonical}"`);
-
-  // Replace Canonical Link
-  html = html.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${route.canonical}" />`);
+  html = html.replace(/<title>.*?<\/title>/s, `<title>${route.title}</title>`);
+  html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/s, `<meta name="description" content="${route.desc}" />`);
+  html = html.replace(/property="og:title"\s+content="[^"]*"/, `property="og:title" content="${route.title}"`);
+  html = html.replace(/property="og:description"\s+content="[^"]*"/, `property="og:description" content="${route.desc}"`);
+  html = html.replace(/property="og:url"\s+content="[^"]*"/, `property="og:url" content="${canonical}"`);
+  html = html.replace(/name="twitter:title"\s+content="[^"]*"/, `name="twitter:title" content="${route.title}"`);
+  html = html.replace(/name="twitter:description"\s+content="[^"]*"/, `name="twitter:description" content="${route.desc}"`);
+  html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonical}" />`);
 
   fs.writeFileSync(path.join(dir, 'index.html'), html);
-  console.log(`✅ Generated: dist/${route.path}/index.html`);
-});
-
-console.log('--- Prerendering Completed Successfully! ---');
+  console.log(`Generated dist/${route.path}/index.html`);
+}

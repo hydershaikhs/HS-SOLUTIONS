@@ -1,140 +1,195 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Target,
+  Users,
+} from 'lucide-react';
+import { teamMembers } from '../data/team.js';
+import { siteConfig } from '../data/siteConfig.js';
 import Reveal from '../components/Reveal.jsx';
-import CountUp from '../components/CountUp.jsx';
 import CalendlyModal from '../components/CalendlyModal.jsx';
-import { Target, Users, ShieldCheck, Award, Sparkles, ArrowRight, CheckCircle2, MapPin, Briefcase } from 'lucide-react';
 import './About.css';
-
-const teamMembers = [
-  {
-    name: 'Hyder Shaikh',
-    role: 'Founder & Meta Ads Expert',
-  },
-  {
-    name: 'Sara Khan',
-    role: 'UGC & Creative Strategist',
-  },
-  {
-    name: 'Hassan Shaikh',
-    role: 'Content Writer',
-  },
-  {
-    name: 'Ali Shaikh',
-    role: 'Video Editor & AI Creator',
-  },
-  {
-    name: 'Hafsa Shah',
-    role: 'Social Media Post Designer',
-  },
-  {
-    name: 'Ahmad Shaikh',
-    role: 'Social Media Manager',
-  },
-];
 
 const values = [
   {
-    title: 'ROAS Over Vanity Metrics',
-    desc: 'We never celebrate impressions or clicks. We only judge success by verifiable profit and customer acquisition.',
-    icon: Target
+    icon: Target,
+    title: 'Clarity Over Complexity',
+    desc: 'We build clean websites, sharp visuals, and focused campaigns that your customers immediately understand and trust.',
   },
   {
-    title: 'Direct Executive Access',
-    desc: 'You work directly with senior growth architects who own your results — no junior intern pass-offs.',
-    icon: Users
+    icon: Users,
+    title: 'Direct Partner Access',
+    desc: 'You work directly with founder Hyder Shaikh and team lead Abdul Rafay Shaikh — accountable leadership on every milestone.',
   },
   {
-    title: 'Absolute Transparency',
-    desc: '100% owned ad accounts, real-time dashboards, and plain-language video updates every week.',
-    icon: ShieldCheck
+    icon: ShieldCheck,
+    title: 'Full Ownership & Transparency',
+    desc: 'Your code, domains, creative assets, and ad accounts always remain 100% yours. Zero hidden lock-ins.',
   },
   {
-    title: 'Continuous Innovation',
-    desc: 'We constantly test new ad formats, AI bidding models, and conversion hacks before your competitors do.',
-    icon: Award
+    icon: Award,
+    title: 'Modern AI-Powered Craft',
+    desc: 'From Vercel web deployments to AI video and garment model-look production, we use modern workflows to move faster with better quality.',
   },
 ];
 
 export default function About() {
   const [modalOpen, setModalOpen] = useState(false);
 
+  useEffect(() => {
+    document.title = 'About Us | HS Solutions — Leadership & Vision';
+  }, []);
+
   return (
     <>
-      {/* PAGE HEADER */}
       <section className="page-header">
         <div className="container page-header-inner">
-          <div className="hero-badge" style={{ margin: '0 auto 16px', color: '#101010' }}>
-            <Sparkles size={14} className="gold-icon" /> Agency Identity
-          </div>
-          <h1>Built To Scale Brands Through <span className="gold-gradient-text">Uncompromising Data & Design</span></h1>
-          <p>We are a specialized team of performance marketers, media buyers, UX designers, and copywriters obsessed with business growth.</p>
+          <span className="badge-soft">
+            <span className="badge-dot" /> About HS Solutions
+          </span>
+          <h1>
+            Built To <span className="accent-text">Build, Create &amp; Elevate</span> Modern Brands
+          </h1>
+          <p>
+            A focused software and digital studio combining website development, AI video &amp; garment model production, Meta Ads, and social media management.
+          </p>
         </div>
       </section>
 
-      {/* MISSION STORY SECTION */}
-      <section className="section section-dark story-section">
+      {/* STORY SECTION */}
+      <section className="section section-white">
         <div className="container story-grid">
           <Reveal direction="left">
             <div className="story-copy">
-              <span className="eyebrow">Our Philosophy</span>
-              <h2>Why We Built <span className="gold-gradient-text">HS Creatives</span></h2>
+              <span className="eyebrow">Who We Are</span>
+              <h2>One Partner For Web, Creative &amp; Growth</h2>
               <p>
-                The traditional digital agency model is broken. Most agencies lock clients into long-term retainers, delegate work to inexperienced junior staff, and hide behind vague brand awareness reports.
+                Businesses often end up juggling separate vendors — one developer for a website, another editor for reels, another photographer for garment shoots, and another marketer for Meta Ads.
               </p>
               <p>
-                We founded HS Creatives to provide ambitious founders with an elite, accountable growth partner driven by our core mantra: Create, Connect, and Convert, based in <strong>Pakistan, Hyderabad</strong> serving clients worldwide.
+                We built <strong>HS Solutions</strong> in <strong>{siteConfig.location}</strong> to bring all four together under one structured, partner-led roof: modern websites ready for Vercel, studio-style AI video and garment model production, performance Meta Ads, and consistent social media management.
               </p>
+
               <div className="story-highlights">
-                <div className="sh-item"><CheckCircle2 size={18} className="gold-icon" /> 100% Data-Driven Decision Making</div>
-                <div className="sh-item"><CheckCircle2 size={18} className="gold-icon" /> Tailored Funnel Architectures</div>
-                <div className="sh-item"><CheckCircle2 size={18} className="gold-icon" /> Rapid Agile Creative Testing</div>
-                <div className="sh-item"><MapPin size={18} className="gold-icon" /> Location: Pakistan, Hyderabad</div>
+                <div className="sh-item">
+                  <CheckCircle2 size={17} className="icon-accent flex-shrink-0" />
+                  <span>Portfolio, E-Commerce &amp; Personal Websites</span>
+                </div>
+                <div className="sh-item">
+                  <CheckCircle2 size={17} className="icon-accent flex-shrink-0" />
+                  <span>Video Editing, AI Videos &amp; Garment Model Look Production</span>
+                </div>
+                <div className="sh-item">
+                  <CheckCircle2 size={17} className="icon-accent flex-shrink-0" />
+                  <span>Structured Meta Ads &amp; Social Media Management</span>
+                </div>
+                <div className="sh-item">
+                  <MapPin size={17} className="icon-accent flex-shrink-0" />
+                  <span>Based in {siteConfig.location} — Serving Clients Worldwide</span>
+                </div>
               </div>
             </div>
           </Reveal>
 
           <Reveal direction="right">
-            <div className="about-stats-card glass-card">
-              <h3 className="gold-gradient-text">Our Track Record</h3>
-              <div className="about-stat-row">
-                <strong><CountUp prefix="$" value={12} suffix="M+" /></strong>
-                <span>Client Revenue Generated</span>
+            <div className="about-snapshot-card">
+              <span className="snapshot-eyebrow">Company Snapshot</span>
+              <h3>{siteConfig.name}</h3>
+              <p className="snapshot-tagline">{siteConfig.tagline}</p>
+
+              <div className="snapshot-list">
+                <div className="snapshot-row">
+                  <span>Core Services</span>
+                  <strong>4 Divisions</strong>
+                </div>
+                <div className="snapshot-row">
+                  <span>Web Builds</span>
+                  <strong>Portfolio, Store &amp; Personal</strong>
+                </div>
+                <div className="snapshot-row">
+                  <span>Response Time</span>
+                  <strong>{siteConfig.responseSla}</strong>
+                </div>
+                <div className="snapshot-row">
+                  <span>Deployment Stack</span>
+                  <strong>React, Vite &amp; Vercel</strong>
+                </div>
               </div>
-              <div className="about-stat-row">
-                <strong><CountUp value={150} suffix="+" /></strong>
-                <span>High-Scale Campaigns</span>
-              </div>
-              <div className="about-stat-row">
-                <strong><CountUp value={98} suffix="%" /></strong>
-                <span>Client Retention Rate</span>
-              </div>
-              <button className="btn btn-gold btn-full" style={{ marginTop: '20px' }} onClick={() => setModalOpen(true)}>
-                Partner With Us <ArrowRight size={16} />
+
+              <button type="button" className="btn btn-primary btn-full" onClick={() => setModalOpen(true)}>
+                Work With Us <ArrowRight size={15} />
               </button>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* BRAND VALUES GRID - CORE PRINCIPLES */}
-      <section className="section section-surface values-section">
+      {/* LEADERSHIP TEAM */}
+      <section className="section section-surface">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>
-              Core Principles
-            </span>
-            <h2>Our Non-Negotiable <span className="gold-gradient-text">Agency Values</span></h2>
-            <p>The core standards that guide every campaign, strategy, and client partnership.</p>
+            <span className="eyebrow">Our Team</span>
+            <h2>Meet The Leadership</h2>
+            <p>Two dedicated partners leading strategy, creative production, engineering workflows, and client delivery.</p>
+          </div>
+
+          <div className="team-cards-grid">
+            {teamMembers.map((member, idx) => (
+              <Reveal key={member.name} delay={idx * 90} className="grid-stretch">
+                <article className="team-profile-card surface-card">
+                  <div className="team-photo-box">
+                    {member.photo ? (
+                      <img src={member.photo} alt={member.name} loading="lazy" />
+                    ) : (
+                      <div className="team-monogram-fill" aria-label={member.name}>
+                        <span>{member.initials}</span>
+                        <small>{siteConfig.name}</small>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="team-profile-body">
+                    <span className="team-profile-role">{member.role}</span>
+                    <h3>{member.name}</h3>
+                    <p>{member.bio}</p>
+
+                    <div className="team-tags-row">
+                      {member.focus.map((tag) => (
+                        <span key={tag} className="mini-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CORE VALUES */}
+      <section className="section section-white">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Our Standards</span>
+            <h2>How We Work With Every Client</h2>
+            <p>Practical engineering and creative standards that guide every website, reel, and campaign we ship.</p>
           </div>
 
           <div className="values-grid">
-            {values.map((v, i) => {
-              const VIcon = v.icon;
+            {values.map((v, idx) => {
+              const Icon = v.icon;
               return (
-                <Reveal key={v.title} delay={i * 80}>
-                  <div className="value-card glass-card">
+                <Reveal key={v.title} delay={idx * 65} className="grid-stretch">
+                  <div className="value-card surface-card">
                     <div className="value-icon">
-                      <VIcon size={24} className="gold-icon" />
+                      <Icon size={22} />
                     </div>
                     <h3>{v.title}</h3>
                     <p>{v.desc}</p>
@@ -146,31 +201,28 @@ export default function About() {
         </div>
       </section>
 
-      {/* LEADERSHIP TEAM */}
-      <section className="section section-dark team-section">
+      {/* CTA */}
+      <section className="section section-surface">
         <div className="container">
-          <div className="section-head">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>
-              Growth Leadership
-            </span>
-            <h2>Meet The <span className="gold-gradient-text">Senior Architects</span></h2>
-            <p>Dedicated specialists bringing expertise to every campaign.</p>
-          </div>
-
-          <div className="team-text-grid">
-            {teamMembers.map((m, i) => (
-              <Reveal key={m.name} delay={i * 80}>
-                <div className="team-text-card glass-card">
-                  <div className="team-text-icon">
-                    <Briefcase size={22} className="gold-icon" />
-                  </div>
-                  <div className="team-text-info">
-                    <h3>{m.name}</h3>
-                    <span className="team-text-role">{m.role}</span>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+          <div className="cta-band">
+            <div className="cta-band-copy">
+              <span className="eyebrow eyebrow-light">Start A Conversation</span>
+              <h2>Have a project in mind? Let&rsquo;s map it out together.</h2>
+              <p>Reach out directly to Hyder and Abdul Rafay to discuss your website, AI video shoot, or growth campaign.</p>
+            </div>
+            <div className="cta-band-actions">
+              <button type="button" className="btn btn-accent" onClick={() => setModalOpen(true)}>
+                Book Strategy Call <ArrowRight size={16} />
+              </button>
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-light"
+              >
+                <MessageCircle size={16} /> WhatsApp Us
+              </a>
+            </div>
           </div>
         </div>
       </section>
