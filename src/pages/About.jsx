@@ -29,7 +29,7 @@ const values = [
   {
     icon: ShieldCheck,
     title: 'Full Ownership & Transparency',
-    desc: 'Your code, domains, creative assets, and ad accounts always remain 100% yours. Zero hidden lock-ins.',
+    desc: 'Your code, domains, creative assets, and social channels always remain 100% yours. Zero hidden lock-ins.',
   },
   {
     icon: Award,
@@ -56,7 +56,7 @@ export default function About() {
             Built To <span className="accent-text">Build, Create &amp; Elevate</span> Modern Brands
           </h1>
           <p>
-            A focused software and digital studio combining website development, AI video &amp; garment model production, Meta Ads, and social media management.
+            A focused software and digital studio combining website development, AI video &amp; garment model production, UGC ads, motion graphics, and social media management.
           </p>
         </div>
       </section>
@@ -69,10 +69,10 @@ export default function About() {
               <span className="eyebrow">Who We Are</span>
               <h2>One Partner For Web, Creative &amp; Growth</h2>
               <p>
-                Businesses often end up juggling separate vendors — one developer for a website, another editor for reels, another photographer for garment shoots, and another marketer for Meta Ads.
+                Businesses often end up juggling separate vendors — one developer for a website, another editor for reels, another photographer for garment shoots, and another manager for social media.
               </p>
               <p>
-                We built <strong>HS Solutions</strong> in <strong>{siteConfig.location}</strong> to bring all four together under one structured, partner-led roof: modern websites ready for Vercel, studio-style AI video and garment model production, performance Meta Ads, and consistent social media management.
+                We built <strong>HS Solutions</strong> in <strong>{siteConfig.location}</strong> to bring everything together under one structured, partner-led roof: modern websites ready for Vercel, AI videos &amp; garment model production, UGC ads, Premiere Pro &amp; Claude Code motion graphics, and consistent social media management.
               </p>
 
               <div className="story-highlights">
@@ -86,7 +86,7 @@ export default function About() {
                 </div>
                 <div className="sh-item">
                   <CheckCircle2 size={17} className="icon-accent flex-shrink-0" />
-                  <span>Structured Meta Ads &amp; Social Media Management</span>
+                  <span>Premiere Pro Editing, Claude Code Motion Graphics &amp; Social Media</span>
                 </div>
                 <div className="sh-item">
                   <MapPin size={17} className="icon-accent flex-shrink-0" />
@@ -105,7 +105,7 @@ export default function About() {
               <div className="snapshot-list">
                 <div className="snapshot-row">
                   <span>Core Services</span>
-                  <strong>4 Divisions</strong>
+                  <strong>3 Divisions</strong>
                 </div>
                 <div className="snapshot-row">
                   <span>Web Builds</span>

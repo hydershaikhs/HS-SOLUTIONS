@@ -19,7 +19,7 @@ export default function Footer() {
               <img src={logoFullWhite} alt="HS Solutions — Build • Create • Elevate" className="footer-logo" />
             </Link>
             <p className="brand-desc">
-              A modern software and digital studio delivering portfolio, e-commerce, and personal websites alongside AI video &amp; garment model production, video editing, Meta Ads, and social media management.
+              A modern software and digital studio delivering portfolio, e-commerce, and personal websites alongside AI video &amp; garment model production, UGC AI ads, Premiere Pro &amp; Claude Code motion graphics, and social media management.
             </p>
             <a
               href={siteConfig.whatsappUrl}
@@ -36,7 +36,6 @@ export default function Footer() {
             <ul>
               <li><Link to="/services#web-development">Website Development</Link></li>
               <li><Link to="/services#video-ai-production">Video Editing &amp; AI Production</Link></li>
-              <li><Link to="/services#meta-ads">Meta Ads</Link></li>
               <li><Link to="/services#social-media-management">Social Media Management</Link></li>
             </ul>
           </div>

@@ -12,7 +12,6 @@ import {
   Share2,
   ShieldCheck,
   Sparkles,
-  Target,
   Users,
   Zap,
   Calendar,
@@ -21,7 +20,6 @@ import {
 const serviceIconMap = {
   Code2,
   Clapperboard,
-  Target,
   Share2,
 };
 import heroShowcase from '../assets/generated/hero-showcase.webp';
@@ -39,10 +37,10 @@ const capabilityStrip = [
   'Portfolio Websites',
   'E-Commerce Stores',
   'Personal Portfolios',
-  'AI Garment Model Video',
-  'AI Photography',
-  'Video Editing',
-  'Meta Ads',
+  'AI Garment Videos',
+  'UGC AI Ads',
+  'Premiere Pro Editing',
+  'Claude Code Motion Graphics',
   'Social Media Management',
 ];
 
@@ -60,7 +58,7 @@ const pillars = [
   {
     icon: ShieldCheck,
     title: 'Full Account Ownership',
-    desc: 'You keep complete ownership of your code repository, domain, ad accounts, media assets, and analytics data.',
+    desc: 'You keep complete ownership of your code repository, domain, social profiles, video assets, and analytics data.',
   },
   {
     icon: Clock,
@@ -98,12 +96,12 @@ const faqs = [
     a: 'We specialize in three core website types: business and agency portfolio websites, modern e-commerce storefronts, and custom personal portfolio websites for founders, creators, and freelancers — all responsive and ready for Vercel deployment.',
   },
   {
-    q: 'What is included in your AI garment & model-look production?',
-    a: 'Part of our Video Editing & AI Production service: we transform apparel and garment products into studio-style model-look photography and short-form video reels using AI workflows combined with professional color grading and editing.',
+    q: 'What is included in your Video Editing & AI Production service?',
+    a: 'We run two dedicated production tracks: (1) AI Videos, AI Garment & Modern Model-Look Reels, UGC AI Videos, and Direct-Response UGC Ads; and (2) Adobe Premiere Pro commercial edits paired with custom code-driven motion graphics crafted using Claude Code & Antigravity.',
   },
   {
-    q: 'Do you handle both creative assets and paid campaigns?',
-    a: 'Yes. We manage Meta Ads strategy, setup, and optimization alongside the video edits, AI visuals, and social media content that power high-performing campaigns.',
+    q: 'Do you handle both creative production and social media management?',
+    a: 'Yes. We plan monthly content calendars, design branded posts, produce the AI and edited reels, write captions, schedule publishing, and manage day-to-day social presence cleanly.',
   },
   {
     q: 'Can you add our existing projects or custom branding later?',
@@ -116,9 +114,9 @@ const faqs = [
 ];
 
 const featuredHomeWork = [
+  caseStudies.find((c) => c.slug === 'ai-videos-ugc-ads'),
+  caseStudies.find((c) => c.slug === 'video-editing-motion-graphics'),
   caseStudies.find((c) => c.slug === 'ecommerce-storefront'),
-  caseStudies.find((c) => c.slug === 'personal-portfolio-website'),
-  caseStudies.find((c) => c.slug === 'ai-garment-model-production'),
 ].filter(Boolean);
 
 export default function Home() {
@@ -142,7 +140,7 @@ export default function Home() {
               </h1>
 
               <p className="hero-sub">
-                A software and digital solutions company crafting portfolio, e-commerce, and personal websites alongside AI video &amp; garment model production, video editing, Meta Ads, and social media management.
+                A software and digital studio crafting portfolio, e-commerce, and personal websites alongside AI videos &amp; garment model reels, UGC AI ads, Premiere Pro &amp; Claude Code motion graphics, and social media management.
               </p>
 
               <div className="hero-actions">
@@ -195,8 +193,8 @@ export default function Home() {
                   <Zap size={16} />
                 </div>
                 <div>
-                  <strong>4 Core Divisions</strong>
-                  <span>Web &bull; AI Video &bull; Ads &bull; Social</span>
+                  <strong>3 Core Divisions</strong>
+                  <span>Web &bull; AI Video &bull; Social</span>
                 </div>
               </div>
 
@@ -235,7 +233,7 @@ export default function Home() {
             <div className="section-head">
               <span className="eyebrow">Core Services</span>
               <h2>Everything Your Brand Needs Under One Roof</h2>
-              <p>Four focused disciplines engineered to help businesses look sharper online, produce faster, and grow consistently.</p>
+              <p>Three focused disciplines engineered to help businesses look sharper online, produce faster, and grow consistently.</p>
             </div>
             <Link to="/services" className="btn btn-outline">
               Full Service Details <ArrowRight size={15} />
@@ -294,7 +292,7 @@ export default function Home() {
             <div className="section-head">
               <span className="eyebrow">Selected Work</span>
               <h2>Structured To Showcase Real Digital Craft</h2>
-              <p>From e-commerce and personal portfolio websites to AI garment model production and growth systems.</p>
+              <p>Explore playable AI videos, garment model-look reels, Premiere Pro edits, Claude Code motion graphics, and website showcases.</p>
             </div>
             <Link to="/portfolio" className="btn btn-primary">
               View All Projects <ArrowRight size={15} />
@@ -304,11 +302,11 @@ export default function Home() {
           <div className="home-work-grid">
             {featuredHomeWork.map((item, idx) => (
               <Reveal key={item.slug} delay={idx * 75} className="grid-stretch">
-                <Link to="/portfolio" className="home-work-card surface-card">
+                <Link to={item.showcaseId ? `/portfolio#${item.showcaseId}` : '/portfolio'} className="home-work-card surface-card">
                   <div className="home-work-media">
                     <img src={item.image} alt={item.title} loading="lazy" />
                     <span className={`work-status-pill ${item.status === 'Live Project' ? 'is-live' : ''}`}>
-                      {item.status}
+                      {item.badgeLabel || item.status}
                     </span>
                   </div>
                   <div className="home-work-body">

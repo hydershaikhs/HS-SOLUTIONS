@@ -8,7 +8,7 @@ export const services = [
     short:
       'Responsive portfolio websites, conversion-ready e-commerce stores, and personal portfolio sites engineered for speed and clarity.',
     detail:
-      'We design and build clean, fast, mobile-first websites tailored to your brand and business goals — from business and agency portfolios to full e-commerce storefronts and sleek personal portfolio websites deployed reliably on Vercel.',
+      'We design and build clean, fast, mobile-first websites tailored to your brand and business goals — from business and agency portfolios to e-commerce storefronts and sleek personal portfolio websites deployed cleanly on Vercel.',
     highlights: ['Portfolio Websites', 'E-Commerce Stores', 'Personal Portfolios', 'Vercel-Ready Builds'],
     deliverables: [
       'Business & Agency Portfolio Websites',
@@ -25,46 +25,25 @@ export const services = [
     number: '02',
     icon: 'Clapperboard',
     title: 'Video Editing & AI Production',
-    badge: 'Editing + AI Studio',
+    badge: 'Premiere Pro • AI • Motion',
     short:
-      'High-retention video editing combined with AI video generation and AI garment model-look video & photography production.',
+      'Adobe Premiere Pro editing, Claude Code & Antigravity motion graphics, AI videos, AI garment model-look reels, and UGC AI ads.',
     detail:
-      'From punchy short-form reels and long-form YouTube edits to AI-generated promo visuals and studio-quality garment model-look videos & product photography — we help brands create scroll-stopping media faster and without heavy shoot costs.',
-    highlights: ['Reels & YouTube Editing', 'AI Video Generation', 'AI Garment Model Video', 'AI Model Photography'],
+      'Two dedicated production tracks under one roof: (1) AI Videos, AI Garment & Modern Model-Look Reels, UGC AI Videos, and Direct-Response UGC Ads; and (2) Adobe Premiere Pro commercial editing paired with custom code-driven motion graphics crafted using Claude Code & Antigravity.',
+    highlights: ['AI Videos & Garment Look', 'UGC AI Ads', 'Premiere Pro Editing', 'Claude Code Motion'],
     deliverables: [
-      'Instagram Reels, TikTok, Shorts & YouTube Editing',
-      'AI Video Generation for Brand Promos & Storytelling',
-      'AI Garment & Apparel Model-Look Video Production',
-      'AI Fashion & Product Photography (Studio Catalog Look)',
-      'Dynamic Captions, Motion Graphics & Sound Design',
-      'Ad-Ready Aspect Ratios (9:16, 1:1 & 16:9)',
+      'AI Brand Narrative & Talking-Head Presenter Videos',
+      'AI Garment & Modern Model-Look Video & Photography',
+      'UGC AI Videos & Direct-Response UGC Ads',
+      'Adobe Premiere Pro Commercial & Reel Editing',
+      'Claude Code & Antigravity Motion Graphics',
+      'Subtitles, Sound Design & 9:16 Vertical Delivery',
     ],
-    tools: ['Adobe Premiere Pro', 'After Effects', 'CapCut Pro', 'Google Flow AI', 'AI Studio Pipeline'],
-  },
-  {
-    slug: 'meta-ads',
-    number: '03',
-    icon: 'Target',
-    title: 'Meta Ads',
-    badge: 'Performance Marketing',
-    short:
-      'Structured Facebook & Instagram ad campaigns focused on qualified leads, product sales, creative testing, and clear reporting.',
-    detail:
-      'We manage the complete Meta Ads workflow inside your own ad account — planning funnel strategy, crafting high-converting ad creatives and UGC hooks, configuring audiences and tracking, and optimizing daily around real business metrics.',
-    highlights: ['Lead-Gen Campaigns', 'Sales & Retargeting', 'Creative Testing', 'ROAS Analytics'],
-    deliverables: [
-      'Full Meta Ads Account & Campaign Architecture',
-      'Facebook & Instagram Lead-Gen and Sales Funnels',
-      'Audience Research, Custom & Lookalike Targeting',
-      'Ad Creative Direction & UGC Script Concepts',
-      'Pixel, Conversion Events & Retargeting Setup',
-      'CPM, CPC, CTR & ROAS Optimization Reports',
-    ],
-    tools: ['Meta Ads Manager', 'Meta Business Suite', 'Meta Pixel / CAPI', 'Ads Library', 'Analytics'],
+    tools: ['Adobe Premiere Pro', 'Claude Code & Antigravity', 'Google Flow AI', 'CapCut Pro', 'Sound Design'],
   },
   {
     slug: 'social-media-management',
-    number: '04',
+    number: '03',
     icon: 'Share2',
     title: 'Social Media Management',
     badge: 'Brand Presence',
@@ -103,7 +82,7 @@ export const websiteTypes = [
   },
   {
     title: 'Landing & Campaign Pages',
-    desc: 'Focused high-clarity landing pages paired directly with your Meta Ads and social campaigns to capture qualified leads.',
+    desc: 'Focused high-clarity landing pages paired directly with your reels, UGC ads, and social campaigns to capture qualified leads.',
     tag: 'Conversion',
   },
 ];

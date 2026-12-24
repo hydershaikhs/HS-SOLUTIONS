@@ -65,7 +65,7 @@ export default function Contact() {
             Let&rsquo;s Build Something <span className="accent-text">Strong Together</span>
           </h1>
           <p>
-            Share your project details for a website, AI video &amp; garment model shoot, Meta Ads campaign, or social media management. We respond within 24 hours.
+            Share your project details for a website, AI video &amp; garment model reel, UGC ad, motion graphics edit, or social media management. We respond within 24 hours.
           </p>
         </div>
       </section>

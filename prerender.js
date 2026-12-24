@@ -21,23 +21,23 @@ const template = fs.readFileSync(indexPath, 'utf-8');
 const routes = [
   {
     path: 'services',
-    title: 'Services | HS Solutions — Web, AI Video, Meta Ads &amp; Social Media',
-    desc: 'Explore HS Solutions services: portfolio, e-commerce, and personal website development, video editing with AI video & garment model production, Meta Ads, and social media management.',
+    title: 'Services | HS Solutions — Web, AI Video, Motion &amp; Social Media',
+    desc: 'Explore HS Solutions services: portfolio, e-commerce, and personal website development, AI video & garment model production, UGC AI ads, Premiere Pro & Claude Code motion graphics, and social media management.',
   },
   {
     path: 'portfolio',
     title: 'Portfolio | HS Solutions — Build • Create • Elevate',
-    desc: 'Selected showcases across company portfolio websites, e-commerce storefronts, personal portfolios, AI garment model production, video editing, Meta Ads, and social media.',
+    desc: 'Watch real AI videos, AI garment model-look reels, UGC AI ads, Adobe Premiere Pro edits, Claude Code & Antigravity motion graphics, and website showcases by HS Solutions.',
   },
   {
     path: 'about',
     title: 'About Us | HS Solutions — Leadership &amp; Vision',
-    desc: 'Meet HS Solutions leadership — Founder Hyder Shaikh and Co-Founder & Team Lead Abdul Rafay Shaikh — delivering software, AI creative, and growth systems from Hyderabad, Pakistan.',
+    desc: 'Meet HS Solutions leadership — Founder Hyder Shaikh and Co-Founder & Team Lead Abdul Rafay Shaikh — delivering software, AI creative, and digital systems from Hyderabad, Pakistan.',
   },
   {
     path: 'contact',
     title: 'Contact Us | HS Solutions — Start Your Project',
-    desc: 'Contact HS Solutions to discuss a website build, AI video or garment model shoot, Meta Ads campaign, or social media management. Reply within 24 hours.',
+    desc: 'Contact HS Solutions to discuss a website build, AI video or garment model shoot, motion graphics edit, or social media management. Reply within 24 hours.',
   },
   {
     path: 'privacy-policy',

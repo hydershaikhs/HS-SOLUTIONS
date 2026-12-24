@@ -13,7 +13,7 @@ export default function TermsConditions() {
 
       <h2>Our Services</h2>
       <p>
-        {siteConfig.name} provides Website Development (portfolio, e-commerce, and personal portfolio websites), Video Editing &amp; AI Production (including AI video generation and AI garment model-look video &amp; photography), Meta Ads, and Social Media Management. Exact scope, timelines, and pricing are agreed individually before each project begins.
+        {siteConfig.name} provides Website Development (portfolio, e-commerce, and personal portfolio websites), Video Editing &amp; AI Production (including AI videos, AI garment model-look reels, UGC AI ads, Adobe Premiere Pro editing, and Claude Code / Antigravity motion graphics), and Social Media Management. Exact scope, timelines, and pricing are agreed individually before each project begins.
       </p>
 
       <h2>Client Responsibilities</h2>
@@ -29,7 +29,7 @@ export default function TermsConditions() {
 
       <h2>Limitation of Liability</h2>
       <p>
-        Digital marketing outcomes such as ad performance, reach, and sales depend on multiple factors beyond any agency&rsquo;s direct control, and specific numerical outcomes cannot be guaranteed.
+        Digital marketing and organic reach outcomes depend on multiple factors beyond any studio&rsquo;s direct control, and specific numerical outcomes cannot be guaranteed.
       </p>
 
       <h2>Changes</h2>

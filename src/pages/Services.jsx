@@ -9,13 +9,11 @@ import {
   Globe,
   MessageCircle,
   Share2,
-  Target,
 } from 'lucide-react';
 
 const serviceIconMap = {
   Code2,
   Clapperboard,
-  Target,
   Share2,
 };
 import { services, websiteTypes } from '../data/services.js';
@@ -31,7 +29,7 @@ export default function Services() {
   const location = useLocation();
 
   useEffect(() => {
-    document.title = 'Services | HS Solutions — Web, AI Video, Meta Ads & Social Media';
+    document.title = 'Services | HS Solutions — Web, AI Video, Motion & Social Media';
     if (location.hash) {
       const target = document.getElementById(location.hash.replace('#', ''));
       if (target) {
@@ -56,7 +54,7 @@ export default function Services() {
             Full-Spectrum <span className="accent-text">Digital &amp; Software</span> Services
           </h1>
           <p>
-            Clean websites, AI-powered video &amp; garment model production, performance Meta Ads, and structured social media management — all delivered by one accountable team.
+            Clean websites, AI-powered video &amp; garment model production, UGC AI ads, Premiere Pro &amp; Claude Code motion graphics, and structured social media management — all delivered by one accountable team.
           </p>
 
           <nav className="service-jump-nav" aria-label="Jump to service">

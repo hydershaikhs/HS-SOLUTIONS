@@ -5,8 +5,7 @@ Modern React + Vite company website for **HS Solutions**, ready for instant depl
 ## Services Covered
 
 - **Website Development** — Portfolio websites, e-commerce stores, personal portfolio websites, and landing pages
-- **Video Editing & AI Production** — Short-form reels, YouTube edits, AI video generation, and AI garment model-look video & photography production
-- **Meta Ads** — Facebook & Instagram campaign setup, creative testing, targeting, and reporting
+- **Video Editing & AI Production** — AI videos, AI garment & model-look reels, UGC AI ads, Adobe Premiere Pro editing, and Claude Code & Antigravity motion graphics
 - **Social Media Management** — Content calendars, branded posts, captions, scheduling, and monthly analytics
 
 ## Leadership Team
@@ -33,6 +32,6 @@ Builds into `dist/` and runs `prerender.js` to generate route-specific SEO HTML 
 
 - **Brand info, email, WhatsApp, socials, domain:** edit `src/data/siteConfig.js`
 - **Services & deliverables:** edit `src/data/services.js`
-- **Portfolio projects & live URLs:** edit `src/data/caseStudies.js`
+- **Portfolio projects & playable video reels:** edit `src/data/caseStudies.js` and `public/videos/`
 - **Team photos & bios:** edit `src/data/team.js` (drop Abdul Rafay Shaikh's photo in `src/assets/team/`)
 - **Transparent brand logo assets:** `src/assets/brand/`

@@ -6,7 +6,7 @@ export const siteConfig = {
   shortName: 'SOLUTIONS',
   tagline: 'Build • Create • Elevate',
   description:
-    'HS Solutions is a software and digital solutions company building modern portfolio, e-commerce, and personal websites alongside AI video & garment model production, video editing, Meta Ads, and social media management.',
+    'HS Solutions is a software and digital studio building modern portfolio, e-commerce, and personal websites alongside AI video & garment model production, UGC AI ads, Adobe Premiere Pro & Claude Code motion graphics, and social media management.',
   siteUrl: 'https://hs-solutions.vercel.app', // Update to your final Vercel or custom domain
   email: 'supporthscreatives@gmail.com', // Update when you create an HS Solutions email
   phoneDisplay: '+92 326 6739989',
@@ -18,7 +18,6 @@ export const siteConfig = {
   responseSla: 'Under 24 Hours',
   founderPortfolioUrl: 'https://hydershaikhvideoeditor.vercel.app',
   socials: {
-    // Update these URLs once your official HS Solutions social profiles are ready
     facebook: '',
     instagram: '',
     linkedin: '',
@@ -29,9 +28,9 @@ export const serviceOptions = [
   'Website Development',
   'E-Commerce Website',
   'Personal Portfolio Website',
-  'Video Editing & AI Video',
-  'AI Garment & Model Production',
-  'Meta Ads',
+  'AI Videos & UGC Ads',
+  'AI Garment & Model Look Video',
+  'Video Editing & Motion Graphics',
   'Social Media Management',
   'Complete Digital Package',
 ];

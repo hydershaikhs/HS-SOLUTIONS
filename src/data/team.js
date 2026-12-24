@@ -10,8 +10,8 @@ export const teamMembers = [
     role: 'Founder & Creative Strategist',
     initials: 'HS',
     photo: hyderPortrait,
-    bio: 'Leads brand strategy, Meta Ads performance, social media growth, and AI-powered video production — focused on turning creative execution into measurable business results.',
-    focus: ['Meta Ads Strategy', 'Video & AI Direction', 'Social Growth'],
+    bio: 'Leads brand strategy, social media growth, AI-powered video & garment model production, UGC ads, Adobe Premiere Pro editing, and Claude Code motion graphics.',
+    focus: ['AI Video & UGC Direction', 'Motion Graphics', 'Social Growth'],
   },
   {
     name: 'Abdul Rafay Shaikh',

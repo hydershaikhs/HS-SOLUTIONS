@@ -2,45 +2,246 @@ import { portfolioImages } from './portfolioImages.js';
 import { siteConfig } from './siteConfig.js';
 
 /*
-  HOW TO ADD OR UPDATE REAL CLIENT PROJECTS:
-  1. Drop your screenshot/image into `src/assets/generated/` (16:9 ratio looks best).
-  2. Import it inside `src/data/portfolioImages.js`.
-  3. Add or update an entry below with `status: 'Live Project'` and your `liveUrl`.
-  Filters on /portfolio automatically update based on the `category` value.
+  HOW TO ADD OR UPDATE PROJECTS:
+  - Website & social cards live in `caseStudies` below (3×2 symmetric grid on desktop).
+  - Real playable vertical reels live in `videoShowcases` and render both on `/portfolio`
+    and inside their matching Case Study modal.
 */
 
 export const portfolioCategories = [
   'All',
   'Website Development',
-  'Video & AI Production',
-  'Meta Ads',
+  'AI Videos & UGC Ads',
+  'Video Editing & Motion Graphics',
   'Social Media',
 ];
 
-export const featuredProject = {
-  slug: 'agency-portfolio-website',
-  title: 'Company & Agency Portfolio Website',
-  category: 'Website Development',
-  status: 'Service Showcase',
-  clientType: 'Software Companies & Service Brands',
-  image: portfolioImages['web-agency'],
-  summary:
-    'A clean, conversion-focused website architecture built for software companies, agencies, and B2B service providers — combining sharp brand identity, structured service pages, filterable portfolios, and fast Vercel deployment.',
-  goal: 'Give modern companies a credible digital headquarters that explains services clearly, showcases work professionally, and converts visitors into direct inquiries.',
-  solution:
-    'Designed with modular React components, mobile-first navigation, responsive grid systems, clean SEO metadata, prerendered routes, and zero-backend AJAX inquiry forms ready for any Vercel domain.',
-  deliverables: [
-    'Custom UI & brand-aligned design system',
-    'Home, Services, Portfolio, About & Contact architecture',
-    'Filterable portfolio with project detail modal',
-    'Mobile hamburger drawer & responsive layouts',
-    'Vercel deployment, SEO tags & sitemap setup',
+export const aiUgcShowcase = {
+  id: 'ai-videos-ugc-ads',
+  eyebrow: 'Video Showcase 01',
+  title: 'AI Videos, AI Garment Look & UGC Ads',
+  subtitle:
+    'Five vertical 9:16 productions demonstrating AI brand narratives, modern AI garment model-look reels, talking-head AI presenters, and direct-response UGC AI ads.',
+  pillars: [
+    {
+      label: 'AI Videos',
+      desc: 'Cinematic brand storytelling and talking-head AI presenters tailored to your niche, office branding, and audience language.',
+    },
+    {
+      label: 'AI Garment Videos',
+      desc: 'Modern fashion model-look reels highlighting embroidery, fabric drape, and outfit styling without expensive studio shoots.',
+    },
+    {
+      label: 'UGC AI Videos',
+      desc: 'Relatable, native social-feed presenter clips designed to earn trust and hold attention within the first three seconds.',
+    },
+    {
+      label: 'UGC Ads',
+      desc: 'Structured hook → benefit → proof → CTA commercial edits crafted to stop the scroll and drive direct WhatsApp or store inquiries.',
+    },
   ],
-  tools: ['React', 'Vite', 'Responsive CSS', 'SEO Prerender', 'Vercel'],
-  liveUrl: '',
+  videos: [
+    {
+      id: 'ugc-oud-ad',
+      badge: 'UGC AI Ad',
+      format: '9:16 • 34s',
+      title: 'OUD AL AZEEZ — White Oud',
+      subtitle: 'Luxury Fragrance Direct-Response Ad',
+      analysis:
+        'Opens with an identity-driven impression hook in a formal black suit, cuts cleanly to macro perfume spray and bottle hero shots, breaks down fragrance notes and 6–8h lasting, and closes with a crisp purchase cue.',
+      tags: ['Hook-First Script', 'Macro Product Cuts', 'Kinetic Captions'],
+      src: '/videos/ugc-oud-ad.mp4',
+      poster: '/videos/posters/ugc-oud-ad.jpg',
+    },
+    {
+      id: 'ugc-ronin-ad',
+      badge: 'UGC AI Ad',
+      format: '9:16 • 27s',
+      title: 'Ronin R-740 Vivid Earbuds',
+      subtitle: 'Tech Product Demo & WhatsApp CTA',
+      analysis:
+        'Buyer-checklist opener (“sirf look nahi, sound aur battery backup bhi dekhein”), natural unboxing and fit shots, key specs (13mm drivers, app EQ, 25h battery) with orange word-highlight captions, and direct WhatsApp CTA.',
+      tags: ['Product Proof', 'Spec Callouts', 'Direct CTA'],
+      src: '/videos/ugc-ronin-ad.mp4',
+      poster: '/videos/posters/ugc-ronin-ad.jpg',
+    },
+    {
+      id: 'ai-mujahid-narrative',
+      badge: 'AI Video',
+      format: '9:16 • 30s',
+      title: 'Mujahid Travel — Umrah Narrative',
+      subtitle: 'AI Brand Storytelling & Makkah B-Roll',
+      analysis:
+        'Combines warm presenter storytelling with AI-generated Kaaba and Makkah atmospheric B-roll, clean serif overlays (“Tawajjoh Sirf Ibadat Par”), respectful pacing, and a trust-centered Umrah booking call to action.',
+      tags: ['AI B-Roll', 'Brand Storytelling', 'Urdu Voiceover'],
+      src: '/videos/ai-mujahid-narrative.mp4',
+      poster: '/videos/posters/ai-mujahid-narrative.jpg',
+    },
+    {
+      id: 'ai-mujahid-explainer',
+      badge: 'AI Presenter',
+      format: '9:16 • 36s',
+      title: 'Mujahid Travel — 3 Essential Checks',
+      subtitle: 'Custom-Branded Office AI Explainer Reel',
+      analysis:
+        'Consistent AI presenter filmed in a custom-branded office setting with traditional waistcoat styling, numbered floating topic pills (Essential Checks, Hotel Location, Dates & Ziyarat), and dynamic framing transitions.',
+      tags: ['Branded AI Set', 'Step Callout Pills', 'Explainer Flow'],
+      src: '/videos/ai-mujahid-explainer.mp4',
+      poster: '/videos/posters/ai-mujahid-explainer.jpg',
+    },
+    {
+      id: 'ai-garment-model',
+      badge: 'AI Garment Look',
+      format: '9:16 • 20s',
+      title: 'Modern Women’s Wear — Model Look',
+      subtitle: 'AI Fashion & Garment Showcase Reel',
+      analysis:
+        'High-fashion model-look production showcasing a pastel embroidered kurta with multi-tone organza dupatta and quilted handbag — combining full-body movement, neckline embroidery close-ups, framed editorial shots, and portrait smiles.',
+      tags: ['AI Model Look', 'Embroidery Detail', 'Fashion Editorial'],
+      src: '/videos/ai-garment-model.mp4',
+      poster: '/videos/posters/ai-garment-model.jpg',
+    },
+  ],
+};
+
+export const editingMotionShowcase = {
+  id: 'video-editing-motion-graphics',
+  eyebrow: 'Video Showcase 02',
+  title: 'Video Editing & Code-Driven Motion Graphics',
+  subtitle:
+    'Edited in Adobe Premiere Pro for tight commercial pacing and sound design, paired with bespoke motion graphics engineered through Claude Code & Antigravity.',
+  pillars: [
+    {
+      label: 'Adobe Premiere Pro',
+      desc: 'Presenter pacing, animated UI/app pop-ups, dashboard showcase mockups, kinetic subtitles, transitions, and sound design.',
+    },
+    {
+      label: 'Claude Code & Antigravity',
+      desc: 'Custom code-driven 1080×1920 motion graphics rendered cleanly at 30fps — kinetic typography, pricing reveals, logo animations, and brand ads.',
+    },
+  ],
+  videos: [
+    {
+      id: 'premiere-fr-edit-1',
+      badge: 'Premiere Pro',
+      format: '9:16 • 31s',
+      title: 'FR Software Solutions — Edit 01',
+      subtitle: 'SaaS Talking-Head + 3D Icon Motion',
+      analysis:
+        'Edited in Adobe Premiere Pro with clean presenter framing, animated 3D module cards (Purchases, Inventory, Billing, Stock, Cash Book), high-contrast kinetic captions, crisp transitions, and balanced SFX.',
+      tags: ['Premiere Pro', '3D UI Pop-Ups', 'Sound Design'],
+      src: '/videos/premiere-fr-edit-1.mp4',
+      poster: '/videos/posters/premiere-fr-edit-1.jpg',
+    },
+    {
+      id: 'premiere-fr-edit-2',
+      badge: 'Premiere Pro',
+      format: '9:16 • 31s',
+      title: 'FR Software Solutions — Edit 02',
+      subtitle: 'POS Dashboard Showcase & Brand Edit',
+      analysis:
+        'Commercial product reel pairing desktop monitor mockups of live POS and profit-ratio analytics screens with Stock/Inventory callout animations, crisp yellow highlight subtitles, and logo branding.',
+      tags: ['Premiere Pro', 'Screen Mockups', 'Kinetic Subtitles'],
+      src: '/videos/premiere-fr-edit-2.mp4',
+      poster: '/videos/posters/premiere-fr-edit-2.jpg',
+    },
+    {
+      id: 'claude-baby-choice',
+      badge: 'Claude Code',
+      format: '9:16 • 19s',
+      title: 'Baby Choice — Collection Promo',
+      subtitle: 'Kids Apparel Code-Driven Motion Ad',
+      analysis:
+        'Motion graphics ad built using Claude Code & Antigravity (1080×1920 HD): confetti brand reveal, sliding outfit cards (Design 6324 / 6337), circular fabric-zoom callout, 6-piece catalog grid, and wholesale CTA pill.',
+      tags: ['Claude Code', 'Antigravity', 'Apparel Catalog'],
+      src: '/videos/claude-baby-choice.mp4',
+      poster: '/videos/posters/claude-baby-choice.jpg',
+    },
+    {
+      id: 'claude-mr-visuals',
+      badge: 'Claude Code',
+      format: '9:16 • 21s',
+      title: 'MR Visual — CapCut Pro Promo',
+      subtitle: 'Dark Luxury Motion Graphics Commercial',
+      analysis:
+        'Dark obsidian-and-gold motion graphics reel crafted with Claude Code & Antigravity (1080×1920 HD): animated timeline icon, mobile app mockup, editorial kinetic typography, radial Rs. 600 pricing reveal, and WhatsApp CTA.',
+      tags: ['Claude Code', 'Antigravity', 'Pricing Reveal'],
+      src: '/videos/claude-mr-visuals.mp4',
+      poster: '/videos/posters/claude-mr-visuals.jpg',
+    },
+  ],
 };
 
 export const caseStudies = [
+  {
+    slug: 'ai-videos-ugc-ads',
+    title: 'AI Videos, Garment Look & UGC Ads',
+    category: 'AI Videos & UGC Ads',
+    status: 'Live Project',
+    badgeLabel: '5 Reels',
+    clientType: 'Fashion, Fragrance, Tech & Travel Brands',
+    image: portfolioImages['ai-garment'],
+    summary:
+      'Five real vertical reels covering UGC AI ads, brand narrative AI videos, a custom-branded AI presenter explainer, and a modern AI garment model-look showcase.',
+    goal: 'Replace generic static posts and expensive studio shoots with scroll-stopping AI narratives, modern apparel model-look visuals, and direct-response UGC ads.',
+    solution:
+      'Built a repeatable AI + editing pipeline: script hooks tuned to each buyer persona, consistent presenter and garment lighting, macro product inserts, clean kinetic captions, and clear CTAs.',
+    deliverables: [
+      'Direct-response UGC AI ads (OUD AL AZEEZ & Ronin)',
+      'AI brand narrative & Makkah B-roll storytelling',
+      'Custom-branded office AI presenter explainer reel',
+      'Modern women’s wear AI garment model-look showcase',
+    ],
+    tools: ['AI Video Engines', 'Google Flow AI', 'AI Garment Look', 'Premiere Pro', 'UGC Strategy'],
+    liveUrl: '',
+    showcaseId: 'ai-videos-ugc-ads',
+    videos: aiUgcShowcase.videos,
+  },
+  {
+    slug: 'video-editing-motion-graphics',
+    title: 'Video Editing & Motion Graphics',
+    category: 'Video Editing & Motion Graphics',
+    status: 'Live Project',
+    badgeLabel: '4 Reels',
+    clientType: 'Software, Retail & Digital Brands',
+    image: portfolioImages['video-ai-editing'],
+    summary:
+      'Commercial talking-head edits cut in Adobe Premiere Pro alongside custom 1080×1920 code-driven motion graphics crafted using Claude Code & Antigravity.',
+    goal: 'Deliver crisp, modern motion design and high-retention commercial edits faster and with full brand consistency across software and e-commerce offers.',
+    solution:
+      'Combined hands-on Adobe Premiere Pro pacing, UI mockups, and SFX with programmatic motion graphics generated via Claude Code & Antigravity for razor-sharp typography and layouts.',
+    deliverables: [
+      '2× FR Software Solutions edits (Adobe Premiere Pro)',
+      'Baby Choice apparel motion ad (Claude Code & Antigravity)',
+      'MR Visual CapCut Pro dark promo (Claude Code & Antigravity)',
+      'Sound design, kinetic subtitles & crisp 9:16 exports',
+    ],
+    tools: ['Adobe Premiere Pro', 'Claude Code', 'Antigravity', 'Motion Graphics', 'Sound Design'],
+    liveUrl: '',
+    showcaseId: 'video-editing-motion-graphics',
+    videos: editingMotionShowcase.videos,
+  },
+  {
+    slug: 'agency-portfolio-website',
+    title: 'Company & Agency Portfolio Website',
+    category: 'Website Development',
+    status: 'Service Showcase',
+    clientType: 'Software Companies & Service Brands',
+    image: portfolioImages['web-agency'],
+    summary:
+      'A clean, conversion-focused website architecture built for software companies and agencies — sharp branding, structured service pages, filterable portfolio, and Vercel deployment.',
+    goal: 'Give modern companies a credible digital headquarters that explains services clearly, showcases work professionally, and converts visitors into inquiries.',
+    solution:
+      'Designed with modular React components, mobile-first navigation, responsive grid systems, clean SEO metadata, prerendered routes, and zero-backend AJAX inquiry forms.',
+    deliverables: [
+      'Custom UI & brand-aligned design system',
+      'Home, Services, Portfolio, About & Contact architecture',
+      'Filterable portfolio with playable video reels',
+      'Mobile hamburger drawer & Vercel deployment setup',
+    ],
+    tools: ['React', 'Vite', 'Responsive CSS', 'SEO Prerender', 'Vercel'],
+    liveUrl: '',
+  },
   {
     slug: 'personal-portfolio-website',
     title: 'Personal Portfolio Website',
@@ -52,10 +253,10 @@ export const caseStudies = [
       'A refined, fast-loading personal portfolio website built to highlight skills, experience, video reels, downloadable CV, and direct client inquiry flows.',
     goal: 'Create a memorable personal brand website that helps creators, developers, and video editors win freelance clients and full-time roles.',
     solution:
-      'Structured hero positioning, interactive portfolio sections, clean mobile navigation, direct WhatsApp/email contact actions, and instant Vercel hosting.',
+      'Structured hero positioning, interactive case studies with playable videos, clean mobile navigation, CV download, and direct WhatsApp/email actions hosted on Vercel.',
     deliverables: [
       'Custom personal branding & hero layout',
-      'Project showcase with modal / video previews',
+      'Interactive case studies with playable video reels',
       'CV download & direct contact integration',
       'Responsive desktop, tablet & mobile UX',
     ],
@@ -70,80 +271,17 @@ export const caseStudies = [
     clientType: 'Apparel, Modest Fashion & Retail Brands',
     image: portfolioImages['web-ecommerce'],
     summary:
-      'A sleek, mobile-first online store blueprint designed for fashion and product brands — engineered for fast browsing, crisp product cards, and higher checkout confidence.',
+      'A sleek, mobile-first online store blueprint designed for fashion and product brands — engineered for fast browsing, crisp product cards, and checkout confidence.',
     goal: 'Deliver a modern shopping experience that makes products look premium on mobile devices where most social-media buyers shop.',
     solution:
-      'Built clean category navigation, structured product grids, visual merchandising blocks, clear trust cues, and fast asset delivery tailored for ad-driven traffic.',
+      'Built clean category navigation, structured product grids, visual merchandising blocks, clear trust cues, and fast asset delivery tailored for reel-driven traffic.',
     deliverables: [
       'Storefront homepage & collection grid UX',
       'Product detail layout & mobile cart flow',
-      'Speed optimization for Meta Ads landing traffic',
+      'Speed optimization for mobile shoppers',
       'WhatsApp / inquiry order integration option',
     ],
     tools: ['React', 'E-Commerce UX', 'Mobile-First CSS', 'Vercel'],
-    liveUrl: '',
-  },
-  {
-    slug: 'ai-garment-model-production',
-    title: 'AI Garment & Model-Look Production',
-    category: 'Video & AI Production',
-    status: 'Service Showcase',
-    clientType: 'Clothing, Hijab & Fashion Brands',
-    image: portfolioImages['ai-garment'],
-    summary:
-      'Studio-style AI model photography and runway-look video production for garment brands — showcasing outfits realistically without expensive studio shoots.',
-    goal: 'Help apparel and modest fashion brands turn simple garment photos into crisp lookbook visuals and scroll-stopping video reels.',
-    solution:
-      'Combined AI visual generation pipelines with post-production color matching, lighting consistency, and vertical reel editing tailored for Instagram, TikTok, and e-commerce stores.',
-    deliverables: [
-      'AI model-look product photography sets',
-      'Short-form garment showcase video reels (9:16)',
-      'Consistent studio lighting & backdrop direction',
-      'Ready-to-upload catalog & ad variations',
-    ],
-    tools: ['AI Video Generation', 'Google Flow AI', 'AI Photo Direction', 'Premiere Pro'],
-    liveUrl: '',
-  },
-  {
-    slug: 'video-editing-ai-reels',
-    title: 'Short-Form Reels & AI Video Editing',
-    category: 'Video & AI Production',
-    status: 'Service Showcase',
-    clientType: 'Brands, Coaches & Content Creators',
-    image: portfolioImages['video-ai-editing'],
-    summary:
-      'High-retention editing for Instagram Reels, TikTok, Shorts, and YouTube paired with custom AI video assets, clean motion captions, and sound design.',
-    goal: 'Hold viewer attention from the first three seconds while maintaining a polished, brand-consistent visual standard.',
-    solution:
-      'Executed tight pacing cuts, purposeful B-roll, AI-generated visual scenes, clean typographic captions, color correction, and balanced audio mixing.',
-    deliverables: [
-      'Hook-driven short-form vertical edits',
-      'Long-form YouTube editing & pacing',
-      'AI promo & product storytelling clips',
-      'Custom captions, sound design & color grade',
-    ],
-    tools: ['Adobe Premiere Pro', 'After Effects', 'CapCut Pro', 'Google Flow AI'],
-    liveUrl: '',
-  },
-  {
-    slug: 'meta-ads-growth-system',
-    title: 'Meta Ads Campaign Architecture',
-    category: 'Meta Ads',
-    status: 'Service Showcase',
-    clientType: 'Lead-Gen & E-Commerce Businesses',
-    image: portfolioImages['meta-ads'],
-    summary:
-      'Structured Facebook & Instagram advertising setups built for measurable leads and sales — covering creative testing, audience layering, tracking, and reporting.',
-    goal: 'Replace guesswork ad boosting with a disciplined campaign structure inside the client’s own Meta ad account.',
-    solution:
-      'Built clean campaign hierarchies, tested static and video/UGC creative angles, configured retargeting audiences and Pixel events, and monitored CPM, CPC, CTR, and ROAS.',
-    deliverables: [
-      'Full Meta Ads Manager setup & funnel structure',
-      'Creative testing matrix (static, reels & UGC)',
-      'Retargeting & lookalike audience setup',
-      'Clear weekly performance & optimization reports',
-    ],
-    tools: ['Meta Ads Manager', 'Business Suite', 'Pixel / CAPI', 'Creative Testing'],
     liveUrl: '',
   },
   {
