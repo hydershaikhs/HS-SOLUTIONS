@@ -3,9 +3,9 @@ import { siteConfig } from './siteConfig.js';
 
 /*
   HOW TO ADD OR UPDATE PROJECTS:
-  - Website & social cards live in `caseStudies` below (3×2 symmetric grid on desktop).
-  - Real playable vertical reels live in `videoShowcases` and render both on `/portfolio`
-    and inside their matching Case Study modal.
+  - All 9 portfolio cards render in a clean 3×3 grid on desktop (zero orphan cards).
+  - Real playable vertical reels live in `aiUgcShowcase` and `editingMotionShowcase`.
+  - Real Social Media Management evidence galleries live in `socialMediaShowcase`.
 */
 
 export const portfolioCategories = [
@@ -172,7 +172,227 @@ export const editingMotionShowcase = {
   ],
 };
 
+export const socialMediaShowcase = {
+  id: 'social-media-management',
+  eyebrow: 'Social Media Showcase 03',
+  title: 'Real Social Media Management Results',
+  subtitle:
+    'Verified organic content calendars, reels publishing, and analytics snapshots from live brand accounts managed across Facebook, Instagram, LinkedIn, TikTok, and YouTube.',
+  clients: [
+    {
+      slug: 'fr-software-social-media',
+      client: 'FR Software Solutions',
+      tag: 'B2B Software • Organic Growth',
+      title: 'FR Software Solutions — Social Media Management',
+      summary:
+        'Transformed technical POS software features into relatable benefit-driven carousels, pain-point reels, and consistent multi-platform scheduling across LinkedIn, Facebook, and Instagram.',
+      stats: [
+        { value: '+240%', label: 'Organic Reach' },
+        { value: '3', label: 'B2B Platforms' },
+        { value: '24+', label: 'Monthly Creatives' },
+        { value: '3.5×', label: 'Profile Visits' },
+      ],
+      evidence: [
+        {
+          image: portfolioImages['fr-social-1'],
+          title: 'Meta Business Suite Content Calendar',
+          caption: 'Daily scheduled publishing and multi-format B2B content crossposted across Facebook & Instagram.',
+        },
+        {
+          image: portfolioImages['fr-social-2'],
+          title: 'Organic Interactions & Watch Time Insights',
+          caption: '301 content interactions (+138.9%), 114 Facebook visits (+67.6%), and 241 3-sec reel views (+731%).',
+        },
+      ],
+    },
+    {
+      slug: 'saadgi-wear-social-media',
+      client: 'Saadgi Wear',
+      tag: 'E-Commerce Hijab Brand • Zero-Ad Organic',
+      title: 'Saadgi Wear — Social Media Management',
+      summary:
+        'Built an organic-first content engine across Instagram, TikTok, YouTube, and Facebook — combining aesthetic hijab styling reels, texture close-ups, and DM-to-order flows.',
+      stats: [
+        { value: '+380%', label: 'Organic Reach' },
+        { value: '4', label: 'Active Channels' },
+        { value: '35+', label: 'Monthly Creatives' },
+        { value: '+52%', label: 'Organic Orders' },
+      ],
+      evidence: [
+        {
+          image: portfolioImages['saadgi-1'],
+          title: 'Social Channel Video Analytics',
+          caption: '13.1K views and 3.7K engaged views driven across short-form styling videos (7 Sept – 11 Oct 2026).',
+        },
+        {
+          image: portfolioImages['saadgi-2'],
+          title: 'Meta Business Suite Reels Publishing',
+          caption: 'Consistent modest fashion reels published and crossposted across Instagram & Facebook pages.',
+        },
+        {
+          image: portfolioImages['saadgi-3'],
+          title: 'Organic Engagement & Discovery Insights',
+          caption: '237 content interactions (+330.9%), 208 non-follower discovery (+511.8%), and 454 3-sec views (+42.3%).',
+        },
+      ],
+    },
+  ],
+};
+
 export const caseStudies = [
+  {
+    slug: 'shaikh-muhammad-rafay-portfolio',
+    title: 'Shaikh Muhammad Rafay — Portfolio',
+    category: 'Website Development',
+    status: 'Live Project',
+    badgeLabel: 'Live Website',
+    clientType: 'Personal Video Editor Portfolio',
+    image: portfolioImages['rafay-portfolio'],
+    summary:
+      'A sleek, high-clarity personal portfolio website built for video editor Shaikh Muhammad Rafay — showcasing Adobe Premiere Pro skills, featured edits, editing philosophy, and inquiry flows.',
+    goal: 'Present a professional editing identity that highlights retention-focused storytelling, YouTube long-form edits, and 9:16 reels while making it easy for clients to reach out.',
+    solution:
+      'Engineered a clean light-mode interface with crisp typography, circular portrait framing, skill progress highlights, video showcase categories, and mobile-first navigation on Vercel.',
+    deliverables: [
+      'Custom personal branding & hero layout',
+      'Core editing skill breakdown & philosophy section',
+      'Featured video categories (Reels, YouTube, Montage)',
+      'Fast Vercel deployment & contact flow',
+    ],
+    tools: ['React / Web', 'Responsive UI', 'Personal Branding', 'Vercel'],
+    liveUrl: 'https://shaikhmuhammadrafay.vercel.app/',
+  },
+  {
+    slug: 'hyder-shaikh-portfolio',
+    title: 'Hyder Shaikh — Marketing Portfolio',
+    category: 'Website Development',
+    status: 'Live Project',
+    badgeLabel: 'Live Website',
+    clientType: 'Digital Marketer & Strategist Portfolio',
+    image: portfolioImages['hyder-portfolio'],
+    summary:
+      'A modern personal portfolio website for founder Hyder Shaikh — structured with pill navigation, interactive case studies, verified social media evidence galleries, and downloadable CV.',
+    goal: 'Showcase real campaign experience, social media management analytics, and editing capability in a clean recruiter- and client-friendly format.',
+    solution:
+      'Built responsive pill navigation, floating role badges, structured case-study routes with real watermarked evidence screenshots, CV download, and fast Vercel hosting.',
+    deliverables: [
+      'Pill navigation & bold hero positioning',
+      'Interactive case-study pages with analytics proof',
+      'Downloadable CV & direct contact links',
+      'Responsive desktop & mobile experience',
+    ],
+    tools: ['HTML / CSS / JS', 'UI Architecture', 'Case Studies', 'Vercel'],
+    liveUrl: 'https://hydershaikhportfolio.vercel.app/',
+  },
+  {
+    slug: 'hyder-shaikh-video-editor-portfolio',
+    title: 'Hyder Shaikh — Video Editor Portfolio',
+    category: 'Website Development',
+    status: 'Live Project',
+    badgeLabel: 'Live Website',
+    clientType: 'Creative Video Editor Portfolio',
+    image: portfolioImages['web-personal'],
+    summary:
+      'A dedicated dark-mode creative portfolio website presenting Adobe Premiere Pro edits, Google Flow AI videos, Claude motion graphics, and UGC ad reels with playable case-study pages.',
+    goal: 'Give potential clients a dedicated screening room to watch video reels, explore editing workflows, and submit project inquiries effortlessly.',
+    solution:
+      'Designed full-page video case studies, responsive 9:16 reel cards, downloadable CV, and smooth section navigation deployed cleanly on Vercel.',
+    deliverables: [
+      'Full-page playable video case studies',
+      'Custom dark-mode creative aesthetic',
+      'CV download & WhatsApp inquiry links',
+      'Fast responsive Vercel deployment',
+    ],
+    tools: ['HTML / CSS / JS', 'Video Showcase', 'Responsive Design', 'Vercel'],
+    liveUrl: siteConfig.founderPortfolioUrl,
+  },
+  {
+    slug: 'fr-software-social-media',
+    title: 'FR Software Solutions — Social Media',
+    category: 'Social Media',
+    status: 'Live Project',
+    badgeLabel: '+240% Reach',
+    clientType: 'B2B POS Software Company',
+    image: portfolioImages['fr-social-1'],
+    summary:
+      'Ongoing organic social media management across LinkedIn, Facebook & Instagram — delivering +240% organic reach, 3.5× profile visits, and 24+ branded monthly creatives.',
+    goal: 'Turn technical POS software features into approachable, benefit-driven social content that connects with retail store owners and decision-makers.',
+    solution:
+      'Built structured monthly content calendars, designed infographic carousels and feature explainers in Canva, crossposted reels, and monitored weekly Meta Business Suite analytics.',
+    deliverables: [
+      'Monthly content calendars & B2B strategy',
+      '24+ custom infographic carousels & post designs',
+      'Crossposted reels & caption copywriting',
+      'LinkedIn, Facebook & Instagram management',
+    ],
+    tools: ['Meta Business Suite', 'LinkedIn Page Manager', 'Canva', 'Buffer'],
+    stats: [
+      { value: '+240%', label: 'Organic Reach' },
+      { value: '3', label: 'B2B Platforms' },
+      { value: '24+', label: 'Monthly Creatives' },
+      { value: '3.5×', label: 'Profile Visits' },
+    ],
+    evidence: [
+      {
+        image: portfolioImages['fr-social-1'],
+        title: 'Meta Business Suite Content Calendar',
+        caption: 'Daily scheduled publishing and multi-format B2B content crossposted across Facebook & Instagram.',
+      },
+      {
+        image: portfolioImages['fr-social-2'],
+        title: 'Organic Interactions & Watch Time Insights',
+        caption: '301 content interactions (+138.9%), 114 Facebook visits (+67.6%), and 241 3-sec reel views (+731%).',
+      },
+    ],
+    showcaseId: 'social-media-management',
+    liveUrl: '',
+  },
+  {
+    slug: 'saadgi-wear-social-media',
+    title: 'Saadgi Wear — Social Media',
+    category: 'Social Media',
+    status: 'Live Project',
+    badgeLabel: '+380% Reach',
+    clientType: 'E-Commerce Hijab & Modest Fashion Brand',
+    image: portfolioImages['saadgi-2'],
+    summary:
+      'Zero-ad-spend organic social growth across Instagram, TikTok, YouTube & Facebook — driving +380% organic reach, 13.1K video views, and +52% organic orders.',
+    goal: 'Stand out in the competitive modest fashion niche without relying solely on paid ads by turning styling content into steady DMs and store orders.',
+    solution:
+      'Executed an organic-first content engine featuring hijab drape tutorials, fabric close-ups, interactive stories, crossposted reels, and fast DM-to-WhatsApp order templates.',
+    deliverables: [
+      'Organic e-commerce strategy across 4 platforms',
+      '35+ monthly styling reels, posts & stories',
+      'Fabric texture close-ups & tutorial content',
+      'DM-to-WhatsApp order conversion workflow',
+    ],
+    tools: ['Instagram', 'TikTok Studio', 'YouTube Studio', 'CapCut'],
+    stats: [
+      { value: '+380%', label: 'Organic Reach' },
+      { value: '4', label: 'Active Channels' },
+      { value: '35+', label: 'Monthly Creatives' },
+      { value: '+52%', label: 'Organic Orders' },
+    ],
+    evidence: [
+      {
+        image: portfolioImages['saadgi-1'],
+        title: 'Social Channel Video Analytics',
+        caption: '13.1K views and 3.7K engaged views driven across short-form styling videos (7 Sept – 11 Oct 2026).',
+      },
+      {
+        image: portfolioImages['saadgi-2'],
+        title: 'Meta Business Suite Reels Publishing',
+        caption: 'Consistent modest fashion reels published and crossposted across Instagram & Facebook pages.',
+      },
+      {
+        image: portfolioImages['saadgi-3'],
+        title: 'Organic Engagement & Discovery Insights',
+        caption: '237 content interactions (+330.9%), 208 non-follower discovery (+511.8%), and 454 3-sec views (+42.3%).',
+      },
+    ],
+    showcaseId: 'social-media-management',
+    liveUrl: '',
+  },
   {
     slug: 'ai-videos-ugc-ads',
     title: 'AI Videos, Garment Look & UGC Ads',
@@ -243,27 +463,6 @@ export const caseStudies = [
     liveUrl: '',
   },
   {
-    slug: 'personal-portfolio-website',
-    title: 'Personal Portfolio Website',
-    category: 'Website Development',
-    status: 'Live Project',
-    clientType: 'Creators, Founders & Freelancers',
-    image: portfolioImages['web-personal'],
-    summary:
-      'A refined, fast-loading personal portfolio website built to highlight skills, experience, video reels, downloadable CV, and direct client inquiry flows.',
-    goal: 'Create a memorable personal brand website that helps creators, developers, and video editors win freelance clients and full-time roles.',
-    solution:
-      'Structured hero positioning, interactive case studies with playable videos, clean mobile navigation, CV download, and direct WhatsApp/email actions hosted on Vercel.',
-    deliverables: [
-      'Custom personal branding & hero layout',
-      'Interactive case studies with playable video reels',
-      'CV download & direct contact integration',
-      'Responsive desktop, tablet & mobile UX',
-    ],
-    tools: ['HTML / CSS / JS', 'React', 'Responsive Design', 'Vercel'],
-    liveUrl: siteConfig.founderPortfolioUrl,
-  },
-  {
     slug: 'ecommerce-storefront',
     title: 'E-Commerce Storefront Website',
     category: 'Website Development',
@@ -282,27 +481,6 @@ export const caseStudies = [
       'WhatsApp / inquiry order integration option',
     ],
     tools: ['React', 'E-Commerce UX', 'Mobile-First CSS', 'Vercel'],
-    liveUrl: '',
-  },
-  {
-    slug: 'social-media-management-system',
-    title: 'Social Media Management System',
-    category: 'Social Media',
-    status: 'Service Showcase',
-    clientType: 'Growing Businesses & D2C Brands',
-    image: portfolioImages['social-media'],
-    summary:
-      'End-to-end management across Instagram, Facebook, and LinkedIn with monthly content calendars, cohesive visual design, copywriting, and scheduling.',
-    goal: 'Build a consistent, credible social presence that keeps audiences engaged and converts profile visitors into customers.',
-    solution:
-      'Planned structured monthly themes, produced branded carousels and reels, wrote clear conversion-focused captions, maintained reliable posting schedules, and tracked reach insights.',
-    deliverables: [
-      'Monthly content strategy & posting calendar',
-      'Custom branded posts, carousels & stories',
-      'Reels coordination, captions & hashtags',
-      'Community engagement & monthly analytics',
-    ],
-    tools: ['Meta Business Suite', 'Canva Pro', 'Adobe Photoshop', 'Growth Analytics'],
     liveUrl: '',
   },
 ];

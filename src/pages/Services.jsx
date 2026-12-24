@@ -79,8 +79,9 @@ export default function Services() {
                   id={s.slug}
                   className={`service-split-row ${isReverse ? 'is-reverse' : ''}`}
                 >
-                  <div className="service-split-media">
-                    <img src={servicesDetailImages[s.slug]} alt={s.title} loading="lazy" />
+                  <div className="service-split-media protected-media">
+                    <img src={servicesDetailImages[s.slug]} alt={s.title} loading="lazy" draggable={false} />
+                    <div className="media-shield" aria-hidden="true" />
                     <span className="service-split-num">{s.number}</span>
                   </div>
 

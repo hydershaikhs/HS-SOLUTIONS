@@ -142,9 +142,12 @@ export default function About() {
             {teamMembers.map((member, idx) => (
               <Reveal key={member.name} delay={idx * 90} className="grid-stretch">
                 <article className="team-profile-card surface-card">
-                  <div className="team-photo-box">
+                  <div className="team-photo-box protected-media">
                     {member.photo ? (
-                      <img src={member.photo} alt={member.name} loading="lazy" />
+                      <>
+                        <img src={member.photo} alt={member.name} draggable={false} />
+                        <div className="media-shield" aria-hidden="true" />
+                      </>
                     ) : (
                       <div className="team-monogram-fill" aria-label={member.name}>
                         <span>{member.initials}</span>

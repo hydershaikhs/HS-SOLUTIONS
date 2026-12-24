@@ -180,11 +180,13 @@ export default function Home() {
                   <span className="frame-url">hs-solutions.vercel.app</span>
                   <span className="frame-pill">Studio</span>
                 </div>
-                <div className="hero-frame-media">
+                <div className="hero-frame-media protected-media">
                   <img
                     src={heroShowcase}
                     alt="HS Solutions software and digital showcase across laptop and mobile"
+                    draggable={false}
                   />
+                  <div className="media-shield" aria-hidden="true" />
                 </div>
               </div>
 
@@ -246,8 +248,9 @@ export default function Home() {
               return (
                 <Reveal key={s.slug} delay={idx * 70} className="grid-stretch">
                   <article className="home-service-card surface-card">
-                    <div className="home-service-media">
-                      <img src={serviceImages[s.slug]} alt={s.title} loading="lazy" />
+                    <div className="home-service-media protected-media">
+                      <img src={serviceImages[s.slug]} alt={s.title} loading="lazy" draggable={false} />
+                      <div className="media-shield" aria-hidden="true" />
                       <span className="home-service-num">{s.number}</span>
                       <span className="home-service-badge">{s.badge}</span>
                     </div>
@@ -303,8 +306,9 @@ export default function Home() {
             {featuredHomeWork.map((item, idx) => (
               <Reveal key={item.slug} delay={idx * 75} className="grid-stretch">
                 <Link to={item.showcaseId ? `/portfolio#${item.showcaseId}` : '/portfolio'} className="home-work-card surface-card">
-                  <div className="home-work-media">
-                    <img src={item.image} alt={item.title} loading="lazy" />
+                  <div className="home-work-media protected-media">
+                    <img src={item.image} alt={item.title} loading="lazy" draggable={false} />
+                    <div className="media-shield" aria-hidden="true" />
                     <span className={`work-status-pill ${item.status === 'Live Project' ? 'is-live' : ''}`}>
                       {item.badgeLabel || item.status}
                     </span>
@@ -399,9 +403,12 @@ export default function Home() {
             {teamMembers.map((member, idx) => (
               <Reveal key={member.name} delay={idx * 80} className="grid-stretch">
                 <article className="home-team-card surface-card">
-                  <div className="home-team-avatar">
+                  <div className="home-team-avatar protected-media">
                     {member.photo ? (
-                      <img src={member.photo} alt={member.name} loading="lazy" />
+                      <>
+                        <img src={member.photo} alt={member.name} draggable={false} />
+                        <div className="media-shield" aria-hidden="true" />
+                      </>
                     ) : (
                       <div className="avatar-monogram" aria-label={member.name}>
                         {member.initials}

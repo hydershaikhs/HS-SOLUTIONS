@@ -103,6 +103,49 @@ svg {
   max-width: 100%;
 }
 
+img,
+video {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Transparent overlay shield to deter right-click / long-press saving of images */
+.protected-media {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.media-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.media-watermark {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(9, 16, 36, 0.48);
+  padding: 3px 8px;
+  border-radius: 999px;
+  pointer-events: none;
+  user-select: none;
+  backdrop-filter: blur(4px);
+}
+
 img {
   height: auto;
 }

@@ -22,10 +22,55 @@ function ScrollToTop() {
   return null;
 }
 
+function MediaProtection() {
+  useEffect(() => {
+    const blockContext = (e) => {
+      const target = e.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === 'IMG' ||
+          target.tagName === 'VIDEO' ||
+          target.closest('.protected-media'))
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    const blockDrag = (e) => {
+      const target = e.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === 'IMG' ||
+          target.tagName === 'VIDEO' ||
+          target.closest('.protected-media'))
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    const blockSaveShortcut = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('contextmenu', blockContext);
+    document.addEventListener('dragstart', blockDrag);
+    document.addEventListener('keydown', blockSaveShortcut);
+    return () => {
+      document.removeEventListener('contextmenu', blockContext);
+      document.removeEventListener('dragstart', blockDrag);
+      document.removeEventListener('keydown', blockSaveShortcut);
+    };
+  }, []);
+  return null;
+}
+
 export default function App() {
   return (
     <>
       <ScrollToTop />
+      <MediaProtection />
       <Navbar />
       <main>
         <Routes>

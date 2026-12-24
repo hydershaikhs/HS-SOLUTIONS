@@ -7,8 +7,10 @@ import {
   ExternalLink,
   Film,
   Layers,
+  Lock,
   MessageCircle,
   Play,
+  Share2,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -17,6 +19,7 @@ import {
   caseStudies,
   editingMotionShowcase,
   portfolioCategories,
+  socialMediaShowcase,
 } from '../data/caseStudies.js';
 import { siteConfig } from '../data/siteConfig.js';
 import Reveal from '../components/Reveal.jsx';
@@ -26,18 +29,28 @@ import './Portfolio.css';
 function VideoReelCard({ video, onPlayStart }) {
   return (
     <article className="reel-card surface-card">
-      <div className="reel-player-wrap">
+      <div
+        className="reel-player-wrap protected-media"
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
+      >
         <video
           src={video.src}
           poster={video.poster}
           controls
+          controlsList="nodownload noremoteplayback"
+          disablePictureInPicture
+          disableRemotePlayback
           playsInline
           preload="metadata"
           className="reel-video"
           onPlay={onPlayStart}
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
         />
         <span className="reel-badge">{video.badge}</span>
         <span className="reel-duration">{video.format}</span>
+        <span className="media-watermark reel-watermark">&copy; HS Solutions</span>
       </div>
       <div className="reel-body">
         <h3>{video.title}</h3>
@@ -86,7 +99,6 @@ export default function Portfolio() {
     return undefined;
   }, [selectedStudy]);
 
-  // Pause any other playing video so audio tracks never overlap
   const handlePlayStart = useCallback((e) => {
     const current = e.currentTarget;
     document.querySelectorAll('video').forEach((v) => {
@@ -110,6 +122,8 @@ export default function Portfolio() {
     activeFilter === 'All' || activeFilter === 'AI Videos & UGC Ads';
   const showEditingSection =
     activeFilter === 'All' || activeFilter === 'Video Editing & Motion Graphics';
+  const showSocialSection =
+    activeFilter === 'All' || activeFilter === 'Social Media';
 
   return (
     <>
@@ -122,7 +136,7 @@ export default function Portfolio() {
             Built For <span className="accent-text">Clarity, Craft &amp; Conversion</span>
           </h1>
           <p>
-            Watch real AI videos, modern AI garment model-look reels, UGC AI ads, Adobe Premiere Pro edits, and Claude Code &amp; Antigravity motion graphics — alongside our website and social media systems.
+            Explore live portfolio websites, verified social media management results, 5 AI/UGC/garment reels, and 4 Adobe Premiere Pro &amp; Claude Code motion graphics edits.
           </p>
 
           <div className="portfolio-summary-pills">
@@ -130,16 +144,16 @@ export default function Portfolio() {
               <Film size={15} className="icon-accent" /> 9 Playable Video Reels
             </span>
             <span className="summary-pill">
-              <Layers size={15} className="icon-accent" /> {caseStudies.length} Case Studies &amp; Showcases
+              <Layers size={15} className="icon-accent" /> {caseStudies.length} Case Studies &amp; Live Sites
             </span>
             <span className="summary-pill">
-              <CheckCircle2 size={15} className="icon-accent" /> Web, AI Video &amp; Motion
+              <Lock size={14} className="icon-accent" /> Protected Media Previews
             </span>
           </div>
         </div>
       </section>
 
-      {/* CASE STUDIES GRID */}
+      {/* CASE STUDIES 3×3 GRID */}
       <section className="section section-white portfolio-main">
         <div className="container">
           <div className="filter-tabs-wrapper" role="tablist" aria-label="Filter portfolio by category">
@@ -160,10 +174,11 @@ export default function Portfolio() {
 
           <div className="portfolio-grid">
             {filteredGridItems.map((item, idx) => (
-              <Reveal key={item.slug} delay={idx * 50} className="grid-stretch">
+              <Reveal key={item.slug} delay={idx * 40} className="grid-stretch">
                 <article className="portfolio-card surface-card">
-                  <div className="portfolio-image-wrap">
-                    <img src={item.image} alt={item.title} loading="lazy" />
+                  <div className="portfolio-image-wrap protected-media">
+                    <img src={item.image} alt={item.title} loading="lazy" draggable={false} />
+                    <div className="media-shield" aria-hidden="true" />
                     <span className={`card-status-badge ${item.status === 'Live Project' ? 'is-live' : ''}`}>
                       {item.badgeLabel || item.status}
                     </span>
@@ -200,19 +215,19 @@ export default function Portfolio() {
                           </>
                         )}
                       </button>
-                      {item.showcaseId && (
-                        <a href={`#${item.showcaseId}`} className="card-live-link">
-                          Jump to Reels <ArrowUpRight size={14} />
-                        </a>
-                      )}
-                      {!item.showcaseId && item.liveUrl && (
+                      {item.liveUrl && (
                         <a
                           href={item.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="card-live-link"
                         >
-                          Live <ArrowUpRight size={14} />
+                          Live Site <ArrowUpRight size={14} />
+                        </a>
+                      )}
+                      {!item.liveUrl && item.showcaseId && (
+                        <a href={`#${item.showcaseId}`} className="card-live-link">
+                          {item.videos ? 'Jump to Reels' : 'View Results'} <ArrowUpRight size={14} />
                         </a>
                       )}
                     </div>
@@ -282,13 +297,67 @@ export default function Portfolio() {
         </section>
       )}
 
+      {/* SHOWCASE 03: REAL SOCIAL MEDIA MANAGEMENT RESULTS */}
+      {showSocialSection && (
+        <section id={socialMediaShowcase.id} className="section section-surface showcase-section">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">{socialMediaShowcase.eyebrow}</span>
+              <h2>{socialMediaShowcase.title}</h2>
+              <p>{socialMediaShowcase.subtitle}</p>
+            </div>
+
+            <div className="social-proof-stack">
+              {socialMediaShowcase.clients.map((client) => (
+                <article key={client.slug} className="social-proof-card">
+                  <div className="social-proof-head">
+                    <div>
+                      <span className="social-client-tag">
+                        <Share2 size={13} /> {client.tag}
+                      </span>
+                      <h3>{client.title}</h3>
+                      <p>{client.summary}</p>
+                    </div>
+                  </div>
+
+                  <div className="social-stats-row">
+                    {client.stats.map((st) => (
+                      <div key={st.label} className="social-stat-box">
+                        <strong>{st.value}</strong>
+                        <span>{st.label}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className={`evidence-grid cols-${client.evidence.length}`}>
+                    {client.evidence.map((ev) => (
+                      <figure key={ev.title} className="evidence-card">
+                        <div className="evidence-img-wrap protected-media">
+                          <img src={ev.image} alt={ev.title} loading="lazy" draggable={false} />
+                          <div className="media-shield" aria-hidden="true" />
+                          <span className="media-watermark">&copy; HS Solutions</span>
+                        </div>
+                        <figcaption>
+                          <strong>{ev.title}</strong>
+                          <span>{ev.caption}</span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Bottom CTA */}
-      <section className="section section-surface">
+      <section className="section section-white">
         <div className="container">
           <div className="cta-band">
             <div className="cta-band-copy">
               <span className="eyebrow eyebrow-light">Start Your Project</span>
-              <h2>Want AI reels, motion graphics, or a website like these?</h2>
+              <h2>Want AI reels, motion graphics, social growth, or a website like these?</h2>
               <p>Share your brand, product photos, or website references — we will plan the right scope and timeline.</p>
             </div>
             <div className="cta-band-actions">
@@ -318,7 +387,7 @@ export default function Portfolio() {
           aria-labelledby="cs-modal-title"
         >
           <div
-            className={`case-study-modal-card ${selectedStudy.videos ? 'is-wide' : ''}`}
+            className={`case-study-modal-card ${selectedStudy.videos || selectedStudy.evidence ? 'is-wide' : ''}`}
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -341,30 +410,69 @@ export default function Portfolio() {
               <p className="cs-client-type">Ideal for: {selectedStudy.clientType}</p>
             </div>
 
+            {selectedStudy.stats && (
+              <div className="social-stats-row modal-stats-row">
+                {selectedStudy.stats.map((st) => (
+                  <div key={st.label} className="social-stat-box">
+                    <strong>{st.value}</strong>
+                    <span>{st.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
             {selectedStudy.videos ? (
               <div className="modal-reels-grid">
                 {selectedStudy.videos.map((v) => (
                   <div key={v.id} className="modal-reel-item">
-                    <div className="reel-player-wrap">
+                    <div
+                      className="reel-player-wrap protected-media"
+                      onContextMenu={(e) => e.preventDefault()}
+                      onDragStart={(e) => e.preventDefault()}
+                    >
                       <video
                         src={v.src}
                         poster={v.poster}
                         controls
+                        controlsList="nodownload noremoteplayback"
+                        disablePictureInPicture
+                        disableRemotePlayback
                         playsInline
                         preload="metadata"
                         className="reel-video"
                         onPlay={handlePlayStart}
+                        onContextMenu={(e) => e.preventDefault()}
+                        onDragStart={(e) => e.preventDefault()}
                       />
                       <span className="reel-badge">{v.badge}</span>
+                      <span className="media-watermark reel-watermark">&copy; HS Solutions</span>
                     </div>
                     <h4>{v.title}</h4>
                     <p>{v.subtitle}</p>
                   </div>
                 ))}
               </div>
+            ) : selectedStudy.evidence ? (
+              <div className={`evidence-grid cols-${selectedStudy.evidence.length} modal-evidence-grid`}>
+                {selectedStudy.evidence.map((ev) => (
+                  <figure key={ev.title} className="evidence-card">
+                    <div className="evidence-img-wrap protected-media">
+                      <img src={ev.image} alt={ev.title} draggable={false} />
+                      <div className="media-shield" aria-hidden="true" />
+                      <span className="media-watermark">&copy; HS Solutions</span>
+                    </div>
+                    <figcaption>
+                      <strong>{ev.title}</strong>
+                      <span>{ev.caption}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             ) : (
-              <div className="cs-modal-img-wrap">
-                <img src={selectedStudy.image} alt={selectedStudy.title} />
+              <div className="cs-modal-img-wrap protected-media">
+                <img src={selectedStudy.image} alt={selectedStudy.title} draggable={false} />
+                <div className="media-shield" aria-hidden="true" />
+                <span className="media-watermark">&copy; HS Solutions</span>
               </div>
             )}
 
