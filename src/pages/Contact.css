@@ -204,14 +204,35 @@
 }
 
 @media (max-width: 600px) {
+  .contact-grid {
+    gap: 24px;
+  }
+  .contact-card {
+    padding: 13px 14px;
+    gap: 12px;
+  }
   .contact-form-card {
-    padding: 26px 20px;
+    padding: 22px 16px;
+    border-radius: var(--radius-lg);
+  }
+  .form-head h2 {
+    font-size: 22px;
   }
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
+  /* 16px prevents automatic zoom on iOS Safari when tapping fields */
+  .contact-form-card input,
+  .contact-form-card select,
+  .contact-form-card textarea {
+    font-size: 16px;
+  }
   .whatsapp-callout {
     flex-direction: column;
+    padding: 18px 16px;
+  }
+  .whatsapp-callout .btn {
+    width: 100%;
   }
 }

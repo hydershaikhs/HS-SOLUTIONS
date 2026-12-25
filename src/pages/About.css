@@ -102,84 +102,6 @@
   text-align: right;
 }
 
-/* Compact Partner Cards (No Photos) */
-.team-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.team-compact-card {
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.team-compact-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 14px;
-}
-
-.team-monogram-badge {
-  width: 60px;
-  height: 60px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.team-profile-role {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 3px;
-}
-
-.team-compact-head h3 {
-  font-size: 21px;
-  color: var(--navy);
-}
-
-.team-compact-card p {
-  font-size: 14px;
-  color: var(--body);
-  margin-bottom: 16px;
-  flex: 1;
-}
-
-.team-tags-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.mini-tag {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--navy);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-}
-
 /* Values Grid */
 .values-grid {
   display: grid;
@@ -204,6 +126,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 14px;
+  flex-shrink: 0;
 }
 
 .value-card h3 {
@@ -220,28 +143,40 @@
 @media (max-width: 1024px) {
   .story-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
   .values-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 680px) {
-  .team-cards-grid,
+@media (max-width: 640px) {
   .values-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
-  .team-compact-card,
+  .value-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+  }
+  .value-icon {
+    margin-bottom: 0;
+    width: 38px;
+    height: 38px;
+  }
+  .value-copy h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
   .about-snapshot-card {
     padding: 22px 18px;
   }
   .snapshot-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-  }
-  .snapshot-row strong {
-    text-align: left;
+    padding: 10px 0;
+    font-size: 13px;
   }
 }

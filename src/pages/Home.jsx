@@ -63,8 +63,8 @@ const pillars = [
   },
   {
     icon: Clock,
-    title: 'Direct Partner Support',
-    desc: 'Work directly with Hyder Shaikh and Abdul Rafay Shaikh with clear timelines and under-24-hour replies.',
+    title: 'Direct Team Support',
+    desc: 'Work directly with our core team with clear timelines and under-24-hour replies.',
   },
 ];
 
@@ -250,7 +250,7 @@ export default function Home() {
                 <Reveal key={s.slug} delay={idx * 90} className="grid-stretch">
                   <article className="home-service-card surface-card">
                     <div className="home-service-media protected-media">
-                      <img src={serviceImages[s.slug]} alt={s.title} loading="lazy" draggable={false} />
+                      <img src={serviceImages[s.slug]} alt={s.title} draggable={false} />
                       <div className="media-shield" aria-hidden="true" />
                       <span className="home-service-num">{s.number}</span>
                       <span className="home-service-badge">{s.badge}</span>
@@ -308,7 +308,7 @@ export default function Home() {
               <Reveal key={item.slug} delay={idx * 90} className="grid-stretch">
                 <Link to="/portfolio" className="home-work-card surface-card">
                   <div className="home-work-media protected-media">
-                    <img src={item.image} alt={item.title} loading="lazy" draggable={false} />
+                    <img src={item.image} alt={item.title} draggable={false} />
                     <div className="media-shield" aria-hidden="true" />
                     <span className={`work-status-pill ${item.status === 'Live Project' ? 'is-live' : ''}`}>
                       {item.badgeLabel || item.status}
@@ -345,12 +345,14 @@ export default function Home() {
               const PillarIcon = item.icon;
               return (
                 <Reveal key={item.title} delay={idx * 75} className="grid-stretch">
-                  <div className="pillar-card surface-card">
+                  <div key={item.title} className="pillar-card surface-card">
                     <div className="pillar-icon-box">
                       <PillarIcon size={20} />
                     </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
+                    <div className="pillar-copy">
+                      <h3>{item.title}</h3>
+                      <p>{item.desc}</p>
+                    </div>
                   </div>
                 </Reveal>
               );
@@ -375,8 +377,10 @@ export default function Home() {
               <Reveal key={step.step} delay={idx * 75} className="grid-stretch">
                 <div className="process-card">
                   <span className="process-step-num">{step.step}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+                  <div className="process-copy">
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}

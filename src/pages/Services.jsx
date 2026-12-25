@@ -69,7 +69,7 @@ export default function Services() {
                 <Reveal key={s.slug} delay={idx * 90} className="grid-stretch">
                   <article id={s.slug} className="service-col-card surface-card">
                     <div className="service-col-media protected-media">
-                      <img src={servicesDetailImages[s.slug]} alt={s.title} loading="lazy" draggable={false} />
+                      <img src={servicesDetailImages[s.slug]} alt={s.title} draggable={false} />
                       <div className="media-shield" aria-hidden="true" />
                       <span className="service-col-num">{s.number}</span>
                       <span className="service-col-badge">{s.badge}</span>

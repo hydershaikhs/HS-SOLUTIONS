@@ -1,12 +1,6 @@
 import { portfolioImages } from './portfolioImages.js';
 
-export const portfolioCategories = [
-  'All',
-  'Website Development',
-  'AI Videos & UGC Ads',
-  'Video Editing & Motion Graphics',
-  'Social Media',
-];
+// Curated client reviews & unified 6-project portfolio (3×2 symmetric grid)
 
 export const aiUgcShowcase = {
   id: 'ai-videos-ugc-ads',
@@ -155,7 +149,7 @@ export const clientReviews = [
     name: 'Shaikh Muhammad Rafay',
     role: 'Video Editor & Creator',
     company: 'Personal Portfolio Client',
-    service: 'Website Development',
+    service: 'Personal Portfolio Website',
     rating: 5,
     quote:
       'Clean typography, fast loading on both desktop and mobile, and a clear project layout that presents my editing skills professionally to clients right from the first scroll.',

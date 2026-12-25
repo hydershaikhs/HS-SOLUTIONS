@@ -229,8 +229,24 @@
 }
 
 @media (max-width: 680px) {
-  .services-row-grid,
+  .services-row-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .service-col-body {
+    padding: 16px;
+  }
+  .service-col-head h2 {
+    font-size: 18px;
+  }
+  .service-col-deliverables {
+    padding: 13px 14px;
+  }
   .web-types-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .web-type-card {
+    padding: 16px;
   }
 }

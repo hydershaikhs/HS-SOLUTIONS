@@ -31,8 +31,8 @@ const routes = [
   },
   {
     path: 'about',
-    title: 'About Us | HS Solutions — Leadership &amp; Vision',
-    desc: 'Meet HS Solutions leadership — Founder Hyder Shaikh and Co-Founder & Team Lead Abdul Rafay Shaikh — delivering software, AI creative, and digital systems from Hyderabad, Pakistan.',
+    title: 'About Us | HS Solutions — Digital &amp; Software Studio',
+    desc: 'Learn about HS Solutions — a software and digital studio delivering websites, AI videos & garment model reels, UGC ads, motion graphics, and social media management from Hyderabad, Pakistan.',
   },
   {
     path: 'contact',

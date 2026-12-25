@@ -11,17 +11,13 @@ import {
   Play,
   X,
 } from 'lucide-react';
-import {
-  caseStudies,
-  portfolioCategories,
-} from '../data/caseStudies.js';
+import { caseStudies } from '../data/caseStudies.js';
 import { siteConfig } from '../data/siteConfig.js';
 import Reveal from '../components/Reveal.jsx';
 import CalendlyModal from '../components/CalendlyModal.jsx';
 import './Portfolio.css';
 
 export default function Portfolio() {
-  const [activeFilter, setActiveFilter] = useState('All');
   const [selectedStudy, setSelectedStudy] = useState(null);
   const [calendlyOpen, setCalendlyOpen] = useState(false);
 
@@ -53,16 +49,6 @@ export default function Portfolio() {
     });
   }, []);
 
-  const filteredGridItems =
-    activeFilter === 'All'
-      ? caseStudies
-      : caseStudies.filter((item) => item.category === activeFilter);
-
-  const countFor = (cat) =>
-    cat === 'All'
-      ? caseStudies.length
-      : caseStudies.filter((item) => item.category === cat).length;
-
   return (
     <>
       <section className="page-header">
@@ -91,31 +77,15 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* UNIFIED PORTFOLIO PROJECT GRID */}
+      {/* UNIFIED PORTFOLIO PROJECT GRID — ALL PROJECTS */}
       <section className="section section-white portfolio-main">
         <div className="container">
-          <div className="filter-tabs-wrapper" role="tablist" aria-label="Filter portfolio by category">
-            {portfolioCategories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={activeFilter === cat}
-                className={`filter-tab-btn ${activeFilter === cat ? 'active' : ''}`}
-                onClick={() => setActiveFilter(cat)}
-              >
-                <span>{cat}</span>
-                <span className="filter-count">{countFor(cat)}</span>
-              </button>
-            ))}
-          </div>
-
           <div className="portfolio-grid">
-            {filteredGridItems.map((item, idx) => (
+            {caseStudies.map((item, idx) => (
               <Reveal key={item.slug} delay={idx * 55} className="grid-stretch">
                 <article className="portfolio-card surface-card">
                   <div className="portfolio-image-wrap protected-media">
-                    <img src={item.image} alt={item.title} loading="lazy" draggable={false} />
+                    <img src={item.image} alt={item.title} draggable={false} />
                     <div className="media-shield" aria-hidden="true" />
                     <span className={`card-status-badge ${item.status === 'Live Project' ? 'is-live' : ''}`}>
                       {item.badgeLabel || item.status}
@@ -253,38 +223,41 @@ export default function Portfolio() {
             )}
 
             {selectedStudy.videos ? (
-              <div className="modal-reels-grid">
-                {selectedStudy.videos.map((v) => (
-                  <div key={v.id} className="modal-reel-item">
-                    <div
-                      className="reel-player-wrap protected-media"
-                      onContextMenu={(e) => e.preventDefault()}
-                      onDragStart={(e) => e.preventDefault()}
-                    >
-                      <video
-                        src={v.src}
-                        poster={v.poster}
-                        controls
-                        controlsList="nodownload noremoteplayback"
-                        disablePictureInPicture
-                        disableRemotePlayback
-                        playsInline
-                        preload="metadata"
-                        className="reel-video"
-                        onPlay={handlePlayStart}
+              <>
+                <p className="modal-swipe-hint">Swipe sideways to browse all {selectedStudy.videos.length} reels &rarr;</p>
+                <div className="modal-reels-grid">
+                  {selectedStudy.videos.map((v) => (
+                    <div key={v.id} className="modal-reel-item">
+                      <div
+                        className="reel-player-wrap protected-media"
                         onContextMenu={(e) => e.preventDefault()}
                         onDragStart={(e) => e.preventDefault()}
-                      />
-                      <span className="reel-badge">{v.badge}</span>
-                      <span className="reel-duration">{v.format}</span>
-                      <span className="media-watermark reel-watermark">&copy; HS Solutions</span>
+                      >
+                        <video
+                          src={v.src}
+                          poster={v.poster}
+                          controls
+                          controlsList="nodownload noremoteplayback"
+                          disablePictureInPicture
+                          disableRemotePlayback
+                          playsInline
+                          preload="none"
+                          className="reel-video"
+                          onPlay={handlePlayStart}
+                          onContextMenu={(e) => e.preventDefault()}
+                          onDragStart={(e) => e.preventDefault()}
+                        />
+                        <span className="reel-badge">{v.badge}</span>
+                        <span className="reel-duration">{v.format}</span>
+                        <span className="media-watermark reel-watermark">&copy; HS Solutions</span>
+                      </div>
+                      <h4>{v.title}</h4>
+                      <p>{v.subtitle}</p>
+                      <small className="modal-reel-analysis">{v.analysis}</small>
                     </div>
-                    <h4>{v.title}</h4>
-                    <p>{v.subtitle}</p>
-                    <small className="modal-reel-analysis">{v.analysis}</small>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              </>
             ) : selectedStudy.evidence ? (
               <div className={`evidence-grid cols-${selectedStudy.evidence.length} modal-evidence-grid`}>
                 {selectedStudy.evidence.map((ev) => (

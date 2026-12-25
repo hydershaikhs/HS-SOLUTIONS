@@ -50,16 +50,23 @@
 
 @media (max-width: 768px) {
   .whatsapp-fab {
-    bottom: 18px;
-    right: 18px;
-    width: 50px;
-    height: 50px;
+    bottom: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
   }
   .whatsapp-svg-icon {
-    width: 25px;
-    height: 25px;
+    width: 24px;
+    height: 24px;
   }
   .whatsapp-tooltip {
     display: none;
   }
+}
+
+body.modal-locked .whatsapp-fab,
+body.nav-locked .whatsapp-fab {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
 }

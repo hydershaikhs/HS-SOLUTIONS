@@ -235,8 +235,10 @@
 
 /* Breakpoints */
 @media (max-width: 960px) {
-  .navbar-header {
-    height: 68px;
+  .navbar-header,
+  .navbar-header.scrolled,
+  .navbar-header.menu-open {
+    height: 64px;
   }
 
   .navbar-header .nav-links,
@@ -246,6 +248,8 @@
 
   .navbar-actions .mobile-toggle {
     display: inline-flex;
+    width: 42px;
+    height: 42px;
   }
 
   .navbar-container {
@@ -255,6 +259,21 @@
 
   .navbar-brand {
     min-width: 0;
+  }
+
+  .mobile-backdrop,
+  .mobile-drawer {
+    top: 64px;
+  }
+
+  .mobile-drawer {
+    max-height: calc(100dvh - 64px);
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-link {
+    min-height: 48px;
+    padding: 13px 12px;
   }
 }
 

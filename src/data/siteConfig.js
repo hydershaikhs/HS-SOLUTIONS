@@ -8,7 +8,7 @@ export const siteConfig = {
   description:
     'HS Solutions is a software and digital studio building modern portfolio, e-commerce, and personal websites alongside AI video & garment model production, UGC AI ads, Adobe Premiere Pro & Claude Code motion graphics, and social media management.',
   siteUrl: 'https://hs-solutions.vercel.app',
-  email: 'supporthscreatives@gmail.com',
+  email: 'supporthssolutionspk@gmail.com',
   phoneDisplay: '+92 326 6739989',
   phoneRaw: '923266739989',
   whatsappUrl:

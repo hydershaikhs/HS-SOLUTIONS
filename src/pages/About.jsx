@@ -9,7 +9,6 @@ import {
   Target,
   Users,
 } from 'lucide-react';
-import { teamMembers } from '../data/team.js';
 import { siteConfig } from '../data/siteConfig.js';
 import Reveal from '../components/Reveal.jsx';
 import CalendlyModal from '../components/CalendlyModal.jsx';
@@ -24,7 +23,7 @@ const values = [
   {
     icon: Users,
     title: 'Direct Partner Access',
-    desc: 'You work directly with founder Hyder Shaikh and team lead Abdul Rafay Shaikh on every milestone.',
+    desc: 'Work directly with founder Hyder Shaikh and co-founder Abdul Rafay Shaikh across every milestone.',
   },
   {
     icon: ShieldCheck,
@@ -42,7 +41,7 @@ export default function About() {
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
-    document.title = 'About Us | HS Solutions — Leadership & Vision';
+    document.title = 'About Us | HS Solutions — Digital & Software Studio';
   }, []);
 
   return (
@@ -129,47 +128,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* LEADERSHIP TEAM — CLEAN MONOGRAM CARDS (NO PHOTOS) */}
-      <section className="section section-surface">
-        <div className="container">
-          <Reveal>
-            <div className="section-head">
-              <span className="eyebrow">Leadership</span>
-              <h2>Meet The Partners</h2>
-              <p>Two dedicated partners leading strategy, creative production, engineering workflows, and delivery.</p>
-            </div>
-          </Reveal>
-
-          <div className="team-cards-grid">
-            {teamMembers.map((member, idx) => (
-              <Reveal key={member.name} delay={idx * 90} className="grid-stretch">
-                <article className="team-compact-card surface-card">
-                  <div className="team-compact-head">
-                    <div className="team-monogram-badge" aria-label={member.name}>
-                      {member.initials}
-                    </div>
-                    <div>
-                      <span className="team-profile-role">{member.role}</span>
-                      <h3>{member.name}</h3>
-                    </div>
-                  </div>
-                  <p>{member.bio}</p>
-                  <div className="team-tags-row">
-                    {member.focus.map((tag) => (
-                      <span key={tag} className="mini-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CORE VALUES */}
-      <section className="section section-white">
+      <section className="section section-surface">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -188,8 +148,10 @@ export default function About() {
                     <div className="value-icon">
                       <Icon size={20} />
                     </div>
-                    <h3>{v.title}</h3>
-                    <p>{v.desc}</p>
+                    <div className="value-copy">
+                      <h3>{v.title}</h3>
+                      <p>{v.desc}</p>
+                    </div>
                   </div>
                 </Reveal>
               );
@@ -199,14 +161,14 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="section section-surface">
+      <section className="section section-white">
         <div className="container">
           <Reveal>
             <div className="cta-band">
               <div className="cta-band-copy">
                 <span className="eyebrow eyebrow-light">Start A Conversation</span>
                 <h2>Have a project in mind? Let&rsquo;s map it out together.</h2>
-                <p>Reach out directly to Hyder and Abdul Rafay to discuss your website, AI video reel, or social growth.</p>
+                <p>Reach out directly to discuss your website, AI video reel, or social growth plan.</p>
               </div>
               <div className="cta-band-actions">
                 <button type="button" className="btn btn-accent" onClick={() => setModalOpen(true)}>
