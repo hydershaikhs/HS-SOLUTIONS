@@ -1,19 +1,26 @@
-﻿import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, Send, ShieldCheck, Calendar } from 'lucide-react';
+﻿import React, { useState, useEffect, useRef } from 'react';
+import { X, CheckCircle2, Send, ShieldCheck, Calendar, MessageCircle } from 'lucide-react';
 import { submitLead } from '../utils/submitLead.js';
-import { serviceOptions } from '../data/siteConfig.js';
+import { buildWhatsAppInquiryUrl, serviceOptions, timelineOptions } from '../data/siteConfig.js';
 import './CalendlyModal.css';
 
-export default function CalendlyModal({ isOpen, onClose, defaultService = '' }) {
+export default function CalendlyModal({
+  isOpen,
+  onClose,
+  defaultService = '',
+  defaultMessage = '',
+}) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     service: defaultService || serviceOptions[0],
-    message: '',
+    timeline: timelineOptions[0],
+    message: defaultMessage || '',
   });
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const nameInputRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -22,19 +29,26 @@ export default function CalendlyModal({ isOpen, onClose, defaultService = '' }) 
         email: '',
         phone: '',
         service: defaultService || serviceOptions[0],
-        message: '',
+        timeline: timelineOptions[0],
+        message: defaultMessage || '',
       });
       setStatus('idle');
       setError('');
       document.body.classList.add('modal-locked');
-    } else {
-      document.body.classList.remove('modal-locked');
+      const timer = setTimeout(() => {
+        nameInputRef.current?.focus();
+      }, 60);
+      return () => {
+        clearTimeout(timer);
+        document.body.classList.remove('modal-locked');
+      };
     }
-    return () => document.body.classList.remove('modal-locked');
-  }, [isOpen, defaultService]);
+    document.body.classList.remove('modal-locked');
+    return undefined;
+  }, [isOpen, defaultService, defaultMessage]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return undefined;
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -60,15 +74,17 @@ export default function CalendlyModal({ isOpen, onClose, defaultService = '' }) 
   return (
     <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Close modal">
-          <X size={19} />
-        </button>
+        <div className="modal-top-bar">
+          <span className="badge-soft modal-badge">
+            <Calendar size={13} className="icon-accent" /> Free Project Consultation
+          </span>
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close modal">
+            <X size={19} />
+          </button>
+        </div>
 
         {status !== 'success' ? (
           <>
-            <span className="badge-soft modal-badge">
-              <Calendar size={13} className="icon-accent" /> Free Project Consultation
-            </span>
             <div className="modal-header">
               <h2 id="modal-title">Book a Strategy Call</h2>
               <p>Tell us about your website, video, or marketing goals. Our team replies within 24 hours.</p>
@@ -79,6 +95,7 @@ export default function CalendlyModal({ isOpen, onClose, defaultService = '' }) 
                 <div className="form-group">
                   <label htmlFor="m-name">Full Name *</label>
                   <input
+                    ref={nameInputRef}
                     id="m-name"
                     type="text"
                     required
@@ -124,6 +141,22 @@ export default function CalendlyModal({ isOpen, onClose, defaultService = '' }) 
                   </select>
                 </div>
                 <div className="form-group full-width">
+                  <label>Preferred Timeline</label>
+                  <div className="timeline-pills" role="group" aria-label="Preferred timeline">
+                    {timelineOptions.map((opt) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        className={`timeline-pill ${formData.timeline === opt ? 'is-selected' : ''}`}
+                        aria-pressed={formData.timeline === opt}
+                        onClick={() => setFormData({ ...formData, timeline: opt })}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="form-group full-width">
                   <label htmlFor="m-msg">Project Details</label>
                   <textarea
                     id="m-msg"
@@ -137,9 +170,19 @@ export default function CalendlyModal({ isOpen, onClose, defaultService = '' }) 
 
               {status === 'error' && <p className="form-error">{error}</p>}
 
-              <button type="submit" className="btn btn-primary btn-full" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending Request...' : <>Request Strategy Call <Send size={15} /></>}
-              </button>
+              <div className="modal-submit-actions">
+                <button type="submit" className="btn btn-primary btn-full" disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Sending Request...' : <>Request Strategy Call <Send size={15} /></>}
+                </button>
+                <a
+                  href={buildWhatsAppInquiryUrl(formData)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-full"
+                >
+                  <MessageCircle size={15} /> Send Brief on WhatsApp
+                </a>
+              </div>
               <div className="privacy-note">
                 <ShieldCheck size={14} /> Confidential &amp; direct — no spam, no long-term lock-ins.
               </div>

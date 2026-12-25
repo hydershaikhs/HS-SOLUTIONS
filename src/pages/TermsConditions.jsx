@@ -1,7 +1,12 @@
+import { useEffect } from 'react';
 import { siteConfig } from '../data/siteConfig.js';
 import './Legal.css';
 
 export default function TermsConditions() {
+  useEffect(() => {
+    document.title = 'Terms & Conditions | HS Solutions';
+  }, []);
+
   return (
     <div className="legal-page">
       <h1>Terms &amp; Conditions</h1>

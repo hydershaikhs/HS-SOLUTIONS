@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 
-export default function FaqItem({ q, a }) {
-  const [open, setOpen] = useState(false);
+export default function FaqItem({ q, a, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <div className={`faq-item ${open ? 'is-open' : ''}`}>

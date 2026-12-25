@@ -6,31 +6,62 @@ export default function Reveal({ children, delay = 0, className = '' }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || visible) return undefined;
 
-    // Immediate reveal if already inside the initial viewport on mount
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      const raf = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(raf);
+    let rafId = 0;
+
+    const revealNow = () => {
+      setVisible(true);
+    };
+
+    const isNearViewport = () => {
+      const rect = el.getBoundingClientRect();
+      return rect.top <= window.innerHeight + 80;
+    };
+
+    // Immediate reveal if already inside or above the viewport on mount
+    if (isNearViewport()) {
+      rafId = requestAnimationFrame(revealNow);
+      return () => cancelAnimationFrame(rafId);
     }
 
     const obs = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.unobserve(el);
+        if (entry.isIntersecting || isNearViewport()) {
+          revealNow();
+          obs.disconnect();
         }
       },
       {
         threshold: 0.01,
-        rootMargin: '0px 0px 80px 0px',
+        rootMargin: '80px 0px 140px 0px',
       }
     );
 
+    const onScrollCheck = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (isNearViewport()) {
+          revealNow();
+          obs.disconnect();
+          window.removeEventListener('scroll', onScrollCheck);
+          window.removeEventListener('resize', onScrollCheck);
+        }
+      });
+    };
+
     obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+    window.addEventListener('scroll', onScrollCheck, { passive: true });
+    window.addEventListener('resize', onScrollCheck, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      obs.disconnect();
+      window.removeEventListener('scroll', onScrollCheck);
+      window.removeEventListener('resize', onScrollCheck);
+    };
+  }, [visible]);
 
   return (
     <div

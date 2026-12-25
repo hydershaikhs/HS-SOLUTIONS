@@ -1,7 +1,12 @@
+import { useEffect } from 'react';
 import { siteConfig } from '../data/siteConfig.js';
 import './Legal.css';
 
 export default function PrivacyPolicy() {
+  useEffect(() => {
+    document.title = 'Privacy Policy | HS Solutions';
+  }, []);
+
   return (
     <div className="legal-page">
       <h1>Privacy Policy</h1>

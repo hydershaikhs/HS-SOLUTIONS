@@ -22,6 +22,7 @@ export async function submitLead(data, context = 'contact') {
     Email: data.email,
     Phone: data.phone || '',
     Service: data.service || 'Strategy Consultation',
+    Timeline: data.timeline || 'Not specified',
     Message: data.message || '',
   };
 

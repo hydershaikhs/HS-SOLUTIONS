@@ -164,6 +164,7 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--navy);
+  min-height: 36px;
   padding: 0;
 }
 
@@ -338,7 +339,7 @@
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 30px 28px;
+  padding: 0 28px 28px;
   position: relative;
   box-shadow: 0 32px 80px -16px rgba(9, 16, 36, 0.48);
 }
@@ -347,10 +348,59 @@
   max-width: 1040px;
 }
 
+.cs-modal-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -28px 18px;
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-modal-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.stepper-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.stepper-count {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
 .modal-close-btn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -360,6 +410,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .modal-close-btn:hover {
@@ -372,7 +423,6 @@
   font-size: clamp(21px, 2.8vw, 28px);
   color: var(--navy);
   margin-bottom: 4px;
-  padding-right: 40px;
 }
 
 .cs-client-type {
@@ -431,20 +481,53 @@
   color: var(--muted);
 }
 
+.modal-reels-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+
 .modal-swipe-hint {
   display: none;
   font-family: var(--font-display);
   font-size: 11.5px;
   font-weight: 600;
   color: var(--accent);
-  margin: 14px 0 8px;
+  margin: 0;
+}
+
+.reels-nav-arrows {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.reel-arrow-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reel-arrow-btn:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
 }
 
 .modal-reels-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 14px;
-  margin: 18px 0;
+  margin: 14px 0 18px;
 }
 
 .modal-reel-item h4 {
@@ -653,6 +736,21 @@
   .evidence-grid.cols-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .modal-reels-bar .reels-nav-arrows {
+    display: inline-flex;
+  }
+  .modal-reels-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-reel-item {
+    flex: 0 0 215px;
+    scroll-snap-align: start;
+  }
 }
 
 @media (max-width: 680px) {
@@ -679,22 +777,21 @@
     padding: 10px;
   }
   .case-study-modal-card {
-    padding: 20px 16px;
+    padding: 0 16px 20px;
     max-height: 92dvh;
     border-radius: var(--radius-lg);
+  }
+  .cs-modal-topbar {
+    margin: 0 -16px 14px;
+    padding: 12px 16px;
   }
   /* Mobile modal reels: smooth horizontal swipe carousel instead of 5 stacked tall videos */
   .modal-swipe-hint {
     display: block;
   }
   .modal-reels-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 12px;
     margin: 0 -16px 16px;
     padding: 0 16px 8px;
-    -webkit-overflow-scrolling: touch;
   }
   .modal-reel-item {
     flex: 0 0 70vw;
@@ -712,5 +809,11 @@
   }
   .cs-footer-actions .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .stepper-text {
+    display: none;
   }
 }

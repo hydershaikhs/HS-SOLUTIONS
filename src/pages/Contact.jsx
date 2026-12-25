@@ -1,33 +1,67 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Mail,
   Phone,
   MapPin,
   Send,
+  Check,
   CheckCircle2,
+  Copy,
   MessageCircle,
   Clock,
   ShieldCheck,
 } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import { submitLead } from '../utils/submitLead.js';
-import { serviceOptions, siteConfig } from '../data/siteConfig.js';
+import {
+  buildWhatsAppInquiryUrl,
+  serviceOptions,
+  siteConfig,
+  timelineOptions,
+} from '../data/siteConfig.js';
 import './Contact.css';
 
 export default function Contact() {
+  const [searchParams] = useSearchParams();
+  const initialServiceParam = searchParams.get('service');
+  const initialService = serviceOptions.includes(initialServiceParam)
+    ? initialServiceParam
+    : serviceOptions[0];
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    service: serviceOptions[0],
+    service: initialService,
+    timeline: timelineOptions[0],
     message: '',
   });
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const [copiedKey, setCopiedKey] = useState('');
 
   useEffect(() => {
     document.title = 'Contact Us | HS Solutions — Start Your Project';
   }, []);
+
+  useEffect(() => {
+    if (initialServiceParam && serviceOptions.includes(initialServiceParam)) {
+      setFormData((prev) => ({ ...prev, service: initialServiceParam }));
+    }
+  }, [initialServiceParam]);
+
+  const handleCopy = async (key, text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => {
+        setCopiedKey((curr) => (curr === key ? '' : curr));
+      }, 2000);
+    } catch {
+      // Clipboard API unavailable in restricted contexts; direct links still work
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,6 +84,7 @@ export default function Contact() {
       email: '',
       phone: '',
       service: serviceOptions[0],
+      timeline: timelineOptions[0],
       message: '',
     });
   };
@@ -86,29 +121,45 @@ export default function Contact() {
                   <div className="c-icon-wrap">
                     <Mail size={20} />
                   </div>
-                  <div>
+                  <div className="contact-card-body">
                     <strong>Email</strong>
                     <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
                   </div>
+                  <button
+                    type="button"
+                    className={`copy-chip-btn ${copiedKey === 'email' ? 'is-copied' : ''}`}
+                    onClick={() => handleCopy('email', siteConfig.email)}
+                    aria-label="Copy email address"
+                  >
+                    {copiedKey === 'email' ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy</>}
+                  </button>
                 </div>
 
                 <div className="contact-card">
                   <div className="c-icon-wrap">
                     <Phone size={20} />
                   </div>
-                  <div>
+                  <div className="contact-card-body">
                     <strong>Phone &amp; WhatsApp</strong>
                     <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">
                       {siteConfig.phoneDisplay}
                     </a>
                   </div>
+                  <button
+                    type="button"
+                    className={`copy-chip-btn ${copiedKey === 'phone' ? 'is-copied' : ''}`}
+                    onClick={() => handleCopy('phone', siteConfig.phoneDisplay)}
+                    aria-label="Copy phone number"
+                  >
+                    {copiedKey === 'phone' ? <><Check size={13} /> Copied</> : <><Copy size={13} /> Copy</>}
+                  </button>
                 </div>
 
                 <div className="contact-card">
                   <div className="c-icon-wrap">
                     <MapPin size={20} />
                   </div>
-                  <div>
+                  <div className="contact-card-body">
                     <strong>Location</strong>
                     <span>{siteConfig.location}</span>
                   </div>
@@ -118,7 +169,7 @@ export default function Contact() {
                   <div className="c-icon-wrap">
                     <Clock size={20} />
                   </div>
-                  <div>
+                  <div className="contact-card-body">
                     <strong>Working Hours</strong>
                     <span>{siteConfig.hours}</span>
                   </div>
@@ -209,6 +260,23 @@ export default function Contact() {
                   </div>
 
                   <div className="form-group">
+                    <label>Preferred Timeline</label>
+                    <div className="timeline-pills" role="group" aria-label="Preferred timeline">
+                      {timelineOptions.map((opt) => (
+                        <button
+                          key={opt}
+                          type="button"
+                          className={`timeline-pill ${formData.timeline === opt ? 'is-selected' : ''}`}
+                          aria-pressed={formData.timeline === opt}
+                          onClick={() => setFormData({ ...formData, timeline: opt })}
+                        >
+                          {opt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="form-group">
                     <label htmlFor="c-message">Tell Us About Your Project</label>
                     <textarea
                       id="c-message"
@@ -221,9 +289,19 @@ export default function Contact() {
 
                   {status === 'error' && <p className="form-error">{error}</p>}
 
-                  <button type="submit" className="btn btn-primary btn-full" disabled={status === 'sending'}>
-                    {status === 'sending' ? 'Sending Message...' : <>Send Inquiry <Send size={16} /></>}
-                  </button>
+                  <div className="contact-submit-actions">
+                    <button type="submit" className="btn btn-primary btn-full" disabled={status === 'sending'}>
+                      {status === 'sending' ? 'Sending Message...' : <>Send Inquiry <Send size={16} /></>}
+                    </button>
+                    <a
+                      href={buildWhatsAppInquiryUrl(formData)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline btn-full"
+                    >
+                      <MessageCircle size={16} /> Send Brief on WhatsApp
+                    </a>
+                  </div>
 
                   <div className="form-privacy-note">
                     <ShieldCheck size={14} /> Your information is kept strictly private and used only to respond to your inquiry.

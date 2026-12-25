@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -35,14 +35,14 @@ const serviceIconMap = {
 };
 
 const capabilityStrip = [
-  'Portfolio Websites',
-  'E-Commerce Stores',
-  'Personal Portfolios',
-  'AI Garment Videos',
-  'UGC AI Ads',
-  'Premiere Pro Editing',
-  'Claude Code Motion Graphics',
-  'Social Media Management',
+  { label: 'Portfolio Websites', to: '/services#web-development' },
+  { label: 'E-Commerce Stores', to: '/services#website-types' },
+  { label: 'Personal Portfolios', to: '/portfolio?project=shaikh-muhammad-rafay-portfolio' },
+  { label: 'AI Garment Videos', to: '/portfolio?project=ai-videos-ugc-ads' },
+  { label: 'UGC AI Ads', to: '/portfolio?project=ai-videos-ugc-ads' },
+  { label: 'Premiere Pro Editing', to: '/portfolio?project=video-editing-motion-graphics' },
+  { label: 'Claude Code Motion Graphics', to: '/portfolio?project=video-editing-motion-graphics' },
+  { label: 'Social Media Management', to: '/portfolio?project=fr-software-social-media' },
 ];
 
 const pillars = [
@@ -123,13 +123,17 @@ const featuredHomeWork = [
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
 
+  useEffect(() => {
+    document.title = 'HS Solutions | Build • Create • Elevate | Software & Digital Studio';
+  }, []);
+
   return (
     <>
       {/* HERO SECTION */}
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-grid">
-            <Reveal className="hero-copy">
+            <div className="hero-copy">
               <span className="badge-soft hero-badge">
                 <span className="badge-dot" /> HS Solutions &bull; {siteConfig.tagline}
               </span>
@@ -162,9 +166,9 @@ export default function Home() {
                   <CheckCircle2 size={15} className="icon-accent" /> Direct Team Support
                 </span>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={120} className="hero-visual-wrap">
+            <div className="hero-visual-wrap">
               <div className="hero-frame">
                 <div className="hero-frame-bar">
                   <div className="frame-dots" aria-hidden="true">
@@ -204,7 +208,17 @@ export default function Home() {
                   <span>Direct partner response</span>
                 </div>
               </div>
-            </Reveal>
+              <div className="hero-mobile-metrics" aria-label="Studio Highlights">
+                <div className="hero-mobile-metric">
+                  <Zap size={14} className="icon-accent flex-shrink-0" />
+                  <span><strong>3 Core Divisions:</strong> Web &bull; AI Video &bull; Social</span>
+                </div>
+                <div className="hero-mobile-metric">
+                  <Users size={14} className="icon-accent flex-shrink-0" />
+                  <span><strong>Under 24h SLA:</strong> Direct partner response</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Continuous Single-Line Marquee + Running Accent Beam */}
@@ -214,10 +228,10 @@ export default function Home() {
               <div className="marquee-track">
                 {[...capabilityStrip, ...capabilityStrip, ...capabilityStrip, ...capabilityStrip].map(
                   (item, idx) => (
-                    <span key={`${item}-${idx}`} className="capability-chip">
+                    <Link key={`${item.label}-${idx}`} to={item.to} className="capability-chip">
                       <span className="chip-dot" aria-hidden="true" />
-                      {item}
-                    </span>
+                      {item.label}
+                    </Link>
                   )
                 )}
               </div>
@@ -306,7 +320,7 @@ export default function Home() {
           <div className="home-work-grid">
             {featuredHomeWork.map((item, idx) => (
               <Reveal key={item.slug} delay={idx * 90} className="grid-stretch">
-                <Link to="/portfolio" className="home-work-card surface-card">
+                <Link to={`/portfolio?project=${item.slug}`} className="home-work-card surface-card">
                   <div className="home-work-media protected-media">
                     <img src={item.image} alt={item.title} draggable={false} />
                     <div className="media-shield" aria-hidden="true" />
@@ -464,8 +478,8 @@ export default function Home() {
 
             <Reveal delay={100} className="faq-list-wrap">
               <div className="faq-dark-list">
-                {faqs.map((f) => (
-                  <FaqItem key={f.q} q={f.q} a={f.a} />
+                {faqs.map((f, idx) => (
+                  <FaqItem key={f.q} q={f.q} a={f.a} defaultOpen={idx === 0} />
                 ))}
               </div>
             </Reveal>

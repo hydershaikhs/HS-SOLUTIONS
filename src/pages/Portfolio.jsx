@@ -1,8 +1,12 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   Film,
   Layers,
@@ -17,19 +21,65 @@ import Reveal from '../components/Reveal.jsx';
 import CalendlyModal from '../components/CalendlyModal.jsx';
 import './Portfolio.css';
 
+function pauseAllVideos() {
+  document.querySelectorAll('video').forEach((v) => {
+    if (!v.paused) v.pause();
+  });
+}
+
 export default function Portfolio() {
-  const [selectedStudy, setSelectedStudy] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const projectSlug = searchParams.get('project');
+  const selectedIndex = projectSlug
+    ? caseStudies.findIndex((c) => c.slug === projectSlug)
+    : -1;
+  const selectedStudy = selectedIndex >= 0 ? caseStudies[selectedIndex] : null;
+
   const [calendlyOpen, setCalendlyOpen] = useState(false);
+  const [requestDefaults, setRequestDefaults] = useState({ service: '', message: '' });
+
+  const modalCardRef = useRef(null);
+  const reelsScrollerRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'Portfolio | HS Solutions — Build • Create • Elevate';
-  }, []);
+    document.title = selectedStudy
+      ? `${selectedStudy.title} | Portfolio | HS Solutions`
+      : 'Portfolio | HS Solutions — Build • Create • Elevate';
+  }, [selectedStudy]);
+
+  const openStudy = useCallback(
+    (study) => {
+      setSearchParams({ project: study.slug }, { replace: false });
+    },
+    [setSearchParams]
+  );
+
+  const closeStudy = useCallback(() => {
+    pauseAllVideos();
+    setSearchParams({}, { replace: true });
+  }, [setSearchParams]);
+
+  const stepStudy = useCallback(
+    (delta) => {
+      if (selectedIndex < 0) return;
+      pauseAllVideos();
+      const nextIdx = (selectedIndex + delta + caseStudies.length) % caseStudies.length;
+      setSearchParams({ project: caseStudies[nextIdx].slug }, { replace: true });
+      if (modalCardRef.current) {
+        modalCardRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [selectedIndex, setSearchParams]
+  );
 
   useEffect(() => {
     if (selectedStudy) {
       document.body.classList.add('modal-locked');
       const onKey = (e) => {
-        if (e.key === 'Escape') setSelectedStudy(null);
+        if (e.key === 'Escape') closeStudy();
+        else if (document.activeElement?.tagName === 'VIDEO') return;
+        else if (e.key === 'ArrowLeft') stepStudy(-1);
+        else if (e.key === 'ArrowRight') stepStudy(1);
       };
       window.addEventListener('keydown', onKey);
       return () => {
@@ -38,7 +88,7 @@ export default function Portfolio() {
       };
     }
     return undefined;
-  }, [selectedStudy]);
+  }, [selectedStudy, closeStudy, stepStudy]);
 
   const handlePlayStart = useCallback((e) => {
     const current = e.currentTarget;
@@ -48,6 +98,22 @@ export default function Portfolio() {
       }
     });
   }, []);
+
+  const scrollReelsBy = (direction) => {
+    const el = reelsScrollerRef.current;
+    if (!el) return;
+    const stepWidth = Math.max(240, Math.round(el.clientWidth * 0.72));
+    el.scrollBy({ left: direction * stepWidth, behavior: 'smooth' });
+  };
+
+  const openRequestForStudy = (study) => {
+    setRequestDefaults({
+      service: study.serviceOption || '',
+      message: `Interested in a project similar to "${study.title}".`,
+    });
+    closeStudy();
+    setCalendlyOpen(true);
+  };
 
   return (
     <>
@@ -82,7 +148,7 @@ export default function Portfolio() {
         <div className="container">
           <div className="portfolio-grid">
             {caseStudies.map((item, idx) => (
-              <Reveal key={item.slug} delay={idx * 55} className="grid-stretch">
+              <Reveal key={item.slug} delay={idx * 45} className="grid-stretch">
                 <article className="portfolio-card surface-card">
                   <div className="portfolio-image-wrap protected-media">
                     <img src={item.image} alt={item.title} draggable={false} />
@@ -114,7 +180,7 @@ export default function Portfolio() {
                       <button
                         type="button"
                         className="card-text-btn"
-                        onClick={() => setSelectedStudy(item)}
+                        onClick={() => openStudy(item)}
                       >
                         {item.videos ? (
                           <>
@@ -161,7 +227,14 @@ export default function Portfolio() {
                 <p>Share your requirements or product photos — we will respond within 24 hours with a clear plan.</p>
               </div>
               <div className="cta-band-actions">
-                <button type="button" className="btn btn-accent" onClick={() => setCalendlyOpen(true)}>
+                <button
+                  type="button"
+                  className="btn btn-accent"
+                  onClick={() => {
+                    setRequestDefaults({ service: '', message: '' });
+                    setCalendlyOpen(true);
+                  }}
+                >
                   Book Strategy Call <ArrowRight size={15} />
                 </button>
                 <a
@@ -182,23 +255,48 @@ export default function Portfolio() {
       {selectedStudy && (
         <div
           className="case-study-modal-overlay"
-          onClick={() => setSelectedStudy(null)}
+          onClick={closeStudy}
           role="dialog"
           aria-modal="true"
           aria-labelledby="cs-modal-title"
         >
           <div
+            ref={modalCardRef}
             className={`case-study-modal-card ${selectedStudy.videos || selectedStudy.evidence ? 'is-wide' : ''}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              className="modal-close-btn"
-              onClick={() => setSelectedStudy(null)}
-              aria-label="Close case study"
-            >
-              <X size={20} />
-            </button>
+            <div className="cs-modal-topbar">
+              <div className="cs-modal-stepper">
+                <button
+                  type="button"
+                  className="stepper-btn"
+                  onClick={() => stepStudy(-1)}
+                  aria-label="Previous project"
+                >
+                  <ArrowLeft size={14} /> <span className="stepper-text">Prev</span>
+                </button>
+                <span className="stepper-count">
+                  {selectedIndex + 1} / {caseStudies.length}
+                </span>
+                <button
+                  type="button"
+                  className="stepper-btn"
+                  onClick={() => stepStudy(1)}
+                  aria-label="Next project"
+                >
+                  <span className="stepper-text">Next</span> <ArrowRight size={14} />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={closeStudy}
+                aria-label="Close case study"
+              >
+                <X size={20} />
+              </button>
+            </div>
 
             <div className="cs-modal-header">
               <div className="portfolio-meta">
@@ -224,8 +322,30 @@ export default function Portfolio() {
 
             {selectedStudy.videos ? (
               <>
-                <p className="modal-swipe-hint">Swipe sideways to browse all {selectedStudy.videos.length} reels &rarr;</p>
-                <div className="modal-reels-grid">
+                <div className="modal-reels-bar">
+                  <p className="modal-swipe-hint">
+                    Swipe sideways to browse all {selectedStudy.videos.length} reels &rarr;
+                  </p>
+                  <div className="reels-nav-arrows">
+                    <button
+                      type="button"
+                      className="reel-arrow-btn"
+                      onClick={() => scrollReelsBy(-1)}
+                      aria-label="Scroll reels left"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="reel-arrow-btn"
+                      onClick={() => scrollReelsBy(1)}
+                      aria-label="Scroll reels right"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                </div>
+                <div ref={reelsScrollerRef} className="modal-reels-grid">
                   {selectedStudy.videos.map((v) => (
                     <div key={v.id} className="modal-reel-item">
                       <div
@@ -328,10 +448,7 @@ export default function Portfolio() {
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
-                  onClick={() => {
-                    setSelectedStudy(null);
-                    setCalendlyOpen(true);
-                  }}
+                  onClick={() => openRequestForStudy(selectedStudy)}
                 >
                   Request Similar Project <ArrowRight size={14} />
                 </button>
@@ -341,7 +458,12 @@ export default function Portfolio() {
         </div>
       )}
 
-      <CalendlyModal isOpen={calendlyOpen} onClose={() => setCalendlyOpen(false)} />
+      <CalendlyModal
+        isOpen={calendlyOpen}
+        onClose={() => setCalendlyOpen(false)}
+        defaultService={requestDefaults.service}
+        defaultMessage={requestDefaults.message}
+      />
     </>
   );
 }

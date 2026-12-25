@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
 import hsMarkNavy from '../assets/brand/hs-mark-navy.png';
@@ -18,14 +18,41 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const progressRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 18);
-    handleScroll();
+    let rafId = 0;
+
+    const updateScrollState = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 18);
+
+      const bar = progressRef.current;
+      if (bar) {
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+        bar.style.transform = `scaleX(${ratio})`;
+      }
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScrollState);
+      }
+    };
+
+    updateScrollState();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -33,6 +60,8 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.classList.toggle('nav-locked', mobileOpen);
+    if (!mobileOpen) return undefined;
+
     const onKey = (e) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
@@ -92,6 +121,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+        <div ref={progressRef} className="navbar-scroll-progress" aria-hidden="true" />
       </header>
 
       {/* Mobile Backdrop */}

@@ -1,7 +1,26 @@
+import { useEffect } from 'react';
 import { siteConfig } from '../data/siteConfig.js';
 import './WhatsAppButton.css';
 
 export default function WhatsAppButton() {
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        document.body.classList.toggle('footer-in-view', entry.isIntersecting);
+      },
+      { threshold: 0.08 }
+    );
+
+    obs.observe(footer);
+    return () => {
+      obs.disconnect();
+      document.body.classList.remove('footer-in-view');
+    };
+  }, []);
+
   return (
     <a
       href={siteConfig.whatsappUrl}

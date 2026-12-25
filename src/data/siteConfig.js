@@ -34,3 +34,31 @@ export const serviceOptions = [
   'Social Media Management',
   'Complete Digital Package',
 ];
+
+export const timelineOptions = [
+  'ASAP (This Week)',
+  '2–4 Weeks',
+  'Flexible / Exploring',
+  'Ongoing Monthly',
+];
+
+export function buildWhatsAppInquiryUrl({
+  name = '',
+  email = '',
+  phone = '',
+  service = '',
+  timeline = '',
+  message = '',
+} = {}) {
+  const lines = [
+    `Assalam-o-Alaikum ${siteConfig.name}, I would like to discuss a project.`,
+    service ? `Service: ${service}` : '',
+    timeline ? `Timeline: ${timeline}` : '',
+    name ? `Name: ${name}` : '',
+    email ? `Email: ${email}` : '',
+    phone ? `Phone: ${phone}` : '',
+    message ? `Details: ${message}` : '',
+  ].filter(Boolean);
+
+  return `https://wa.me/${siteConfig.phoneRaw}?text=${encodeURIComponent(lines.join('\n'))}`;
+}

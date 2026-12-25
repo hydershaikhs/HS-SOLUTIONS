@@ -1,3 +1,48 @@
+/* Quick-Jump Service Division Pills */
+.service-quick-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.service-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+  box-shadow: var(--shadow-xs);
+}
+
+.service-jump-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.jump-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.website-types-anchor {
+  scroll-margin-top: 76px;
+}
+
 /* ==========================================================================
    SERVICES PAGE — SINGLE-ROW 3-COLUMN ARCHITECTURE
    ========================================================================== */
@@ -217,21 +262,83 @@
 .web-type-card p {
   font-size: 13.5px;
   color: var(--body);
+  margin-bottom: 14px;
+  flex: 1;
 }
 
-@media (max-width: 1080px) {
+.web-type-cta {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  width: fit-content;
+}
+
+.web-type-cta:hover {
+  color: var(--accent);
+  gap: 10px;
+}
+
+@media (max-width: 1120px) {
   .services-row-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .service-col-body {
+    padding: 18px;
   }
   .web-types-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+@media (max-width: 940px) {
+  /* Horizontal editorial card layout avoids awkward 2+1 orphan card on tablets */
+  .services-row-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .service-col-card {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+  }
+  .service-col-media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 280px;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+}
+
 @media (max-width: 680px) {
+  .service-quick-nav {
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .service-jump-pill {
+    font-size: 11.5px;
+    padding: 6px 11px;
+  }
   .services-row-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+  .service-col-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .service-col-media {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
   }
   .service-col-body {
     padding: 16px;

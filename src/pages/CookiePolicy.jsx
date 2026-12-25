@@ -1,7 +1,12 @@
+import { useEffect } from 'react';
 import { siteConfig } from '../data/siteConfig.js';
 import './Legal.css';
 
 export default function CookiePolicy() {
+  useEffect(() => {
+    document.title = 'Cookie Policy | HS Solutions';
+  }, []);
+
   return (
     <div className="legal-page">
       <h1>Cookie Policy</h1>

@@ -38,9 +38,14 @@ export default function Services() {
     }
   }, [location.hash]);
 
-  const openForService = (title) => {
-    setSelectedService(title);
+  const openForService = (serviceName) => {
+    setSelectedService(serviceName);
     setModalOpen(true);
+  };
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -56,6 +61,26 @@ export default function Services() {
           <p>
             Clean websites, AI-powered video &amp; garment model reels, UGC AI ads, Premiere Pro &amp; Claude Code motion graphics, and structured social media management.
           </p>
+
+          <nav className="service-quick-nav" aria-label="Jump to service section">
+            {services.map((s) => (
+              <button
+                key={s.slug}
+                type="button"
+                className="service-jump-pill"
+                onClick={() => scrollToSection(s.slug)}
+              >
+                <span className="jump-num">{s.number}</span> {s.title}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="service-jump-pill"
+              onClick={() => scrollToSection('website-types')}
+            >
+              Website Builds
+            </button>
+          </nav>
         </div>
       </section>
 
@@ -66,7 +91,7 @@ export default function Services() {
             {services.map((s, idx) => {
               const Icon = serviceIconMap[s.icon];
               return (
-                <Reveal key={s.slug} delay={idx * 90} className="grid-stretch">
+                <Reveal key={s.slug} delay={idx * 75} className="grid-stretch">
                   <article id={s.slug} className="service-col-card surface-card">
                     <div className="service-col-media protected-media">
                       <img src={servicesDetailImages[s.slug]} alt={s.title} draggable={false} />
@@ -109,7 +134,7 @@ export default function Services() {
                       <button
                         type="button"
                         className="btn btn-primary btn-full service-col-btn"
-                        onClick={() => openForService(s.title)}
+                        onClick={() => openForService(s.serviceOption)}
                       >
                         <Calendar size={14} /> Discuss {s.title} <ArrowRight size={14} />
                       </button>
@@ -123,7 +148,7 @@ export default function Services() {
       </section>
 
       {/* WEBSITE TYPES FOCUS ROW */}
-      <section className="section section-surface">
+      <section id="website-types" className="section section-surface website-types-anchor">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -135,7 +160,7 @@ export default function Services() {
 
           <div className="web-types-grid">
             {websiteTypes.map((wt, idx) => (
-              <Reveal key={wt.title} delay={idx * 70} className="grid-stretch">
+              <Reveal key={wt.title} delay={idx * 60} className="grid-stretch">
                 <div className="web-type-card surface-card">
                   <div className="web-type-top">
                     <div className="web-type-icon">
@@ -145,6 +170,13 @@ export default function Services() {
                   </div>
                   <h3>{wt.title}</h3>
                   <p>{wt.desc}</p>
+                  <button
+                    type="button"
+                    className="web-type-cta"
+                    onClick={() => openForService(wt.serviceOption)}
+                  >
+                    Discuss Build <ArrowRight size={14} />
+                  </button>
                 </div>
               </Reveal>
             ))}

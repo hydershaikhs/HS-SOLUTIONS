@@ -160,6 +160,7 @@ export const clientReviews = [
 export const caseStudies = [
   {
     slug: 'shaikh-muhammad-rafay-portfolio',
+    serviceOption: 'Personal Portfolio Website',
     title: 'Shaikh Muhammad Rafay — Portfolio',
     category: 'Website Development',
     status: 'Live Project',
@@ -182,6 +183,7 @@ export const caseStudies = [
   },
   {
     slug: 'hyder-shaikh-portfolio',
+    serviceOption: 'Personal Portfolio Website',
     title: 'Hyder Shaikh — Portfolio',
     category: 'Website Development',
     status: 'Live Project',
@@ -204,6 +206,7 @@ export const caseStudies = [
   },
   {
     slug: 'ai-videos-ugc-ads',
+    serviceOption: 'AI Videos & UGC Ads',
     title: 'AI Videos, Garment Look & UGC Ads',
     category: 'AI Videos & UGC Ads',
     status: 'Live Project',
@@ -227,6 +230,7 @@ export const caseStudies = [
   },
   {
     slug: 'video-editing-motion-graphics',
+    serviceOption: 'Video Editing & Motion Graphics',
     title: 'Video Editing & Motion Graphics',
     category: 'Video Editing & Motion Graphics',
     status: 'Live Project',
@@ -250,6 +254,7 @@ export const caseStudies = [
   },
   {
     slug: 'fr-software-social-media',
+    serviceOption: 'Social Media Management',
     title: 'FR Software Solutions — Social Media',
     category: 'Social Media',
     status: 'Live Project',
@@ -290,6 +295,7 @@ export const caseStudies = [
   },
   {
     slug: 'saadgi-wear-social-media',
+    serviceOption: 'Social Media Management',
     title: 'Saadgi Wear — Social Media',
     category: 'Social Media',
     status: 'Live Project',

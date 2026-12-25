@@ -1,6 +1,7 @@
 export const services = [
   {
     slug: 'web-development',
+    serviceOption: 'Website Development',
     number: '01',
     icon: 'Code2',
     title: 'Website Development',
@@ -22,6 +23,7 @@ export const services = [
   },
   {
     slug: 'video-ai-production',
+    serviceOption: 'AI Videos & UGC Ads',
     number: '02',
     icon: 'Clapperboard',
     title: 'Video Editing & AI Production',
@@ -43,6 +45,7 @@ export const services = [
   },
   {
     slug: 'social-media-management',
+    serviceOption: 'Social Media Management',
     number: '03',
     icon: 'Share2',
     title: 'Social Media Management',
@@ -69,20 +72,24 @@ export const websiteTypes = [
     title: 'Portfolio Websites',
     desc: 'Structured company, agency, and studio websites designed to present services clearly and turn visitors into inquiries.',
     tag: 'Business',
+    serviceOption: 'Website Development',
   },
   {
     title: 'E-Commerce Websites',
     desc: 'Clean, mobile-first online stores with intuitive product browsing, brand storytelling, and frictionless checkout flows.',
     tag: 'Commerce',
+    serviceOption: 'E-Commerce Website',
   },
   {
     title: 'Personal Portfolios',
     desc: 'Custom personal websites for founders, creators, developers, editors, and freelancers who want to stand out professionally.',
     tag: 'Personal',
+    serviceOption: 'Personal Portfolio Website',
   },
   {
     title: 'Landing & Campaign Pages',
     desc: 'Focused high-clarity landing pages paired directly with your reels, UGC ads, and social campaigns to capture qualified leads.',
     tag: 'Conversion',
+    serviceOption: 'Complete Digital Package',
   },
 ];
